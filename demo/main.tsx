@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Checkbox, Card, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText,
+import { Button, Checkbox, Card, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName,
   colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
 
-const components = ["Button", "Checkbox", "Card", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "DateInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText"] as const;
+const components = ["Button", "Checkbox", "Card", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "DateInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
 const shapes: Record<Shape, string> = {
   rectangle: "Rectangle", rounded: "Rounded", pill: "Pill", ellipse: "Ellipse", chamfered: "Chamfered", circle: "Circle", square: "Square"
 };
@@ -49,10 +49,12 @@ const exampleProps: Partial<Record<Kind, string[]>> = {
   Image: [`src="${sampleImage.src}"`, `alt="${sampleImage.alt}"`, `width={${sampleImage.width}}`]
 };
 
-function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, onPress }: {
+function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, onPress }: {
   kind: Kind; props: SketchOptions; progress: number; labelPosition: PieLabelPosition; glyphText: string; glyphSize: number;
-  glyphVariant: GlyphVariant; glyphFillWidth: number; onPress: () => void;
+  glyphVariant: GlyphVariant; glyphFillWidth: number; iconName: SketchIconName; iconAnimated: boolean; iconNonScalingStroke: boolean; onPress: () => void;
 }) {
+  const [activeIcon, setActiveIcon] = useState<SketchIconName | null>(null);
+  const iconActive = activeIcon === iconName;
   const label = labelPosition === "inside" ? undefined : labelPosition;
   switch (kind) {
     case "Button": return <Button {...props} onClick={onPress}>Push me <span aria-hidden="true">→</span></Button>;
@@ -75,6 +77,11 @@ function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, 
     case "BarChart": return <BarChart {...props} data={chartData} />;
     case "LineChart": return <LineChart {...props} data={chartData} />;
     case "Image": return <Image {...props} {...sampleImage} />;
+    case "SketchIcon": return <Button aria-label={iconName === "play" ? (iconActive ? "Pause" : "Play") : iconName === "heart" ? "Favorite" :
+      iconName === "menu" ? (iconActive ? "Close menu" : "Open menu") : "Toggle " + iconName}
+      aria-pressed={iconActive} fillStyle="outline" onClick={() => setActiveIcon(iconActive ? null : iconName)}>
+      <SketchIcon {...props} name={iconName} size={glyphSize} active={iconActive} animated={iconAnimated} nonScalingStroke={iconNonScalingStroke} variant={glyphVariant} fillWidth={glyphFillWidth} />
+    </Button>;
     case "Glyph": return <Glyph {...props} character={glyphText} size={glyphSize} variant={glyphVariant} fillWidth={glyphFillWidth} />;
     case "GlyphText": return <GlyphText {...props} text={glyphText} size={glyphSize} variant={glyphVariant} fillWidth={glyphFillWidth} />;
   }
@@ -87,7 +94,7 @@ const initial = { roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyl
   ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
-  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9, previewInteractiveStates: false };
+  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9, previewInteractiveStates: false, iconName: "menu" as SketchIconName, iconAnimated: true, iconNonScalingStroke: false };
 type Settings = typeof initial;
 const defaultShapes: Partial<Record<Kind, Shape>> = { RadioGroup: "ellipse", DateInput: "circle", Switch: "pill", Progress: "pill", Image: "rounded" };
 
@@ -102,6 +109,26 @@ function Slider({ title, value, max, min = 0, step = .1, unit = "", onChange }: 
 }
 
 function example(kind: Kind, s: Settings) {
+  if (kind === "SketchIcon") return [
+    'import { useState } from "react";',
+    'import { Button, SketchIcon } from "scribble-elements";',
+    'import "scribble-elements/style.css";', "",
+    "function IconToggle() {",
+    "  const [open, setOpen] = useState(false);",
+    '  return <Button aria-label=' + JSON.stringify("Toggle " + s.iconName),
+    '    aria-pressed={open} fillStyle="outline" onClick={() => setOpen(value => !value)}>',
+    '    <SketchIcon name=' + JSON.stringify(s.iconName) + ' size={' + s.glyphSize + '} active={open}' + (s.iconAnimated ? ' animated' : '') + (s.iconNonScalingStroke ? ' nonScalingStroke' : ''),
+    '      variant=' + JSON.stringify(s.glyphVariant),
+    ...(s.glyphVariant === "filled" ? [
+      "      fill=" + JSON.stringify(s.fill) + " fillWidth={" + s.glyphFillWidth + "}",
+      s.fillPreset ? "      fillPreset=" + JSON.stringify(s.fillPreset) : "      fillStyle=" + JSON.stringify(s.fillStyle) + " hachureGap={" + s.hachureGap + "}"
+    ] : []),
+    ...(s.elevation ? ["      elevation={" + s.elevation + "}"] : []),
+    "      roughness={" + s.roughness + "} bowing={" + s.bowing + "} seed={" + s.seed + "} ",
+    (s.strokePreset === "none" ? '      stroke="none"' : '      stroke=' + JSON.stringify(s.ink) +
+      (s.strokePreset ? ' strokePreset=' + JSON.stringify(s.strokePreset) : " strokeWidth={" + s.strokeWidth + "}")) + " />",
+    "  </Button>;", "}"
+  ].join("\n");
   const lines = [
     "import { " + kind + ' } from "scribble-elements";', 'import "scribble-elements/style.css";', "",
     "<" + kind, "  " + (kind === "Image" || glyphKinds.has(kind) ? "" : "size=" + JSON.stringify(s.size) + " ") + "roughness={" + s.roughness + "}",
@@ -149,10 +176,11 @@ function App() {
   const [advanced, setAdvanced] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const defaults: Settings = { ...initial, shape: defaultShapes[kind] ?? initial.shape, labelPosition: controlLabels[kind] ?? "bottom",
-    glyphText: kind === "Glyph" ? "*" : initial.glyphText };
+    glyphText: kind === "Glyph" ? "*" : initial.glyphText,
+    ...(kind === "SketchIcon" && { glyphSize: 40, glyphFillWidth: 3 }) };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, previewInteractiveStates, ...rest } = s;
+  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, ...rest } = s;
   const props = {
     states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
@@ -202,7 +230,7 @@ function App() {
             <i className="cross tl"/><i className="cross tr"/><i className="cross bl"/><i className="cross br"/>
             <div className="specimen" key={kind} data-component={kind} data-chart={chartKinds.has(kind)}>
               <Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
-                glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} onPress={() => setClicks(v=>v+1)} />
+                glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} iconName={iconName} iconAnimated={iconAnimated} iconNonScalingStroke={iconNonScalingStroke} onPress={() => setClicks(v=>v+1)} />
               {kind in icons && <div className="annotation"><HintArrow/><span aria-live="polite">{kind==="Button" ? clicks ? "clicked " + clicks + (clicks===1 ? " time!" : " times!") : "try me!" : kind==="Checkbox" ? "toggle me!" : "paper & ink"}</span></div>}
             </div>
           </div>
@@ -226,22 +254,40 @@ function App() {
             <label className="field-label">Stroke preset<span className="select-wrap"><select value={s.strokePreset} onChange={e=>update("strokePreset",e.target.value as Settings["strokePreset"])}>
               <option value="">Custom</option><option value="none">None</option>{Object.keys(strokePresets).map(name=><option key={name}>{name}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
-            {glyphKinds.has(kind) && <>
-              <label className="field-label">{kind === "Glyph" ? "Character" : "Text"}
+            {kind === "SketchIcon" && <>
+              <label className="field-label">Icon<span className="select-wrap">
+                <select value={iconName} onChange={e => {
+                  const name = e.target.value as SketchIconName;
+                  update("iconName", name);
+                  if (name.startsWith("profile")) update("glyphSize", 24);
+                  if (name === "heart" || name === "play") update("glyphVariant", "filled");
+                }}>
+                  {sketchIconNames.map(name => <option key={name}>{name}</option>)}
+                </select><Icon name="chevron" size={14}/>
+              </span></label>
+              <label className="ink-control">Animate on toggle
+                <input type="checkbox" checked={iconAnimated} onChange={e => update("iconAnimated", e.target.checked)} />
+              </label>
+              <label className="ink-control">Fixed stroke width
+                <input type="checkbox" checked={iconNonScalingStroke} onChange={e => update("iconNonScalingStroke", e.target.checked)} />
+              </label>
+            </>}
+            {glyphKinds.has(kind) && <label className="field-label">{kind === "Glyph" ? "Character" : "Text"}
                 <textarea rows={kind === "Glyph" ? 1 : 2} value={glyphText}
                   onChange={e => update("glyphText", kind === "Glyph" ? Array.from(e.target.value).slice(-1).join("") : e.target.value)} />
-              </label>
-              <label className="field-label">Glyph variant<span className="select-wrap">
+              </label>}
+            {(glyphKinds.has(kind) || kind === "SketchIcon") && <>
+              <label className="field-label">Variant<span className="select-wrap">
                 <select value={glyphVariant} onChange={e=>update("glyphVariant",e.target.value as GlyphVariant)}>
                   <option value="stroke">Stroke only</option><option value="filled">Stroke and fill</option>
                 </select><Icon name="chevron" size={14}/>
               </span></label>
-              <Slider title="Glyph size" value={glyphSize} min={16} max={144} step={1} unit=" px" onChange={v=>update("glyphSize",v)}/>
-              {glyphVariant === "filled" && <Slider title="Fill width" value={glyphFillWidth} min={1} max={24} step={1} onChange={v=>update("glyphFillWidth",v)}/>}
+              <Slider title={kind === "SketchIcon" ? "Icon size" : "Glyph size"} value={glyphSize} min={16} max={144} step={1} unit=" px" onChange={v=>update("glyphSize",v)}/>
+              {glyphVariant === "filled" && !(kind === "SketchIcon" && (iconName === "heart" || iconName === "play")) && <Slider title="Fill width" value={glyphFillWidth} min={1} max={kind === "SketchIcon" ? 8 : 24} step={1} onChange={v=>update("glyphFillWidth",v)}/>}
               {s.strokePreset !== "none" && <label className="ink-control">Stroke color <input type="color" value={s.ink} onChange={e=>update("ink",e.target.value)}/></label>}
             </>}
-            {kind !== "Image" && !glyphKinds.has(kind) && <fieldset><legend>Size</legend><div className="sizes">{(["sm","md","lg"] as const).map((v,i)=><button key={v} aria-pressed={s.size===v} onClick={()=>update("size",v)}>{["Small","Medium","Large"][i]}</button>)}</div></fieldset>}
-            {kind !== "Divider" && !chartKinds.has(kind) && !glyphKinds.has(kind) && <><label className="field-label">Shape<span className="select-wrap"><select value={s.shape} onChange={e=>update("shape",e.target.value as Shape)}>
+            {kind !== "Image" && kind !== "SketchIcon" && !glyphKinds.has(kind) && <fieldset><legend>Size</legend><div className="sizes">{(["sm","md","lg"] as const).map((v,i)=><button key={v} aria-pressed={s.size===v} onClick={()=>update("size",v)}>{["Small","Medium","Large"][i]}</button>)}</div></fieldset>}
+            {kind !== "Divider" && kind !== "SketchIcon" && !chartKinds.has(kind) && !glyphKinds.has(kind) && <><label className="field-label">Shape<span className="select-wrap"><select value={s.shape} onChange={e=>update("shape",e.target.value as Shape)}>
               {Object.entries(shapes).filter(([value]) => kind !== "DateInput" || value === "circle" || value === "square")
                 .map(([value,label])=><option key={value} value={value}>{label}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
@@ -251,19 +297,19 @@ function App() {
             <label className="field-label">Elevation<span className="select-wrap"><select value={s.elevation} onChange={e=>update("elevation",Number(e.target.value) as Elevation)}>
               {["None","Low","Medium","High"].map((label,value)=><option key={label} value={value}>{label}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
-            {kind !== "Divider" && kind !== "Image" && (!glyphKinds.has(kind) || glyphVariant === "filled") && <><label className="field-label">Fill preset<span className="select-wrap"><select value={s.fillPreset} onChange={e=>update("fillPreset",e.target.value as Settings["fillPreset"])}>
+            {kind !== "Divider" && kind !== "Image" && ((!glyphKinds.has(kind) && kind !== "SketchIcon") || glyphVariant === "filled") && <><label className="field-label">Fill preset<span className="select-wrap"><select value={s.fillPreset} onChange={e=>update("fillPreset",e.target.value as Settings["fillPreset"])}>
               <option value="">Custom</option>{Object.keys(fillPresets).map(name=><option key={name}>{name}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
             {!s.fillPreset && <label className="field-label">Fill style<span className="select-wrap"><select value={s.fillStyle} onChange={e=>update("fillStyle",e.target.value)}>
               {["solid","hachure","cross-hatch","dots","zigzag","outline"].map(v=><option key={v} value={v}>{v[0].toUpperCase()+v.slice(1)}</option>)}</select><Icon name="chevron" size={14}/></span></label>}
             </>}
-            {kind !== "Divider" && kind !== "Image" && (!glyphKinds.has(kind) || glyphVariant === "filled") && <fieldset><legend>Fill color</legend><div className="swatches">{colors.map(([name,hex])=><button key={hex} title={name} aria-label={name+" fill"} aria-pressed={s.fill===hex} style={{background:hex}} onClick={()=>update("fill",hex)}>{s.fill===hex && <Icon name="check" size={14}/>}</button>)}
+            {kind !== "Divider" && kind !== "Image" && ((!glyphKinds.has(kind) && kind !== "SketchIcon") || glyphVariant === "filled") && <fieldset><legend>Fill color</legend><div className="swatches">{colors.map(([name,hex])=><button key={hex} title={name} aria-label={name+" fill"} aria-pressed={s.fill===hex} style={{background:hex}} onClick={()=>update("fill",hex)}>{s.fill===hex && <Icon name="check" size={14}/>}</button>)}
               <label className="custom-color" title="Custom fill color">+<input type="color" aria-label="Custom fill color" value={s.fill} onChange={e=>update("fill",e.target.value)}/></label></div></fieldset>}
           </div>
           <button className="advanced" aria-expanded={advanced} aria-controls="advanced" onClick={()=>setAdvanced(!advanced)}>Advanced options<Icon name="chevron" size={15}/></button>
           {advanced && <div className="controls more" id="advanced"><Slider title="Bowing" value={s.bowing} max={5} onChange={v=>update("bowing",v)}/>
-            {kind !== "Divider" && kind !== "Image" && (!glyphKinds.has(kind) || glyphVariant === "filled") && !s.fillPreset && <Slider title="Hatch spacing" value={s.hachureGap} min={1} max={20} step={1} unit=" px" onChange={v=>update("hachureGap",v)}/>}
-            {!glyphKinds.has(kind) && s.strokePreset !== "none" && <label className="ink-control">Stroke color <input type="color" value={s.ink} onChange={e=>update("ink",e.target.value)}/></label>}</div>}
+            {kind !== "Divider" && kind !== "Image" && ((!glyphKinds.has(kind) && kind !== "SketchIcon") || glyphVariant === "filled") && !s.fillPreset && <Slider title="Hatch spacing" value={s.hachureGap} min={1} max={20} step={1} unit=" px" onChange={v=>update("hachureGap",v)}/>}
+            {!glyphKinds.has(kind) && kind !== "SketchIcon" && s.strokePreset !== "none" && <label className="ink-control">Stroke color <input type="color" value={s.ink} onChange={e=>update("ink",e.target.value)}/></label>}</div>}
         </aside>
         <section className="code-panel panel"><div className="section-head"><h2><Icon name="code" size={18}/>Usage</h2><button className="text-btn" onClick={copy}><Icon name={copied==="Copied"?"check":"copy"} size={14}/>{copied || "Copy code"}</button></div>
           <pre><code id="example"><Highlight code={code}/></code></pre></section>

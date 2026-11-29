@@ -40,7 +40,7 @@ const roughKeys = {
 const roughOptionKeys = Object.keys(roughKeys) as (keyof Options)[];
 type ComponentName = "Button" | "Checkbox" | "Card" | "TextField" | "TextArea" |
   "Select" | "RadioGroup" | "Badge" | "Alert" | "Divider" | "Calendar" | "Switch" | "Progress" |
-  "PieChart" | "PercentagePie" | "BarChart" | "LineChart" | "Image" | "Glyph" | "GlyphText";
+  "PieChart" | "PercentagePie" | "BarChart" | "LineChart" | "Image" | "Glyph" | "GlyphText" | "SketchIcon";
 export type SketchTheme = {
   defaults?: SketchOptions;
   components?: Partial<Record<ComponentName, SketchOptions>>;

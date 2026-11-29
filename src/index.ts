@@ -16,3 +16,5 @@ export { Glyph, GlyphText, glyphs } from "./glyphs";
 export type { GlyphDefinition, GlyphMap, GlyphProps, GlyphTextProps, GlyphVariant } from "./glyphs";
 export { strokePresets, strokePatterns, type StrokePreset } from "./strokePresets";
 export { colors, type ColorName, type SketchColor } from "./colors";
+export { SketchIcon, sketchIconNames } from "./SketchIcon";
+export type { SketchIconName, SketchIconProps } from "./SketchIcon";
