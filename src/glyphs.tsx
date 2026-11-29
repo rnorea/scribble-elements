@@ -103,9 +103,12 @@ function FilledStrokes({ definition, options, fillWidth }: { definition: GlyphDe
   });
   const outerWidth = fillWidth + 2 * Math.max(0, options.strokeWidth ?? 1);
   const centerline = paths.join(" ");
-  const pattern = options.fill && options.fill !== "none" && options.fillStyle !== "solid"
-    ? pen.toPaths(pen.rectangle(-fillWidth, -fillWidth, definition.advance + fillWidth * 2, 100 + fillWidth * 2,
-      { ...options, stroke: "none", roughness: 0 }))
+  const fill = options.fill === "none" ? undefined : options.fill;
+  const patterned = Boolean(fill && options.fillStyle !== "solid");
+  const padding = Math.max(fillWidth, options.hachureGap ?? 0, options.fillWeight ?? 0);
+  const pattern = patterned
+    ? pen.toPaths(pen.rectangle(-padding, -padding, definition.advance + padding * 2, 100 + padding * 2,
+      { ...options, stroke: "none" }))
     : [];
   return <g fill="none" strokeLinecap="round" strokeLinejoin="round">
     <defs>
@@ -113,16 +116,16 @@ function FilledStrokes({ definition, options, fillWidth }: { definition: GlyphDe
         <path d={centerline} stroke="white" strokeWidth={outerWidth} />
         <path d={centerline} stroke="black" strokeWidth={fillWidth} />
       </mask>
-      {pattern.length > 0 && <mask id={fillMask} maskUnits="userSpaceOnUse" x="-100%" y="-100%" width="300%" height="300%">
+      {patterned && <mask id={fillMask} maskUnits="userSpaceOnUse" x="-100%" y="-100%" width="300%" height="300%">
         <path d={centerline} stroke="white" strokeWidth={fillWidth} />
       </mask>}
     </defs>
     <path d={centerline} mask={`url(#${id})`} stroke={options.stroke} strokeWidth={outerWidth}
       strokeDasharray={options.strokeLineDash?.join(" ")} strokeDashoffset={options.strokeLineDashOffset} />
-    {pattern.length > 0 ? <g mask={`url(#${fillMask})`}>
+    {patterned ? <g mask={`url(#${fillMask})`}>
       {pattern.map((path, index) => <path key={index} {...path}
         strokeDasharray={options.fillLineDash?.join(" ")} strokeDashoffset={options.fillLineDashOffset} />)}
-    </g> : options.fill && <path d={centerline} stroke={options.fill} strokeWidth={fillWidth} />}
+    </g> : fill && <path d={centerline} stroke={fill} strokeWidth={fillWidth} />}
   </g>;
 }
 
