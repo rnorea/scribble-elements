@@ -1,3 +1,4 @@
+import { presetNames } from "./presetNames";
 import { type Options } from "roughjs/bin/core";
 
 export type FillPreset = keyof typeof fillPresets;
@@ -34,4 +35,4 @@ export const fillPresets = {
   // fillStarburst: { fillStyle: 'star-burst', hachureGap: 5 }
 } satisfies Record<string, Options>;
 
-
+export const fillPatterns = presetNames(fillPresets);

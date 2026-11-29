@@ -5,8 +5,8 @@ import { splitProps, useSketch, type LabelPosition, type SketchOptions } from ".
 export type ButtonProps = ComponentPropsWithoutRef<"button"> & SketchOptions;
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   const { sketch, html: { children, className = "", type = "button", ...html } } = splitProps(props);
-  const { drawing, size } = useSketch("Button", sketch);
-  return <button {...html} ref={ref} type={type} className={"sc-button " + className} data-size={size}>
+  const { drawing, size, stateAttributes } = useSketch("Button", sketch);
+  return <button {...html} {...stateAttributes} style={{ ...stateAttributes.style, ...html.style }} ref={ref} type={type} className={"sc-button " + className} data-size={size}>
     <Drawing {...drawing} /><span data-part="content">{children}</span>
   </button>;
 });
@@ -28,7 +28,7 @@ export type CheckboxProps = Omit<ComponentPropsWithoutRef<"input">, "size" | "ty
 };
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(props, ref) {
   const { sketch, html: { children, labelPosition = "right", mixed = false, markStrokeWidth, className = "", style, ...html } } = splitProps(props);
-  const { drawing, size } = useSketch("Checkbox", sketch);
+  const { drawing, size, stateAttributes } = useSketch("Checkbox", sketch);
   const markOptions = {
     ...drawing.options,
     stroke: drawing.options.stroke === "none" ? "currentColor" : drawing.options.stroke,
@@ -39,7 +39,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     if (typeof ref === "function") return ref(node);
     if (ref) ref.current = node;
   }, [ref, mixed]);
-  return <label className={"sc-checkbox " + className} data-size={size} data-label-position={labelPosition} style={style}>
+  return <label {...stateAttributes} className={"sc-checkbox " + className} data-size={size} data-label-position={labelPosition}
+    style={{ ...stateAttributes.style, ...style }}>
     <input {...html} type="checkbox" ref={assignRef} />
     <span data-part="frame"><Drawing {...drawing} />
       <span data-part="mark"><Drawing mark="check" options={markOptions} /></span>

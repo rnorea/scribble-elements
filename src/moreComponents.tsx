@@ -15,9 +15,9 @@ function useField<T extends FieldElement>(name: "TextField" | "TextArea" | "Sele
   const fieldId = id ?? generatedId;
   const message = error ?? hint;
   const messageId = message != null ? fieldId + "-message" : undefined;
-  const { drawing, size } = useSketch(name, sketch);
+  const { drawing, size, stateAttributes } = useSketch(name, sketch);
   return {
-    wrapper: { label, labelPosition, message, messageId, error, fieldId, className, drawing, size },
+    wrapper: { label, labelPosition, message, messageId, error, fieldId, className, drawing, size, stateAttributes },
     input: {
       ...html,
       id: fieldId,
@@ -27,13 +27,13 @@ function useField<T extends FieldElement>(name: "TextField" | "TextArea" | "Sele
   };
 }
 
-function FieldFrame({ label, labelPosition = "top", message, messageId, error, fieldId, size, className, drawing, children }: {
+function FieldFrame({ label, labelPosition = "top", message, messageId, error, fieldId, size, className, drawing, stateAttributes, children }: {
   label?: ReactNode; labelPosition?: LabelPosition; message?: ReactNode; messageId?: string; error?: ReactNode; fieldId: string;
-  size: Size; className?: string; drawing: Parameters<typeof Drawing>[0]; children: ReactNode;
+  size: Size; className?: string; drawing: Parameters<typeof Drawing>[0]; stateAttributes: ReturnType<typeof useSketch>["stateAttributes"]; children: ReactNode;
 }) {
   return <div className={["sc-field", className].filter(Boolean).join(" ")} data-size={size} data-label-position={label != null ? labelPosition : undefined}>
     {label != null && <label htmlFor={fieldId} data-part="label">{label}</label>}
-    <div data-part="frame"><Drawing {...drawing} />{children}</div>
+    <div data-part="frame" {...stateAttributes}><Drawing {...drawing} />{children}</div>
     {messageId && <div id={messageId} data-part={error != null ? "error" : "hint"}>{message}</div>}
   </div>;
 }
@@ -65,10 +65,10 @@ export type RadioGroupProps = Omit<ComponentPropsWithoutRef<"fieldset">, "childr
 export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(function RadioGroup(props, ref) {
   const { sketch, html: { name, legend, labelPosition = "right", options, value, defaultValue, required, onChange, form, className, ...html } } = splitProps(props);
   const id = useId();
-  const { drawing, size } = useSketch("RadioGroup", sketch, "ellipse");
-  return <fieldset {...html} ref={ref} form={form} className={["sc-radio", className].filter(Boolean).join(" ")} data-size={size}>
+  const { drawing, size, stateAttributes } = useSketch("RadioGroup", sketch, "ellipse");
+  return <fieldset {...html} style={{ ...stateAttributes.style, ...html.style }} ref={ref} form={form} className={["sc-radio", className].filter(Boolean).join(" ")} data-size={size}>
     {legend != null && <legend>{legend}</legend>}
-    {options.map(option => <label key={option.value} data-label-position={labelPosition}>
+    {options.map(option => <label key={option.value} data-sc-states={stateAttributes["data-sc-states"]} data-label-position={labelPosition}>
       <input type="radio" name={name || id} form={form} value={option.value} required={required} disabled={option.disabled}
         checked={value === undefined ? undefined : value === option.value}
         defaultChecked={value === undefined && defaultValue === option.value ? true : undefined} onChange={onChange} />

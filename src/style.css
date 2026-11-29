@@ -67,7 +67,7 @@
     box-shadow: none;
   }
   .sc-field [data-part="frame"]:has(> :focus-visible) > .sc-drawing [data-drawing-part="path"] {
-    stroke: var(--scribble-focus, #5553a1);
+    stroke: var(--sc-live-disabled-stroke, var(--sc-live-active-stroke, var(--sc-live-focus-stroke, var(--sc-live-hover-stroke, var(--sc-live-checked-stroke, var(--scribble-focus, #5553a1))))));
   }
   .sc-field:has(:focus-visible) > [data-part="label"],
   .sc-field [data-part="frame"]:not(:has([data-drawing-part="path"])) > :focus-visible {
@@ -292,4 +292,54 @@
       var(--sc-image-inset) var(--sc-far-corner), var(--sc-image-inset) var(--sc-corner)
     );
   }
+
+  /* Recolor the frame without running the Rough.js generator again. */
+  [data-sc-states] {
+    --sc-live-checked-stroke: initial;
+    --sc-live-checked-fill: initial;
+    --sc-live-checked-opacity: initial;
+    --sc-live-hover-stroke: initial;
+    --sc-live-hover-fill: initial;
+    --sc-live-hover-opacity: initial;
+    --sc-live-focus-stroke: initial;
+    --sc-live-focus-fill: initial;
+    --sc-live-focus-opacity: initial;
+    --sc-live-active-stroke: initial;
+    --sc-live-active-fill: initial;
+    --sc-live-active-opacity: initial;
+    --sc-live-disabled-stroke: initial;
+    --sc-live-disabled-fill: initial;
+    --sc-live-disabled-opacity: initial;
+    --sc-state-opacity-default: 1;
+    opacity: var(--sc-live-disabled-opacity, var(--sc-live-active-opacity, var(--sc-live-focus-opacity, var(--sc-live-hover-opacity, var(--sc-live-checked-opacity, var(--sc-state-opacity-default))))));
+  }
+  [data-sc-states]:has(> :is(:checked, :indeterminate)) {
+    --sc-live-checked-stroke: var(--sc-checked-stroke);
+    --sc-live-checked-fill: var(--sc-checked-fill);
+    --sc-live-checked-opacity: var(--sc-checked-opacity);
+  }
+  [data-sc-states]:hover {
+    --sc-live-hover-stroke: var(--sc-hover-stroke);
+    --sc-live-hover-fill: var(--sc-hover-fill);
+    --sc-live-hover-opacity: var(--sc-hover-opacity);
+  }
+  [data-sc-states]:is(:focus-visible, :has(> :focus-visible)) {
+    --sc-live-focus-stroke: var(--sc-focus-stroke);
+    --sc-live-focus-fill: var(--sc-focus-fill);
+    --sc-live-focus-opacity: var(--sc-focus-opacity);
+  }
+  [data-sc-states]:active {
+    --sc-live-active-stroke: var(--sc-active-stroke);
+    --sc-live-active-fill: var(--sc-active-fill);
+    --sc-live-active-opacity: var(--sc-active-opacity);
+  }
+  [data-sc-states]:is(:disabled, :has(> :disabled)) {
+    --sc-live-disabled-stroke: var(--sc-disabled-stroke);
+    --sc-live-disabled-fill: var(--sc-disabled-fill);
+    --sc-live-disabled-opacity: var(--sc-disabled-opacity);
+  }
+  [data-sc-states]:is(:disabled, :has(> :disabled)) { --sc-state-opacity-default: .55; }
+  :is([data-sc-states] > .sc-drawing, [data-sc-states] > :is([data-part="frame"],[data-part="track"]) > .sc-drawing) [data-drawing-part="path"] { stroke: var(--sc-live-disabled-stroke, var(--sc-live-active-stroke, var(--sc-live-focus-stroke, var(--sc-live-hover-stroke, var(--sc-live-checked-stroke, revert-layer))))); }
+  :is([data-sc-states] > .sc-drawing, [data-sc-states] > :is([data-part="frame"],[data-part="track"]) > .sc-drawing) [data-drawing-part="fillPath"] { fill: var(--sc-live-disabled-fill, var(--sc-live-active-fill, var(--sc-live-focus-fill, var(--sc-live-hover-fill, var(--sc-live-checked-fill, revert-layer))))); }
+  :is([data-sc-states] > .sc-drawing, [data-sc-states] > :is([data-part="frame"],[data-part="track"]) > .sc-drawing) [data-drawing-part="fillSketch"] { stroke: var(--sc-live-disabled-fill, var(--sc-live-active-fill, var(--sc-live-focus-fill, var(--sc-live-hover-fill, var(--sc-live-checked-fill, revert-layer))))); }
 }

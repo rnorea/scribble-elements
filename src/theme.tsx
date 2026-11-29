@@ -1,4 +1,5 @@
-import { createContext, useContext, useId, type ReactNode } from "react";
+import { colors, resolveColor, type SketchColor } from "./colors";
+import { createContext, useContext, useId, type CSSProperties, type ReactNode } from "react";
 import type { Options } from "roughjs/bin/core";
 import { fillPresets, type FillPreset } from "./fillPresets";
 import { strokePresets, type StrokePreset } from "./strokePresets";
@@ -7,16 +8,25 @@ export type Size = "sm" | "md" | "lg";
 export type LabelPosition = "left" | "right" | "top" | "bottom";
 export type Shape = "rectangle" | "rounded" | "pill" | "ellipse" | "chamfered" | "circle" | "square";
 export type Elevation = 0 | 1 | 2 | 3;
-export type SketchOptions = Options & {
+const stateNames = ["hover", "focus", "active", "checked", "disabled"] as const;
+export type SketchState = typeof stateNames[number];
+export type SketchStateStyle = { fill?: SketchColor; stroke?: SketchColor; opacity?: number };
+export type SketchStates = Partial<Record<SketchState, SketchStateStyle>>;
+
+export type SketchOptions = Omit<Options, "fill" | "stroke"> & {
+  fill?: SketchColor;
+  stroke?: SketchColor;
   size?: Size;
   shape?: Shape;
   borderRadius?: number;
   elevation?: Elevation;
   shadow?: boolean;
-  shadowColor?: string;
+  shadowColor?: SketchColor;
   strokePreset?: StrokePreset;
   fillPreset?: FillPreset;
-  ink?: string;
+  ink?: SketchColor;
+  focusColor?: SketchColor;
+  states?: SketchStates;
   roughOptions?: Options;
 };
 const roughKeys = {
@@ -61,26 +71,43 @@ export function useSketch(component: ComponentName, props: SketchOptions, defaul
   const defaults = theme.defaults ?? {};
   const specific = theme.components?.[component] ?? {};
   const options: Options = {
-    roughness: 1.2, bowing: 1, strokeWidth: 1.8, stroke: "var(--scribble-ink, #282923)",
-    fill: "var(--scribble-fill, #d8ef89)", fillStyle: "solid", hachureGap: 6,
+    roughness: 1.2, bowing: 1, strokeWidth: 1.8, stroke: "var(--scribble-ink, " + colors.ink + ")",
+    fill: "var(--scribble-fill, " + colors.citron + ")", fillStyle: "solid", hachureGap: 6,
     ...drawingOptions(defaults), ...drawingOptions(specific), ...drawingOptions(props)
   };
   options.seed ??= (seed % 2147483646) || 1;
+  options.stroke = resolveColor(options.stroke);
   if (options.fillStyle === "outline") delete options.fill;
+  else options.fill = resolveColor(options.fill);
   const borderRadius = props.borderRadius ?? specific.borderRadius ?? defaults.borderRadius;
   const shape = props.shape ?? specific.shape ?? defaults.shape ?? (borderRadius === undefined ? defaultShape ?? "rectangle" : "rounded");
   const shadow = props.shadow ?? specific.shadow ?? defaults.shadow;
   const elevation = shadow === false ? 0 : props.elevation ?? specific.elevation ?? defaults.elevation ?? (shadow ? 1 : 0);
-  const shadowColor = props.shadowColor ?? specific.shadowColor ?? defaults.shadowColor;
+  const shadowColor = resolveColor(props.shadowColor ?? specific.shadowColor ?? defaults.shadowColor);
+  const focusColor = resolveColor(props.focusColor ?? specific.focusColor ?? defaults.focusColor);
+  const stateStyle: Record<string, string | number> = {};
+  if (focusColor !== undefined) stateStyle["--scribble-focus"] = focusColor;
+  const hasStates = Boolean(defaults.states || specific.states || props.states);
+  if (hasStates) {
+    for (const state of stateNames) {
+      const style = { ...defaults.states?.[state], ...specific.states?.[state], ...props.states?.[state] };
+      const fill = resolveColor(style.fill);
+      const stroke = resolveColor(style.stroke);
+      if (fill !== undefined) stateStyle["--sc-" + state + "-fill"] = fill;
+      if (stroke !== undefined) stateStyle["--sc-" + state + "-stroke"] = stroke;
+      if (style.opacity !== undefined) stateStyle["--sc-" + state + "-opacity"] = style.opacity;
+    }
+  }
   return {
+    stateAttributes: { "data-sc-states": hasStates || undefined, style: stateStyle as CSSProperties },
     drawing: { options, shape, borderRadius, elevation, shadowColor },
     size: props.size ?? specific.size ?? defaults.size ?? "md"
   };
 }
 
 export function splitProps<P extends SketchOptions>(props: P) {
-  const { size, shape, borderRadius, elevation, shadow, shadowColor, strokePreset, fillPreset, ink, roughOptions, ...html } = props;
-  const sketch: SketchOptions = { size, shape, borderRadius, elevation, shadow, shadowColor, strokePreset, fillPreset, ink, roughOptions };
+  const { size, shape, borderRadius, elevation, shadow, shadowColor, strokePreset, fillPreset, ink, focusColor, states, roughOptions, ...html } = props;
+  const sketch: SketchOptions = { size, shape, borderRadius, elevation, shadow, shadowColor, strokePreset, fillPreset, ink, focusColor, states, roughOptions };
   for (const key of roughOptionKeys) {
     if (props[key] !== undefined) Object.assign(sketch, { [key]: props[key] });
     Reflect.deleteProperty(html, key);

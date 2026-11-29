@@ -1,17 +1,18 @@
+import { colors, resolveColor, type SketchColor } from "./colors";
 import { useId, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
 import rough from "roughjs";
 import type { Drawable, Options } from "roughjs/bin/core";
 import { splitProps, useSketch, type Elevation, type LabelPosition, type SketchOptions } from "./theme";
 
-export type ChartDatum = { label: string; value: number; color?: string };
+export type ChartDatum = { label: string; value: number; color?: SketchColor };
 type ChartProps = Omit<ComponentPropsWithoutRef<"figure">, "children" | "title"> & SketchOptions & { title?: string };
 export type DataChartProps = ChartProps & { data: readonly ChartDatum[] };
 export type PieLabelPosition = LabelPosition | "inside";
 export type PieChartProps = DataChartProps & { labelPosition?: PieLabelPosition };
-export type PercentagePieProps = ChartProps & { value: number; trackColor?: string; labelPosition?: PieLabelPosition };
+export type PercentagePieProps = ChartProps & { value: number; trackColor?: SketchColor; labelPosition?: PieLabelPosition };
 
 const pen = rough.generator();
-const palette = ["#d8ef89", "#c9b8ed", "#ffba98", "#a9cfe9", "#f4acba"];
+const palette = [colors.citron, colors.lilac, colors.peach, colors.sky, colors.rose];
 const colorAt = (index: number) => palette[index % palette.length];
 
 function Paths({ drawable }: { drawable: Drawable }) {
@@ -85,7 +86,7 @@ export function PieChart({ data, labelPosition = "bottom", ...props }: PieChartP
   const { sketch, html } = splitProps(props);
   const { drawing, size } = useSketch("PieChart", sketch);
   const values = data.filter(item => Number.isFinite(item.value) && item.value > 0)
-    .map((item, index) => ({ ...item, color: item.color ?? (index === 0 ? drawing.options.fill : colorAt(index)) }));
+    .map((item, index) => ({ ...item, color: resolveColor(item.color) ?? (index === 0 ? drawing.options.fill : colorAt(index)) }));
   return <Figure {...html} size={size} elevation={drawing.elevation} shadowColor={drawing.shadowColor} summary={summarize(values, "No positive values")}
     labelPosition={labelPosition} legend={values.length ? labelPosition !== "inside" && <Legend data={values} colors /> : <p>No positive values</p>}>
     <Slices values={values} options={drawing.options} label={labelPosition === "inside" ? item => item.label : undefined} />
@@ -98,7 +99,7 @@ export function PercentagePie({ value, trackColor = "#eeeede", labelPosition = "
   const percent = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
   const formatter = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
   const label = formatter.format(percent / 100);
-  const values = [{ label: "Complete", value: percent }, { label: "Remaining", value: 100 - percent, color: trackColor }];
+  const values = [{ label: "Complete", value: percent }, { label: "Remaining", value: 100 - percent, color: resolveColor(trackColor) }];
   return <Figure {...html} size={size} elevation={drawing.elevation} shadowColor={drawing.shadowColor} summary={label + " complete"}
     labelPosition={labelPosition} legend={labelPosition !== "inside" && <p>{label} complete</p>}>
     <Slices values={values} options={drawing.options} label={labelPosition === "inside" ? item => formatter.format(item.value / 100) : undefined} />
@@ -121,11 +122,11 @@ function Cartesian({ data, options, line }: { data: readonly Series[]; options: 
     {line ? <>
       {points.length > 1 && <Paths drawable={pen.linearPath(points, options)} />}
       {points.map(([x, height], index) => <Paths key={index} drawable={pen.circle(x, height, 7, {
-        ...options, fill: data[index].color ?? options.fill
+        ...options, fill: resolveColor(data[index].color) ?? options.fill
       })} />)}
     </> : points.map(([x, height], index) => height !== baseline && <Paths key={index} drawable={pen.rectangle(
       x - step * .32, Math.min(height, baseline), step * .64, Math.abs(height - baseline),
-      { ...options, fill: options.fillStyle === "outline" ? undefined : data[index].color ?? options.fill }
+      { ...options, fill: options.fillStyle === "outline" ? undefined : resolveColor(data[index].color) ?? options.fill }
     )} />)}
   </>;
 }

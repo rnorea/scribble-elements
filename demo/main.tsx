@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Checkbox, Card, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText,
-  fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant } from "../src";
+  colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
@@ -18,6 +18,14 @@ const controlLabels: Partial<Record<Kind, LabelPosition>> = {
   Checkbox: "right", Switch: "right", RadioGroup: "right",
   TextField: "top", TextArea: "top", Select: "top", DateInput: "top"
 };
+const hasInteractiveStates = (kind: Kind) => kind === "Button" || Boolean(controlLabels[kind]);
+const previewStates = {
+  hover: { fill: palette.lilac },
+  focus: { stroke: palette.sky },
+  active: { fill: palette.peach },
+  checked: { fill: palette.rose },
+  disabled: { opacity: .45 }
+} satisfies SketchOptions["states"];
 const labelPositions = ["left", "right", "top", "bottom"] as const;
 const chartData = [{ label: "Mon", value: 28 }, { label: "Tue", value: 44 }, { label: "Wed", value: 36 }, { label: "Thu", value: 52 }];
 const chartDataProp = "data={" + JSON.stringify(chartData) + "}";
@@ -72,14 +80,14 @@ function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, 
   }
 }
 const colors = [
-  ["Citron", "#d8ef89"], ["Lilac", "#c9b8ed"], ["Peach", "#ffba98"],
-  ["Sky", "#a9cfe9"], ["Rose", "#f4acba"]
+  ["Citron", palette.citron], ["Lilac", palette.lilac], ["Peach", palette.peach],
+  ["Sky", palette.sky], ["Rose", palette.rose]
 ] as const;
-const initial = { roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: "#d8ef89",
-  ink: "#282923", bowing: 1, hachureGap: 6, seed: 42,
+const initial = { roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
+  ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
-  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9 };
+  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9, previewInteractiveStates: false };
 type Settings = typeof initial;
 const defaultShapes: Partial<Record<Kind, Shape>> = { RadioGroup: "ellipse", DateInput: "circle", Switch: "pill", Progress: "pill", Image: "rounded" };
 
@@ -108,6 +116,7 @@ function example(kind: Kind, s: Settings) {
   }
   if (kind !== "Divider" && (kind === "Image" || s.shape !== (defaultShapes[kind] ?? "rectangle"))) lines.push("  shape=" + JSON.stringify(s.shape));
   if (s.shape === "rounded" || s.shape === "chamfered") lines.push("  borderRadius={" + s.borderRadius + "}");
+  if (s.previewInteractiveStates) lines.push("  states={" + JSON.stringify(previewStates) + "}");
   if (s.elevation) lines.push("  elevation={" + s.elevation + "}");
   if (kind === "Progress" || kind === "PercentagePie") lines.push("  value={" + s.progress + "}");
   if (glyphKinds.has(kind)) {
@@ -143,8 +152,9 @@ function App() {
     glyphText: kind === "Glyph" ? "*" : initial.glyphText };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, ...rest } = s;
+  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, previewInteractiveStates, ...rest } = s;
   const props = {
+    states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
     strokePreset: strokePreset && strokePreset !== "none" ? strokePreset : undefined,
     stroke: strokePreset === "none" ? "none" : undefined,
@@ -201,6 +211,10 @@ function App() {
         </section>
         <aside className="inspector panel"><div className="section-head"><h2><Icon name="sliders" size={19}/>Controls</h2><button className="text-btn" onClick={reset}><Icon name="reset" size={14}/>Reset</button></div>
           <div className="controls">
+            {hasInteractiveStates(kind) && <label className="ink-control">
+              Preview state styles
+              <input type="checkbox" checked={previewInteractiveStates} onChange={event => update("previewInteractiveStates", event.target.checked)} />
+            </label>}
             {(controlLabels[kind] || pieKinds.has(kind)) && <label className="field-label">Label position<span className="select-wrap">
               <select value={labelPosition} onChange={e=>update("labelPosition",e.target.value as PieLabelPosition)}>
                 {labelPositions.map(position => <option key={position} value={position}>{position[0].toUpperCase() + position.slice(1)}</option>)}

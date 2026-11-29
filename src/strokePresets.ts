@@ -1,3 +1,4 @@
+import { presetNames } from "./presetNames";
 import type { Options } from "roughjs/bin/core"
 
 export type StrokePreset = keyof typeof strokePresets
@@ -15,3 +16,4 @@ export const strokePresets = {
   unEven: { strokeWidth: 2, strokeLineDash: [16, 4, 4, 4, 12, 4, 8, 4 ] }
 } satisfies Record<string, Options>
 
+export const strokePatterns = presetNames(strokePresets);

@@ -160,8 +160,8 @@ export type SwitchProps = Omit<ComponentPropsWithoutRef<"input">, "size" | "type
 };
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(props, ref) {
   const { sketch, html: { children, labelPosition = "right", className, ...html } } = splitProps(props);
-  const { drawing, size } = useSketch("Switch", sketch, "pill");
-  return <label className={["sc-switch", className].filter(Boolean).join(" ")} data-size={size} data-label-position={labelPosition}>
+  const { drawing, size, stateAttributes } = useSketch("Switch", sketch, "pill");
+  return <label {...stateAttributes} className={["sc-switch", className].filter(Boolean).join(" ")} data-size={size} data-label-position={labelPosition}>
     <input {...html} type="checkbox" role="switch" ref={ref} />
     <span data-part="track">
       <Drawing {...drawing} />
