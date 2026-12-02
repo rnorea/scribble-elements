@@ -1,6 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef, type CSSProperties } from "react";
-import { Drawing } from "./Drawing";
-import { splitProps, useSketch, type SketchOptions } from "./theme";
+import { Drawing } from "../internal/Drawing";
+import { splitProps, useSketch, type SketchOptions } from "../theme/theme";
 
 export type ImageProps = Omit<ComponentPropsWithoutRef<"img">, "alt" | "children" | "dangerouslySetInnerHTML"> & SketchOptions & {
   alt: string;

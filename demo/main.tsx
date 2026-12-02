@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Checkbox, Card, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName,
+import { Button, Checkbox, Card, Container, Dialog, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, TimeInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName, type ContainerEdges, type ContainerEdgePreset,
   colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
 
-const components = ["Button", "Checkbox", "Card", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "DateInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
+const components = ["Button", "Checkbox", "Card", "Container", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "DateInput", "TimeInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
 const shapes: Record<Shape, string> = {
   rectangle: "Rectangle", rounded: "Rounded", pill: "Pill", ellipse: "Ellipse", chamfered: "Chamfered", circle: "Circle", square: "Square"
 };
@@ -16,9 +16,9 @@ const glyphKinds = new Set<Kind>(["Glyph", "GlyphText"]);
 const pieKinds = new Set<Kind>(["PieChart", "PercentagePie"]);
 const controlLabels: Partial<Record<Kind, LabelPosition>> = {
   Checkbox: "right", Switch: "right", RadioGroup: "right",
-  TextField: "top", TextArea: "top", Select: "top", DateInput: "top"
+  TextField: "top", TextArea: "top", Select: "top", DateInput: "top", TimeInput: "top"
 };
-const hasInteractiveStates = (kind: Kind) => kind === "Button" || Boolean(controlLabels[kind]);
+const hasInteractiveStates = (kind: Kind) => kind === "Button" || kind === "Container" || Boolean(controlLabels[kind]);
 const previewStates = {
   hover: { fill: palette.lilac },
   focus: { stroke: palette.sky },
@@ -27,6 +27,7 @@ const previewStates = {
   disabled: { opacity: .45 }
 } satisfies SketchOptions["states"];
 const labelPositions = ["left", "right", "top", "bottom"] as const;
+const containerSides = ["top", "right", "bottom", "left"] as const satisfies readonly (keyof ContainerEdges)[];
 const chartData = [{ label: "Mon", value: 28 }, { label: "Tue", value: 44 }, { label: "Wed", value: 36 }, { label: "Thu", value: 52 }];
 const chartDataProp = "data={" + JSON.stringify(chartData) + "}";
 const sampleImage = { src: "/image-sample.png", alt: "Two floating square tiles with a purple lower layer", width: 196 };
@@ -35,7 +36,7 @@ const radioOptions = [{ value: "pen", label: "Pen" }, { value: "pencil", label: 
 const content: Partial<Record<Kind, string>> = {
   Button: "Push me →", Checkbox: "Sketch something", Card: "Ideas start here.",
   Select: '<option value="pen">Pen</option>\n  <option value="pencil">Pencil</option>',
-  Badge: "Draft", Alert: "Your sketch was saved.", Switch: "Show grid"
+  Badge: "Draft", Alert: "Your sketch was saved.", Switch: "Show grid", Container: "Field notes"
 };
 const exampleProps: Partial<Record<Kind, string[]>> = {
   Checkbox: ["defaultChecked"],
@@ -43,15 +44,16 @@ const exampleProps: Partial<Record<Kind, string[]>> = {
   TextArea: ['label="Notes"', 'placeholder="Write an idea…"'],
   Select: ['label="Tool"', 'defaultValue="pen"'],
   RadioGroup: ['legend="Tool"', 'defaultValue="pen"', "options={" + JSON.stringify(radioOptions) + "}"],
-  DateInput: ['label="Date"'], Switch: ["defaultChecked"],
+  DateInput: ['label="Date"'], TimeInput: ['label="Time"'], Switch: ["defaultChecked"],
   Progress: ['aria-label="Sketch progress"'],
   PieChart: [chartDataProp], BarChart: [chartDataProp], LineChart: [chartDataProp],
   Image: [`src="${sampleImage.src}"`, `alt="${sampleImage.alt}"`, `width={${sampleImage.width}}`]
 };
 
-function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, onPress }: {
+function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, edges, timePicker, onPress }: {
   kind: Kind; props: SketchOptions; progress: number; labelPosition: PieLabelPosition; glyphText: string; glyphSize: number;
-  glyphVariant: GlyphVariant; glyphFillWidth: number; iconName: SketchIconName; iconAnimated: boolean; iconNonScalingStroke: boolean; onPress: () => void;
+  glyphVariant: GlyphVariant; glyphFillWidth: number; iconName: SketchIconName; iconAnimated: boolean; iconNonScalingStroke: boolean;
+  edges?: ContainerEdges; timePicker: Settings["timePicker"]; onPress: () => void;
 }) {
   const [activeIcon, setActiveIcon] = useState<SketchIconName | null>(null);
   const iconActive = activeIcon === iconName;
@@ -60,6 +62,7 @@ function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, 
     case "Button": return <Button {...props} onClick={onPress}>Push me <span aria-hidden="true">→</span></Button>;
     case "Checkbox": return <Checkbox {...props} labelPosition={label} defaultChecked>{content.Checkbox}</Checkbox>;
     case "Card": return <Card {...props}>{content.Card}</Card>;
+    case "Container": return <Container {...props} edges={edges}>{content.Container}</Container>;
     case "TextField": return <TextField {...props} label="Sketch title" labelPosition={label} placeholder="Untitled" />;
     case "TextArea": return <TextArea {...props} label="Notes" labelPosition={label} placeholder="Write an idea…" />;
     case "Select": return <Select {...props} label="Tool" labelPosition={label} defaultValue="pen">
@@ -70,6 +73,7 @@ function Specimen({ kind, props, progress, labelPosition, glyphText, glyphSize, 
     case "Alert": return <Alert {...props}>{content.Alert}</Alert>;
     case "Divider": return <Divider {...props} />;
     case "DateInput": return <DateInput {...props} label="Date" labelPosition={label} />;
+    case "TimeInput": return <TimeInput {...props} label="Time" labelPosition={label} picker={timePicker} />;
     case "Switch": return <Switch {...props} labelPosition={label} defaultChecked>{content.Switch}</Switch>;
     case "Progress": return <Progress {...props} aria-label="Sketch progress" value={progress} />;
     case "PieChart": return <PieChart {...props} data={chartData} labelPosition={labelPosition} />;
@@ -94,9 +98,19 @@ const initial = { roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyl
   ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
-  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9, previewInteractiveStates: false, iconName: "menu" as SketchIconName, iconAnimated: true, iconNonScalingStroke: false };
+  glyphText: "Scribble!", glyphSize: 72, glyphVariant: "stroke" as GlyphVariant, glyphFillWidth: 9, previewInteractiveStates: false, iconName: "menu" as SketchIconName, iconAnimated: true, iconNonScalingStroke: false,
+  containerEdges: { top: "torn", right: "smooth", bottom: "torn", left: "smooth" } as Record<typeof containerSides[number], ContainerEdgePreset>,
+  edgeAmplitude: 8, edgeSpacing: 9, timePicker: "select" as "select" | "clock" };
 type Settings = typeof initial;
 const defaultShapes: Partial<Record<Kind, Shape>> = { RadioGroup: "ellipse", DateInput: "circle", Switch: "pill", Progress: "pill", Image: "rounded" };
+
+function getContainerEdges(settings: Settings): ContainerEdges {
+  return Object.fromEntries(containerSides.map(side => [
+    side, settings.containerEdges[side] === "torn"
+      ? { amplitude: settings.edgeAmplitude, spacing: settings.edgeSpacing }
+      : "smooth"
+  ]));
+}
 
 function Slider({ title, value, max, min = 0, step = .1, unit = "", onChange }: {
   title: string; value: number; max: number; min?: number; step?: number; unit?: string; onChange: (v: number) => void;
@@ -145,6 +159,8 @@ function example(kind: Kind, s: Settings) {
   if (s.shape === "rounded" || s.shape === "chamfered") lines.push("  borderRadius={" + s.borderRadius + "}");
   if (s.previewInteractiveStates) lines.push("  states={" + JSON.stringify(previewStates) + "}");
   if (s.elevation) lines.push("  elevation={" + s.elevation + "}");
+  if (kind === "Container") lines.push("  edges={" + JSON.stringify(getContainerEdges(s), null, 2).replaceAll("\n", "\n  ") + "}");
+  if (kind === "TimeInput") lines.push("  picker=" + JSON.stringify(s.timePicker));
   if (kind === "Progress" || kind === "PercentagePie") lines.push("  value={" + s.progress + "}");
   if (glyphKinds.has(kind)) {
     if (s.strokePreset && s.strokePreset !== "none") lines.push("  strokeWidth={" + s.strokeWidth + "}");
@@ -174,13 +190,13 @@ function App() {
   const [clicks, setClicks] = useState(0);
   const [copied, setCopied] = useState("");
   const [advanced, setAdvanced] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [referenceOpen, setReferenceOpen] = useState(false);
   const defaults: Settings = { ...initial, shape: defaultShapes[kind] ?? initial.shape, labelPosition: controlLabels[kind] ?? "bottom",
     glyphText: kind === "Glyph" ? "*" : initial.glyphText,
     ...(kind === "SketchIcon" && { glyphSize: 40, glyphFillWidth: 3 }) };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, ...rest } = s;
+  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
   const props = {
     states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
@@ -212,7 +228,7 @@ function App() {
   return <>
     <header className="topbar"><div className="top-inner">
       <a href="#main" className="brand" aria-label="Scribble UI playground"><Logomark/><span>Scribble <i>UI</i></span></a>
-      <nav aria-label="Main"><a className="active" href="#main">Playground</a><button onClick={() => dialog.current?.showModal()}>API reference</button></nav>
+      <nav aria-label="Main"><a className="active" href="#main">Playground</a><button onClick={() => setReferenceOpen(true)}>API reference</button></nav>
       <span className="version"><i/>v0.1.0</span>
     </div></header>
     <main id="main">
@@ -229,8 +245,9 @@ function App() {
           <div className="stage">
             <i className="cross tl"/><i className="cross tr"/><i className="cross bl"/><i className="cross br"/>
             <div className="specimen" key={kind} data-component={kind} data-chart={chartKinds.has(kind)}>
-              <Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
-                glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} iconName={iconName} iconAnimated={iconAnimated} iconNonScalingStroke={iconNonScalingStroke} onPress={() => setClicks(v=>v+1)} />
+              {<Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
+                glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} iconName={iconName} iconAnimated={iconAnimated} iconNonScalingStroke={iconNonScalingStroke}
+                edges={kind === "Container" ? getContainerEdges(s) : undefined} timePicker={timePicker} onPress={() => setClicks(v=>v+1)} />}
               {kind in icons && <div className="annotation"><HintArrow/><span aria-live="polite">{kind==="Button" ? clicks ? "clicked " + clicks + (clicks===1 ? " time!" : " times!") : "try me!" : kind==="Checkbox" ? "toggle me!" : "paper & ink"}</span></div>}
             </div>
           </div>
@@ -239,6 +256,11 @@ function App() {
         </section>
         <aside className="inspector panel"><div className="section-head"><h2><Icon name="sliders" size={19}/>Controls</h2><button className="text-btn" onClick={reset}><Icon name="reset" size={14}/>Reset</button></div>
           <div className="controls">
+            {kind === "TimeInput" && <label className="field-label">Time picker<span className="select-wrap">
+              <select value={timePicker} onChange={e => update("timePicker", e.target.value as Settings["timePicker"])}>
+                <option value="select">Dropdowns</option><option value="clock">Clock</option>
+              </select><Icon name="chevron" size={14}/>
+            </span></label>}
             {hasInteractiveStates(kind) && <label className="ink-control">
               Preview state styles
               <input type="checkbox" checked={previewInteractiveStates} onChange={event => update("previewInteractiveStates", event.target.checked)} />
@@ -287,13 +309,29 @@ function App() {
               {s.strokePreset !== "none" && <label className="ink-control">Stroke color <input type="color" value={s.ink} onChange={e=>update("ink",e.target.value)}/></label>}
             </>}
             {kind !== "Image" && kind !== "SketchIcon" && !glyphKinds.has(kind) && <fieldset><legend>Size</legend><div className="sizes">{(["sm","md","lg"] as const).map((v,i)=><button key={v} aria-pressed={s.size===v} onClick={()=>update("size",v)}>{["Small","Medium","Large"][i]}</button>)}</div></fieldset>}
-            {kind !== "Divider" && kind !== "SketchIcon" && !chartKinds.has(kind) && !glyphKinds.has(kind) && <><label className="field-label">Shape<span className="select-wrap"><select value={s.shape} onChange={e=>update("shape",e.target.value as Shape)}>
+            {kind !== "Divider" && kind !== "SketchIcon" && kind !== "TimeInput" && !chartKinds.has(kind) && !glyphKinds.has(kind) && <><label className="field-label">Shape<span className="select-wrap"><select value={s.shape} onChange={e=>update("shape",e.target.value as Shape)}>
               {Object.entries(shapes).filter(([value]) => kind !== "DateInput" || value === "circle" || value === "square")
                 .map(([value,label])=><option key={value} value={value}>{label}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
             {(kind === "Progress" || kind === "PercentagePie") && <Slider title="Progress" value={progress} max={100} step={1} unit="%" onChange={v=>update("progress",v)}/>}
             {(s.shape === "rounded" || s.shape === "chamfered") &&
               <Slider title="Corner size" value={s.borderRadius} max={32} step={1} unit=" px" onChange={v=>update("borderRadius",v)}/>}</>}
+            {kind === "Container" && <>
+              <div className="container-edge-controls">
+                {containerSides.map(side => <label className="field-label" key={side}>
+                  {side[0].toUpperCase() + side.slice(1)} edge
+                  <span className="select-wrap">
+                    <select value={containerEdges[side]} onChange={e => update("containerEdges", { ...containerEdges, [side]: e.target.value as ContainerEdgePreset })}>
+                      <option value="smooth">Smooth</option><option value="torn">Torn</option>
+                    </select><Icon name="chevron" size={14}/>
+                  </span>
+                </label>)}
+              </div>
+              {containerSides.some(side => containerEdges[side] === "torn") && <>
+                <Slider title="Tear depth" value={edgeAmplitude} max={24} step={1} unit=" px" onChange={v => update("edgeAmplitude", v)}/>
+                <Slider title="Tear spacing" value={edgeSpacing} min={3} max={28} step={1} unit=" px" onChange={v => update("edgeSpacing", v)}/>
+              </>}
+            </>}
             <label className="field-label">Elevation<span className="select-wrap"><select value={s.elevation} onChange={e=>update("elevation",Number(e.target.value) as Elevation)}>
               {["None","Low","Medium","High"].map((label,value)=><option key={label} value={value}>{label}</option>)}
             </select><Icon name="chevron" size={14}/></span></label>
@@ -315,7 +353,7 @@ function App() {
           <pre><code id="example"><Highlight code={code}/></code></pre></section>
       </div>
     </main>
-    <dialog ref={dialog}><div className="section-head"><h2><Icon name="book"/>API reference</h2><button className="text-btn" aria-label="Close API reference" onClick={()=>dialog.current?.close()}><Icon name="close"/></button></div>
+    <Dialog open={referenceOpen} onOpenChange={setReferenceOpen} title="API reference" fill="var(--paper)">
       <div className="reference"><p>All components share these drawing props. Each also accepts its native element’s attributes and a ref.</p><dl>
         <dt>roughness · bowing · strokeWidth</dt><dd>Control irregularity, curvature, and pen width.</dd>
         <dt>size</dt><dd>Choose sm, md, or lg. Override spacing and typography with scoped CSS variables.</dd>
@@ -326,7 +364,9 @@ function App() {
         <dt>seed · roughOptions</dt><dd>Repeat a drawing with a seed, or supply additional Rough.js options.</dd>
         <dt>SketchProvider</dt><dd>Set theme.defaults for all components and theme.components for individual component types. Instance props take precedence.</dd>
         <dt>Checkbox</dt><dd>Supports checked, defaultChecked, mixed, and markStrokeWidth. Target its frame, mark, and label with data-part selectors.</dd>
-      </dl></div></dialog>
+        <dt>Container</dt><dd>Use as a wrapper or set dimensions for a standalone background. Set edges to "torn" for all sides or pass top, right, bottom, and left. Each side accepts "smooth", "torn", or an object with amplitude and spacing in pixels. The same seed, dimensions, and options reproduce the frame. On circular and elliptical shapes, each side covers a quarter of the outline.</dd>
+      <dt>Dialog</dt><dd>Pass open, onOpenChange, and a title. Place content and actions inside the dialog.</dd>
+      </dl></div></Dialog>
   </>;
 }
 createRoot(document.getElementById("root")!).render(<App/>);

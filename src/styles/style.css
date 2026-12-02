@@ -2,10 +2,10 @@
 @layer theme, base, components, utilities;
 
 @layer base.scribble {
-  .sc-button,.sc-card,.sc-checkbox{--sc-unit:1rem;position:relative;box-sizing:border-box;color:var(--scribble-text,inherit);font-family:var(--scribble-font,inherit);font-size:var(--scribble-font-size,var(--sc-unit))}
-  :is(.sc-button,.sc-card,.sc-checkbox)[data-size=sm]{--sc-unit:.8rem}
-  :is(.sc-button,.sc-card,.sc-checkbox)[data-size=lg]{--sc-unit:1.25rem}
-  .sc-button,.sc-card{isolation:isolate}
+  .sc-button,.sc-card,.sc-checkbox,.sc-container{--sc-unit:1rem;position:relative;box-sizing:border-box;color:var(--scribble-text,inherit);font-family:var(--scribble-font,inherit);font-size:var(--scribble-font-size,var(--sc-unit))}
+  :is(.sc-button,.sc-card,.sc-checkbox,.sc-container)[data-size=sm]{--sc-unit:.8rem}
+  :is(.sc-button,.sc-card,.sc-checkbox,.sc-container)[data-size=lg]{--sc-unit:1.25rem}
+  .sc-button,.sc-card,.sc-container{isolation:isolate}
   .sc-drawing{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
   :is(.sc-button,.sc-card,[data-part=frame])>.sc-drawing[data-ready=false]{outline:1px solid currentColor;outline-offset:-2px}
   .sc-button{cursor:pointer;border:0;border-radius:0;background:transparent;padding:var(--scribble-button-padding,.8em 1.6em);font-weight:var(--scribble-font-weight,650);line-height:1.3}
@@ -14,12 +14,15 @@
   .sc-button:disabled,.sc-checkbox:has(input:disabled){opacity:.55;cursor:default}
   .sc-button:focus-visible,.sc-checkbox:has(input:focus-visible) [data-part=frame]{outline:3px solid var(--scribble-focus,#5553a1);outline-offset:3px}
   .sc-card{padding:var(--scribble-card-padding,1.4em);line-height:1.5}
+  .sc-container{padding:var(--scribble-container-padding,1.25em)}
+  .sc-container > .sc-drawing{z-index:-1}
+  .sc-container:focus-visible{outline:3px solid var(--scribble-focus,#5553a1);outline-offset:3px}
   .sc-checkbox{display:inline-flex;align-items:center;gap:.6em;cursor:pointer;line-height:1.4}
   .sc-checkbox input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
   .sc-checkbox [data-part=frame]{position:relative;flex:none;width:var(--scribble-check-size,1.6em);height:var(--scribble-check-size,1.6em)}
   .sc-checkbox [data-part=mark],.sc-checkbox [data-part=mixed]{display:none}
   .sc-checkbox input:checked:not(:indeterminate) + span [data-part=mark],.sc-checkbox input:indeterminate + span [data-part=mixed]{display:block}
-  @media(forced-colors:active){.sc-button,.sc-card,.sc-checkbox [data-part=frame]{outline:1px solid CanvasText}.sc-drawing path{stroke:CanvasText;fill:none}}
+  @media(forced-colors:active){.sc-button,.sc-card,.sc-container,.sc-checkbox [data-part=frame]{outline:1px solid CanvasText}.sc-drawing path{stroke:CanvasText;fill:none}}
 
   :is(.sc-field,.sc-radio,.sc-badge,.sc-alert,.sc-divider) {
     --sc-unit: 1rem;
@@ -54,6 +57,29 @@
     font: inherit;
     padding: var(--scribble-field-padding, .7em .85em);
   }
+  .sc-field:has(> [data-part="frame"] > select:not([multiple])) {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .sc-field select:not([multiple]) {
+    appearance: none;
+    border-inline-end: 1.5em solid transparent;
+  }
+  .sc-field [data-part="frame"]:has(> [data-part="field-end"]) > input {
+    border-inline-end: 1.25em solid transparent;
+  }
+  .sc-field [data-part="field-end"] {
+    position: absolute;
+    inset-inline-end: .8em;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1em;
+    height: 1em;
+    pointer-events: none;
+  }
+  .sc-field .sc-icon { display: block; width: 100%; height: 100%; }
   .sc-field textarea { min-height: 5em; resize: vertical; }
   .sc-field select option { background: Canvas; color: CanvasText; }
   .sc-field [data-part="hint"], .sc-field [data-part="error"] { font-size: .85em; }
@@ -74,10 +100,31 @@
     text-decoration: underline;
     text-underline-offset: .22em;
   }
+  .sc-field [data-part="select-sizer"] { display: none; }
   @supports (appearance: base-select) and selector(::picker(select)) {
     .sc-field select[data-picker="sketch"],
     .sc-field select[data-picker="sketch"]::picker(select) {
       appearance: base-select;
+    }
+    .sc-field [data-part="frame"]:has(> [data-part="select-sizer"]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sc-field [data-part="select-sizer"],
+    .sc-field [data-part="frame"]:has(> [data-part="select-sizer"]) > select {
+      grid-area: 1 / 1;
+    }
+    .sc-field [data-part="select-sizer"] {
+      display: grid;
+      visibility: hidden;
+      overflow: hidden;
+      font: inherit;
+      padding: var(--scribble-field-padding, .7em .85em);
+      border-inline-end: 1.5em solid transparent;
+    }
+    .sc-field [data-part="select-sizer"] > span {
+      grid-area: 1 / 1;
+      white-space: nowrap;
     }
     .sc-field select[data-picker="sketch"]::picker(select) {
       margin-block: .3em;
@@ -90,18 +137,11 @@
       border-radius: 7px 4px 9px 5px / 4px 8px 5px 7px;
       box-shadow: 2px 4px 0 var(--scribble-shadow-color, #28292333);
     }
-    .sc-field select[data-picker="sketch"]::picker-icon {
-      content: "";
-      align-self: center;
-      width: .48em;
-      height: .48em;
-      border-inline-end: 2px solid currentColor;
-      border-block-end: 2px solid currentColor;
-      transform: translateY(-.12em) rotate(45deg);
+    .sc-field select[data-picker="sketch"]::picker-icon { content: none; }
+    .sc-field select[data-picker="sketch"]:open + [data-part="field-end"] > .sc-icon {
+      transform: rotate(180deg);
     }
-    .sc-field select[data-picker="sketch"]:open::picker-icon {
-      transform: translateY(.12em) rotate(225deg);
-    }
+    .sc-time-picker select[data-picker="sketch"]::picker(select) { scrollbar-width: none; }
     .sc-field select[data-picker="sketch"] option {
       padding: .5em .65em;
       border-radius: 5px 3px 6px 4px;
@@ -154,7 +194,7 @@
   :is(.sc-calendar,.sc-switch,.sc-progress)[data-size="lg"] { --sc-unit: 1.25rem; }
   .sc-calendar { width: min(100%, 22em); }
   .sc-date-input { width: var(--scribble-date-width, fit-content); max-width: 100%; }
-  .sc-date-input input { width: var(--scribble-date-field-width, 16ch); max-width: 100%; }
+  .sc-date-input input { width: var(--scribble-date-field-width, 19ch); max-width: 100%; }
   .sc-date-input input[readonly]:not(:disabled) { cursor: pointer; }
   .sc-date-picker {
     position: fixed;
@@ -164,11 +204,55 @@
     width: min(19rem, calc(100vw - 12px));
     max-height: calc(100dvh - 12px);
     overflow: auto;
-    padding: .65rem;
-    background: var(--scribble-picker-paper, #fffef8);
-    border: 1px solid var(--scribble-ink, #282923);
-    border-radius: 7px 4px 8px 5px;
+    padding: 0;
+    background: transparent;
+    border: 0;
   }
+  .sc-date-picker [data-part="picker-frame"] {
+    position: relative;
+    padding: .75rem;
+    background: var(--scribble-picker-paper, #fffef8);
+    color: var(--scribble-text, #282923);
+  }
+  .sc-date-picker [data-part="picker-content"] { position: relative; }
+  .sc-date-picker:has(.sc-time-picker) {
+    width: max-content;
+    max-width: calc(100vw - 12px);
+  }
+  .sc-time-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  .sc-clock-picker {
+    --sc-clock-accent: var(--scribble-focus, #5553a1);
+    display: grid;
+    justify-items: center;
+    width: min(13rem, max(0px, calc(100vw - 36px)));
+  }
+  .sc-clock-picker [data-part="clock-controls"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .2rem;
+  }
+  .sc-clock-picker [aria-label="AM or PM"] { display: flex; gap: .2rem; margin-inline-start: .35rem; }
+  .sc-clock-picker .sc-button { padding: .35em .45em; }
+  .sc-clock-picker .sc-button > [data-part="content"] { display: flex; align-items: center; }
+  .sc-clock-picker button[aria-pressed="true"] { color: var(--sc-clock-accent); }
+  .sc-clock-picker button:focus-visible { outline: 2px solid var(--sc-clock-accent); outline-offset: 2px; }
+  .sc-clock-picker [data-part="clock-face"] { position: relative; width: 100%; aspect-ratio: 1; }
+  .sc-clock-picker [data-part="clock-face"] > svg:not(.sc-drawing) {
+    position: relative;
+    display: block;
+    width: 100%;
+    touch-action: none;
+    user-select: none;
+    cursor: crosshair;
+  }
+  .sc-clock-picker [data-hand] { cursor: grab; }
+  .sc-clock-picker [data-hand][data-active="true"] { color: var(--sc-clock-accent); }
   .sc-calendar [data-part="navigation"] {
     display: flex;
     align-items: center;
@@ -187,12 +271,19 @@
     cursor: pointer;
     padding: 0;
   }
-  .sc-calendar [data-part="navigation"] button { font-size: 1.5em; min-width: 1.4em; }
+  .sc-calendar [data-part="navigation"] button { position: relative; width: 2em; height: 2em; flex: none; }
   .sc-calendar [data-part="day"] {
     position: relative;
     isolation: isolate;
     width: min(100%, 2.2em);
     aspect-ratio: 1;
+  }
+  .sc-calendar [data-part="day"]:not(:disabled):hover {
+    outline: 1px dashed currentColor;
+    outline-offset: -2px;
+  }
+  .sc-calendar [data-part="day"]:not(:disabled):not([aria-pressed="true"]):hover {
+    background: var(--scribble-picker-highlight, #eaf4c7);
   }
   .sc-calendar [data-part="day"] span { position: relative; }
   .sc-calendar [data-part="day"][data-shape="circle"] { border-radius: 50%; }
@@ -362,4 +453,13 @@
     .sc-icon[data-animated="true"] > [data-icon-part],
     .sc-icon[data-animated="true"] [data-icon-active-fill] { transition: none; }
   }
+  .sc-dialog{box-sizing:border-box;width:min(30rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:1.25em;border:0;border-radius:.5em;background:var(--scribble-dialog-background,Canvas);color:var(--scribble-text,CanvasText);font-family:var(--scribble-font,inherit);--sc-unit:1rem;font-size:var(--scribble-font-size,var(--sc-unit))}
+  .sc-dialog[open]{display:flex;flex-direction:column}
+  .sc-dialog[data-size=sm]{--sc-unit:.8rem}
+  .sc-dialog[data-size=lg]{--sc-unit:1.25rem}
+  .sc-dialog::backdrop{background:rgb(30 32 25 / 42%)}
+  .sc-dialog>[data-part=header]{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1em}
+  .sc-dialog>[data-part=header]>h2{margin:0;font-size:1.25em}
+  .sc-dialog>[data-part=header]>button{padding:.2em .45em;border:0;background:transparent;color:inherit;font:inherit;font-size:1.4em;cursor:pointer}
+  .sc-dialog>[data-part=content]{position:relative;overflow:auto}
 }

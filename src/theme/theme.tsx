@@ -1,8 +1,8 @@
 import { colors, resolveColor, type SketchColor } from "./colors";
 import { createContext, useContext, useId, type CSSProperties, type ReactNode } from "react";
 import type { Options } from "roughjs/bin/core";
-import { fillPresets, type FillPreset } from "./fillPresets";
-import { strokePresets, type StrokePreset } from "./strokePresets";
+import { fillPresets, type FillPreset } from "../presets/fillPresets";
+import { strokePresets, type StrokePreset } from "../presets/strokePresets";
 
 export type Size = "sm" | "md" | "lg";
 export type LabelPosition = "left" | "right" | "top" | "bottom";
@@ -38,7 +38,7 @@ const roughKeys = {
   preserveVertices: true, fixedDecimalPlaceDigits: true, fillShapeRoughnessGain: true
 } satisfies Record<keyof Options, true>;
 const roughOptionKeys = Object.keys(roughKeys) as (keyof Options)[];
-type ComponentName = "Button" | "Checkbox" | "Card" | "TextField" | "TextArea" |
+type ComponentName = "Button" | "Checkbox" | "Card" | "Container" | "Dialog" | "TextField" | "TextArea" |
   "Select" | "RadioGroup" | "Badge" | "Alert" | "Divider" | "Calendar" | "Switch" | "Progress" |
   "PieChart" | "PercentagePie" | "BarChart" | "LineChart" | "Image" | "Glyph" | "GlyphText" | "SketchIcon";
 export type SketchTheme = {

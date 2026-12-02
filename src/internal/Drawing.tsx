@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import rough from "roughjs";
 import type { Options } from "roughjs/bin/core";
-import type { Elevation, Shape } from "./theme";
+import type { Elevation, Shape } from "../theme/theme";
+import { containerEdgePath, type ContainerEdgePreset, type ContainerEdges } from "./containerEdges";
 
 const generator = rough.generator();
 const shadows = ["", "1px 2px 1px", "2px 4px 2px", "3px 6px 4px"];
@@ -32,14 +33,15 @@ function frame(shape: Shape, x: number, y: number, width: number, height: number
   ].join(" "), options);
 }
 
-export function Drawing({ options, mark, line, shape = "rectangle", borderRadius, elevation = 0, shadowColor }: {
+export function Drawing({ options, mark, line, shape = "rectangle", borderRadius, elevation = 0, shadowColor, edges }: {
   options: Options;
-  mark?: "check" | "mixed";
+  mark?: "check" | "mixed" | "previous" | "next";
   line?: "horizontal" | "vertical";
   shape?: Shape;
   borderRadius?: number;
   elevation?: Elevation;
   shadowColor?: string;
+  edges?: ContainerEdgePreset | ContainerEdges;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const [[width, height], setSize] = useState([0, 0]);
@@ -55,18 +57,31 @@ export function Drawing({ options, mark, line, shape = "rectangle", borderRadius
     return () => observer.disconnect();
   }, []);
   const signature = JSON.stringify(options);
+  const edgeSignature = edges === undefined ? undefined : JSON.stringify(edges);
   const paths = useMemo(() => {
     if (!width || !height) return [];
     const opts: Options = JSON.parse(signature);
     const inset = Math.min(Math.max(2, (opts.strokeWidth ?? 1) / 2 + 1), width / 4, height / 4);
+    const frameWidth = width - inset * 2;
+    const frameHeight = height - inset * 2;
+    const edgePath = edgeSignature && containerEdgePath(
+      shape, inset, inset, frameWidth, frameHeight, borderRadius, JSON.parse(edgeSignature), opts.seed ?? 0
+    );
+    const arrow = mark === "previous" || mark === "next";
+    const arrowTip = mark === "previous" ? .36 : .64;
     const drawable = line
       ? line === "horizontal"
         ? generator.line(inset, height / 2, width - inset, height / 2, opts)
         : generator.line(width / 2, inset, width / 2, height - inset, opts)
+      : arrow
+      ? generator.linearPath([[(1 - arrowTip) * width, .27 * height], [arrowTip * width, .5 * height],
+        [(1 - arrowTip) * width, .73 * height]], opts)
       : mark
       ? generator.linearPath(mark === "mixed" ? [[width*.22,height*.50],[width*.78,height*.50]] :
         [[width*.20,height*.53],[width*.43,height*.72],[width*.80,height*.26]], { ...opts, fill: undefined })
-      : frame(shape, inset, inset, width - inset * 2, height - inset * 2, borderRadius, opts);
+      : edgePath
+      ? generator.path(edgePath, { preserveVertices: true, ...opts })
+      : frame(shape, inset, inset, frameWidth, frameHeight, borderRadius, opts);
     return generator.toPaths(drawable).map((path, index) => {
       const set = drawable.sets[index];
       const type = set.type;
@@ -80,7 +95,7 @@ export function Drawing({ options, mark, line, shape = "rectangle", borderRadius
           type === "fillSketch" ? opts.fillLineDashOffset : undefined
       };
     });
-  }, [width, height, signature, mark, line, shape, borderRadius]);
+  }, [width, height, signature, mark, line, shape, borderRadius, edgeSignature]);
   const filter = elevation ? `drop-shadow(${shadows[elevation]} ${shadowColor ?? "var(--scribble-shadow-color, #28292370)"})` : undefined;
   return <svg ref={svg} className="sc-drawing" data-ready={Boolean(paths.length)} aria-hidden="true" focusable="false" style={{ filter }}>
     {paths.map((path, i) => <path key={i} {...path} strokeLinejoin="round" strokeLinecap="round" />)}
