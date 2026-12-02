@@ -39,7 +39,7 @@ const roughKeys = {
 } satisfies Record<keyof Options, true>;
 const roughOptionKeys = Object.keys(roughKeys) as (keyof Options)[];
 type ComponentName = "Button" | "Checkbox" | "Card" | "Container" | "Dialog" | "TextField" | "TextArea" |
-  "Select" | "RadioGroup" | "Badge" | "Alert" | "Divider" | "Calendar" | "Switch" | "Progress" |
+  "Select" | "RadioGroup" | "Badge" | "Alert" | "Divider" | "Tabs" | "Calendar" | "Switch" | "Progress" |
   "PieChart" | "PercentagePie" | "BarChart" | "LineChart" | "Image" | "Glyph" | "GlyphText" | "SketchIcon";
 export type SketchTheme = {
   defaults?: SketchOptions;
@@ -64,7 +64,7 @@ function drawingOptions(settings: SketchOptions): Options {
   return opts;
 }
 
-export function useSketch(component: ComponentName, props: SketchOptions, defaultShape?: Shape) {
+export function useSketch(component: ComponentName, props: SketchOptions, defaultShape?: Shape, overrides: SketchOptions = {}) {
   const theme = useContext(Context);
   const id = useId();
   const seed = Array.from(id).reduce((value, char) => (Math.imul(31, value) + char.charCodeAt(0)) >>> 0, 17);
@@ -73,24 +73,24 @@ export function useSketch(component: ComponentName, props: SketchOptions, defaul
   const options: Options = {
     roughness: 1.2, bowing: 1, strokeWidth: 1.8, stroke: "var(--scribble-ink, " + colors.ink + ")",
     fill: "var(--scribble-fill, " + colors.citron + ")", fillStyle: "solid", hachureGap: 6,
-    ...drawingOptions(defaults), ...drawingOptions(specific), ...drawingOptions(props)
+    ...drawingOptions(defaults), ...drawingOptions(specific), ...drawingOptions(props), ...drawingOptions(overrides)
   };
   options.seed ??= (seed % 2147483646) || 1;
   options.stroke = resolveColor(options.stroke);
   if (options.fillStyle === "outline") delete options.fill;
   else options.fill = resolveColor(options.fill);
-  const borderRadius = props.borderRadius ?? specific.borderRadius ?? defaults.borderRadius;
-  const shape = props.shape ?? specific.shape ?? defaults.shape ?? (borderRadius === undefined ? defaultShape ?? "rectangle" : "rounded");
-  const shadow = props.shadow ?? specific.shadow ?? defaults.shadow;
-  const elevation = shadow === false ? 0 : props.elevation ?? specific.elevation ?? defaults.elevation ?? (shadow ? 1 : 0);
-  const shadowColor = resolveColor(props.shadowColor ?? specific.shadowColor ?? defaults.shadowColor);
-  const focusColor = resolveColor(props.focusColor ?? specific.focusColor ?? defaults.focusColor);
+  const borderRadius = overrides.borderRadius ?? props.borderRadius ?? specific.borderRadius ?? defaults.borderRadius;
+  const shape = overrides.shape ?? props.shape ?? specific.shape ?? defaults.shape ?? (borderRadius === undefined ? defaultShape ?? "rectangle" : "rounded");
+  const shadow = overrides.shadow ?? props.shadow ?? specific.shadow ?? defaults.shadow;
+  const elevation = shadow === false ? 0 : overrides.elevation ?? props.elevation ?? specific.elevation ?? defaults.elevation ?? (shadow ? 1 : 0);
+  const shadowColor = resolveColor(overrides.shadowColor ?? props.shadowColor ?? specific.shadowColor ?? defaults.shadowColor);
+  const focusColor = resolveColor(overrides.focusColor ?? props.focusColor ?? specific.focusColor ?? defaults.focusColor);
   const stateStyle: Record<string, string | number> = {};
   if (focusColor !== undefined) stateStyle["--scribble-focus"] = focusColor;
-  const hasStates = Boolean(defaults.states || specific.states || props.states);
+  const hasStates = Boolean(defaults.states || specific.states || props.states || overrides.states);
   if (hasStates) {
     for (const state of stateNames) {
-      const style = { ...defaults.states?.[state], ...specific.states?.[state], ...props.states?.[state] };
+      const style = { ...defaults.states?.[state], ...specific.states?.[state], ...props.states?.[state], ...overrides.states?.[state] };
       const fill = resolveColor(style.fill);
       const stroke = resolveColor(style.stroke);
       if (fill !== undefined) stateStyle["--sc-" + state + "-fill"] = fill;
@@ -101,7 +101,7 @@ export function useSketch(component: ComponentName, props: SketchOptions, defaul
   return {
     stateAttributes: { "data-sc-states": hasStates || undefined, style: stateStyle as CSSProperties },
     drawing: { options, shape, borderRadius, elevation, shadowColor },
-    size: props.size ?? specific.size ?? defaults.size ?? "md"
+    size: overrides.size ?? props.size ?? specific.size ?? defaults.size ?? "md"
   };
 }
 

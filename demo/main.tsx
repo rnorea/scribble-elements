@@ -1,12 +1,12 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Checkbox, Card, Container, Dialog, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, TimeInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName, type ContainerEdges, type ContainerEdgePreset,
-  OrderedList, UnorderedList, ListItem, colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant, type OrderedMarkerVariant, type UnorderedMarkerVariant } from "../src";
+  OrderedList, UnorderedList, ListItem, Tabs, colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant, type TabStyleVariant, type OrderedMarkerVariant, type UnorderedMarkerVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
 
-const components = ["Button", "Checkbox", "Card", "Container", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "OrderedList", "UnorderedList", "ListItem", "DateInput", "TimeInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
+const components = ["Button", "Checkbox", "Card", "Container", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "Tabs", "OrderedList", "UnorderedList", "ListItem", "DateInput", "TimeInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
 const shapes: Record<Shape, string> = {
   rectangle: "Rectangle", rounded: "Rounded", pill: "Pill", ellipse: "Ellipse", chamfered: "Chamfered", circle: "Circle", square: "Square"
 };
@@ -19,6 +19,12 @@ const listItems = ["Sketch the outline", "Add color", "Sign the drawing"];
 const orderedMarkers = { period: "Decimal (1, 2)", I: "I", i: "i", k: "k" } satisfies Record<OrderedMarkerVariant, string>;
 const unorderedMarkers = { dot: "Dot", ring: "Ring", diamond: "Diamond", dash: "Dash", start: "Start (*)", plus: "Plus (+)", timeline: "Timeline" } satisfies Record<UnorderedMarkerVariant, string>;
 const timelineTitle = "Drawing steps";
+const tabStyles = { none: "None", underline: "Underline", frame: "Frame" } satisfies Record<TabStyleVariant, string>;
+const tabItems = [
+  { value: "sketch", label: "Sketch", content: "Block out the main shapes with a light pencil." },
+  { value: "ink", label: "Ink", content: "Trace the lines you want to keep." },
+  { value: "color", label: "Color", content: "Fill the larger shapes before adding details." }
+];
 const chartKinds = new Set<Kind>(["PieChart", "PercentagePie", "BarChart", "LineChart"]);
 const glyphKinds = new Set<Kind>(["Glyph", "GlyphText"]);
 const pieKinds = new Set<Kind>(["PieChart", "PercentagePie"]);
@@ -26,7 +32,7 @@ const controlLabels: Partial<Record<Kind, LabelPosition>> = {
   Checkbox: "right", Switch: "right", RadioGroup: "right",
   TextField: "top", TextArea: "top", Select: "top", DateInput: "top", TimeInput: "top"
 };
-const hasInteractiveStates = (kind: Kind) => kind === "Button" || kind === "Container" || Boolean(controlLabels[kind]);
+const hasInteractiveStates = (kind: Kind) => kind === "Tabs" || kind === "Button" || kind === "Container" || Boolean(controlLabels[kind]);
 const previewStates = {
   hover: { fill: palette.lilac },
   focus: { stroke: palette.sky },
@@ -102,7 +108,7 @@ const colors = [
   ["Citron", palette.citron], ["Lilac", palette.lilac], ["Peach", palette.peach],
   ["Sky", palette.sky], ["Rose", palette.rose]
 ] as const;
-const initial = { hideMarker: false, orderedMarker: "period" as OrderedMarkerVariant, unorderedMarker: "dot" as UnorderedMarkerVariant, roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
+const initial = { selectedTabStyle: "underline" as TabStyleVariant, unselectedTabStyle: "none" as TabStyleVariant, hideMarker: false, orderedMarker: "period" as OrderedMarkerVariant, unorderedMarker: "dot" as UnorderedMarkerVariant, roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
   ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
@@ -179,6 +185,14 @@ function example(kind: Kind, s: Settings) {
   if (s.shape === "rounded" || s.shape === "chamfered") lines.push("  borderRadius={" + s.borderRadius + "}");
   if (s.previewInteractiveStates) lines.push("  states={" + JSON.stringify(previewStates) + "}");
   if (s.elevation) lines.push("  elevation={" + s.elevation + "}");
+  if (kind === "Tabs") lines.push(
+    '  label="Drawing steps"',
+    `  selectedStyle={{ variant: "${s.selectedTabStyle}" }}`,
+    `  unselectedStyle={{ variant: "${s.unselectedTabStyle}" }}`,
+    "  items={[",
+    ...tabItems.map(item => `    { value: ${JSON.stringify(item.value)}, label: ${JSON.stringify(item.label)}, content: ${JSON.stringify(item.content)} },`),
+    "  ]}"
+  );
   if (kind === "Container") lines.push("  edges={" + JSON.stringify(getContainerEdges(s), null, 2).replaceAll("\n", "\n  ") + "}");
   if (kind === "TimeInput") lines.push("  picker=" + JSON.stringify(s.timePicker));
   if (kind === "Progress" || kind === "PercentagePie") lines.push("  value={" + s.progress + "}");
@@ -216,7 +230,7 @@ function App() {
     ...(kind === "SketchIcon" && { glyphSize: 40, glyphFillWidth: 3 }) };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { hideMarker, orderedMarker, unorderedMarker, hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
+  const { selectedTabStyle, unselectedTabStyle, hideMarker, orderedMarker, unorderedMarker, hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
   const props = {
     states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
@@ -268,7 +282,9 @@ function App() {
           <div className="stage">
             <i className="cross tl"/><i className="cross tr"/><i className="cross bl"/><i className="cross br"/>
             <div className="specimen" key={kind} data-component={kind} data-chart={chartKinds.has(kind)}>
-              {listDemo ? (kind === "UnorderedList"
+              {kind === "Tabs" ? <Tabs {...props} label="Drawing steps" items={tabItems}
+                selectedStyle={{ variant: selectedTabStyle }} unselectedStyle={{ variant: unselectedTabStyle }} />
+              : listDemo ? (kind === "UnorderedList"
                 ? <UnorderedList markerVariant={unorderedMarker} hideMarker={hideMarker} listTitle={unorderedMarker === "timeline" ? timelineTitle : undefined}>{sampleListItems}</UnorderedList>
                 : <OrderedList markerVariant={orderedMarker} hideMarker={kind === "OrderedList" && hideMarker}>{sampleListItems}</OrderedList>
               ) : <Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
@@ -296,6 +312,14 @@ function App() {
               <input type="checkbox" checked={hideMarker} onChange={e => update("hideMarker", e.target.checked)} />
             </label>
           </div> : <><div className="controls">
+            {kind === "Tabs" && (["selectedTabStyle", "unselectedTabStyle"] as const).map(key =>
+              <label className="field-label" key={key}>{key === "selectedTabStyle" ? "Selected tab style" : "Unselected tab style"}
+                <span className="select-wrap">
+                  <select value={s[key]} onChange={e => update(key, e.target.value as TabStyleVariant)}>
+                    {Object.entries(tabStyles).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select><Icon name="chevron" size={14}/>
+                </span>
+              </label>)}
             {kind === "TimeInput" && <label className="field-label">Time picker<span className="select-wrap">
               <select value={timePicker} onChange={e => update("timePicker", e.target.value as Settings["timePicker"])}>
                 <option value="select">Dropdowns</option><option value="clock">Clock</option>
@@ -406,6 +430,7 @@ function App() {
         <dt>SketchProvider</dt><dd>Set theme.defaults for all components and theme.components for individual component types. Instance props take precedence.</dd>
         <dt>OrderedList ? UnorderedList ? ListItem</dt><dd>Use markerVariant to choose a sketch marker. Set hideMarker on a list to hide its direct items? markers, or on one ListItem to hide just that marker.</dd>
         <dt>Checkbox</dt><dd>Supports checked, defaultChecked, mixed, and markStrokeWidth. Target its frame, mark, and label with data-part selectors.</dd>
+        <dt>Tabs</dt><dd>Provide a label and items with a unique value, label, and content. Use defaultValue for the initial tab or value with onValueChange to control selection. Mark an item disabled to skip it during navigation. Set selectedStyle and unselectedStyle to override inherited drawing props and choose none, underline, or frame.</dd>
         <dt>Container</dt><dd>Use as a wrapper or set dimensions for a standalone background. Set edges to "torn" for all sides or pass top, right, bottom, and left. Each side accepts "smooth", "torn", or an object with amplitude and spacing in pixels. The same seed, dimensions, and options reproduce the frame. On circular and elliptical shapes, each side covers a quarter of the outline.</dd>
       <dt>Dialog</dt><dd>Pass open, onOpenChange, and a title. Place content and actions inside the dialog.</dd>
       </dl></div></Dialog>
