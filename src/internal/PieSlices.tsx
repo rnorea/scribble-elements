@@ -2,7 +2,7 @@ import type { Options } from "roughjs/bin/core";
 import { pen, type ChartDatum } from "./chart";
 import { ChartPaths as Paths } from "./ChartPaths";
 
-export function PieSlices({ values, options, label }: { values: readonly ChartDatum[]; options: Options; label?: (item: ChartDatum) => string }) {
+export function PieSlices({ values, options, label }: { values: readonly ChartDatum[]; options: Options; label?: (item: ChartDatum, index: number) => string | null }) {
   const max = Math.max(0, ...values.map(item => item.value));
   if (!max) return null;
   const total = values.reduce((sum, item) => sum + item.value / max, 0);
@@ -26,7 +26,10 @@ export function PieSlices({ values, options, label }: { values: readonly ChartDa
   });
   return <>
     {slices.map(({ index, slice }) => <Paths key={index} drawable={slice} />)}
-    {label && slices.map(({ index, item, x, y, fontSize }) => <text key={index} data-part="slice-label"
-      x={x} y={y} fontSize={fontSize} textAnchor="middle" dominantBaseline="central">{label(item)}</text>)}
+    {label && slices.map(({ index, item, x, y, fontSize }) => {
+      const text = label(item, index);
+      return text == null ? null : <text key={index} data-part="slice-label"
+        x={x} y={y} fontSize={fontSize} textAnchor="middle" dominantBaseline="central">{text}</text>;
+    })}
   </>;
 }

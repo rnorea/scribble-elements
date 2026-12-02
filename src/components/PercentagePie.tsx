@@ -14,7 +14,8 @@ export function PercentagePie({ value, trackColor = "#eeeede", labelPosition = "
   const label = formatter.format(percent / 100);
   const values = [{ label: "Complete", value: percent }, { label: "Remaining", value: 100 - percent, color: resolveColor(trackColor) }];
   return <Figure {...html} size={size} elevation={drawing.elevation} shadowColor={drawing.shadowColor} summary={label + " complete"}
-    labelPosition={labelPosition} legend={labelPosition !== "inside" && <p>{label} complete</p>}>
-    <Slices values={values} options={drawing.options} label={labelPosition === "inside" ? item => formatter.format(item.value / 100) : undefined} />
+    labelPosition={labelPosition} legend={labelPosition !== "inside" && <p>{label}</p>}>
+    <Slices values={values} options={drawing.options}
+      label={labelPosition === "inside" ? (_, index) => index === (percent === 0 ? 1 : 0) ? label : null : undefined} />
   </Figure>;
 }
