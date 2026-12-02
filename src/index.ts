@@ -10,6 +10,8 @@ export { RadioGroup, type RadioGroupProps, type RadioOption } from "./components
 export { Badge, type BadgeProps } from "./components/Badge";
 export { Alert, type AlertProps } from "./components/Alert";
 export { Divider, type DividerProps } from "./components/Divider";
+export { OrderedList, UnorderedList, ListItem, type OrderedListProps, type UnorderedListProps, type ListItemProps } from "./components/List";
+export type { OrderedMarkerVariant, UnorderedMarkerVariant } from "./components/List";
 export { SketchProvider } from "./theme/theme";
 export type { SketchOptions, SketchTheme, SketchState, SketchStates, SketchStateStyle, Size, Shape, Elevation, LabelPosition } from "./theme/theme";
 export { Dialog, type DialogProps } from "./components/Dialog";

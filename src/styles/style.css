@@ -2,6 +2,64 @@
 @layer theme, base, components, utilities;
 
 @layer base.scribble {
+  @supports (mask-image: url("")) {
+    ul[data-sc-list] > li { --sc-marker-icon: var(--sc-bullet-icon); }
+    ol[data-sc-draw-numbers] > li[data-sc-number-icon] { --sc-marker-icon: var(--sc-number-icon); }
+
+    :is(ul[data-sc-list], ol[data-sc-draw-numbers]) > li {
+      position: relative;
+    }
+    :is(ul[data-sc-list] > li, ol[data-sc-draw-numbers] > li[data-sc-number-icon])::marker {
+      color: transparent;
+    }
+    :where(ul[data-sc-list] > li, ol[data-sc-draw-numbers] > li[data-sc-number-icon])::before {
+      content: "";
+      position: absolute;
+      inset-block-start: calc((1lh - 1.3em) / 2);
+      inset-inline-end: calc(100% + .3em);
+      inline-size: 14em;
+      block-size: 1.3em;
+      background-color: currentColor;
+      mask: var(--sc-marker-icon) right center / auto 100% no-repeat;
+      pointer-events: none;
+      forced-color-adjust: none;
+    }
+    :is(ul[data-sc-list] > li, ol[data-sc-draw-numbers] > li[data-sc-number-icon]):dir(rtl)::before {
+      mask-position: left center;
+    }
+    [data-sc-list][data-sc-hide-marker] > li::before,
+    [data-sc-list] > li[data-sc-hide-marker]::before { content: none; }
+  }
+  [data-sc-list][data-sc-marker-variant="period"] > li { list-style-type: decimal; }
+  [data-sc-list][data-sc-marker-variant="I"] > li { list-style-type: upper-roman; }
+  [data-sc-list][data-sc-marker-variant="i"] > li { list-style-type: lower-roman; }
+  [data-sc-list][data-sc-marker-variant="k"] > li { list-style-type: khmer; }
+  [data-sc-list][data-sc-marker-variant="dot"] > li { list-style-type: "• "; }
+  [data-sc-list][data-sc-marker-variant="ring"] > li { list-style-type: "○ "; }
+  [data-sc-list][data-sc-marker-variant="diamond"] > li { list-style-type: "◇ "; }
+  [data-sc-list][data-sc-marker-variant="dash"] > li { list-style-type: "– "; }
+  [data-sc-list][data-sc-marker-variant="start"] > li { list-style-type: "* "; }
+  [data-sc-list][data-sc-marker-variant="plus"] > li { list-style-type: "+ "; }
+  .sc-list-title { font-weight: 650; }
+  [data-sc-marker-variant="timeline"] {
+    padding-inline-start: 1.45em;
+  }
+  .sc-list-title + [data-sc-marker-variant="timeline"] { margin-block-start: 0; }
+  @supports (mask-image: url("")) {
+    [data-sc-marker-variant="timeline"] > li:not(:last-child) { padding-block-end: .65em; }
+    [data-sc-marker-variant="timeline"]:not([data-sc-hide-marker]) > li::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -.716em;
+      border-inline-start: .09em solid currentColor;
+      opacity: .55;
+      pointer-events: none;
+    }
+    [data-sc-marker-variant="timeline"] > li:last-child::after { inset-block-end: auto; block-size: .5lh; }
+  }
+  :is(ol, ul)[data-sc-hide-marker] > li::marker,
+  li[data-sc-hide-marker]::marker { content: ""; }
   .sc-button,.sc-card,.sc-checkbox,.sc-container{--sc-unit:1rem;position:relative;box-sizing:border-box;color:var(--scribble-text,inherit);font-family:var(--scribble-font,inherit);font-size:var(--scribble-font-size,var(--sc-unit))}
   :is(.sc-button,.sc-card,.sc-checkbox,.sc-container)[data-size=sm]{--sc-unit:.8rem}
   :is(.sc-button,.sc-card,.sc-checkbox,.sc-container)[data-size=lg]{--sc-unit:1.25rem}

@@ -1,16 +1,24 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Checkbox, Card, Container, Dialog, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, TimeInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName, type ContainerEdges, type ContainerEdgePreset,
-  colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant } from "../src";
+  OrderedList, UnorderedList, ListItem, colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant, type OrderedMarkerVariant, type UnorderedMarkerVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
 
-const components = ["Button", "Checkbox", "Card", "Container", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "DateInput", "TimeInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
+const components = ["Button", "Checkbox", "Card", "Container", "TextField", "TextArea", "Select", "RadioGroup", "Badge", "Alert", "Divider", "OrderedList", "UnorderedList", "ListItem", "DateInput", "TimeInput", "Switch", "Progress", "PieChart", "PercentagePie", "BarChart", "LineChart", "Image", "Glyph", "GlyphText", "SketchIcon"] as const;
 const shapes: Record<Shape, string> = {
   rectangle: "Rectangle", rounded: "Rounded", pill: "Pill", ellipse: "Ellipse", chamfered: "Chamfered", circle: "Circle", square: "Square"
 };
 type Kind = typeof components[number];
+function isListKind(kind: Kind) {
+  return kind === "OrderedList" || kind === "UnorderedList" || kind === "ListItem";
+}
+const listItems = ["Sketch the outline", "Add color", "Sign the drawing"];
+
+const orderedMarkers = { period: "Decimal (1, 2)", I: "I", i: "i", k: "k" } satisfies Record<OrderedMarkerVariant, string>;
+const unorderedMarkers = { dot: "Dot", ring: "Ring", diamond: "Diamond", dash: "Dash", start: "Start (*)", plus: "Plus (+)", timeline: "Timeline" } satisfies Record<UnorderedMarkerVariant, string>;
+const timelineTitle = "Drawing steps";
 const chartKinds = new Set<Kind>(["PieChart", "PercentagePie", "BarChart", "LineChart"]);
 const glyphKinds = new Set<Kind>(["Glyph", "GlyphText"]);
 const pieKinds = new Set<Kind>(["PieChart", "PercentagePie"]);
@@ -94,7 +102,7 @@ const colors = [
   ["Citron", palette.citron], ["Lilac", palette.lilac], ["Peach", palette.peach],
   ["Sky", palette.sky], ["Rose", palette.rose]
 ] as const;
-const initial = { roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
+const initial = { hideMarker: false, orderedMarker: "period" as OrderedMarkerVariant, unorderedMarker: "dot" as UnorderedMarkerVariant, roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
   ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
@@ -123,6 +131,18 @@ function Slider({ title, value, max, min = 0, step = .1, unit = "", onChange }: 
 }
 
 function example(kind: Kind, s: Settings) {
+  if (isListKind(kind)) {
+    const tag = kind === "ListItem" ? "OrderedList" : kind;
+    const variant = kind === "UnorderedList" ? s.unorderedMarker : s.orderedMarker;
+    const marker = s.hideMarker ? " hideMarker" : "";
+    return [
+      `import { ${tag}, ListItem } from "scribble-elements";`,
+      "",
+      `<${tag} markerVariant="${variant}"${variant === "timeline" ? ` listTitle="${timelineTitle}"` : ""}${kind === "ListItem" ? "" : marker}>`,
+      ...listItems.map((item, index) => `  <ListItem${kind === "ListItem" && index === 1 ? marker : ""}>${item}</ListItem>`),
+      `</${tag}>`
+    ].join("\n");
+  }
   if (kind === "SketchIcon") return [
     'import { useState } from "react";',
     'import { Button, SketchIcon } from "scribble-elements";',
@@ -196,7 +216,7 @@ function App() {
     ...(kind === "SketchIcon" && { glyphSize: 40, glyphFillWidth: 3 }) };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
+  const { hideMarker, orderedMarker, unorderedMarker, hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
   const props = {
     states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
@@ -207,6 +227,9 @@ function App() {
     fillStyle: fillPreset ? undefined : rest.fillStyle,
     hachureGap: fillPreset ? undefined : hachureGap
   };
+  const listDemo = isListKind(kind);
+  const sampleListItems = listItems.map((item, index) =>
+    <ListItem key={item} hideMarker={kind === "ListItem" && index === 1 && hideMarker}>{item}</ListItem>);
   const code = example(kind,s);
   useEffect(() => {
     if (!copied) return;
@@ -245,17 +268,34 @@ function App() {
           <div className="stage">
             <i className="cross tl"/><i className="cross tr"/><i className="cross bl"/><i className="cross br"/>
             <div className="specimen" key={kind} data-component={kind} data-chart={chartKinds.has(kind)}>
-              {<Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
+              {listDemo ? (kind === "UnorderedList"
+                ? <UnorderedList markerVariant={unorderedMarker} hideMarker={hideMarker} listTitle={unorderedMarker === "timeline" ? timelineTitle : undefined}>{sampleListItems}</UnorderedList>
+                : <OrderedList markerVariant={orderedMarker} hideMarker={kind === "OrderedList" && hideMarker}>{sampleListItems}</OrderedList>
+              ) : <Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
                 glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} iconName={iconName} iconAnimated={iconAnimated} iconNonScalingStroke={iconNonScalingStroke}
                 edges={kind === "Container" ? getContainerEdges(s) : undefined} timePicker={timePicker} onPress={() => setClicks(v=>v+1)} />}
               {kind in icons && <div className="annotation"><HintArrow/><span aria-live="polite">{kind==="Button" ? clicks ? "clicked " + clicks + (clicks===1 ? " time!" : " times!") : "try me!" : kind==="Checkbox" ? "toggle me!" : "paper & ink"}</span></div>}
             </div>
           </div>
-          <div className="preview-foot"><span className="seed">Seed <b>{s.seed}</b></span>
-            <button className="text-btn" onClick={()=>update("seed",s.seed % 9999 + 1 + Math.floor(Math.random()*8000))}><Icon name="dice"/>Shuffle sketch</button></div>
+          {!listDemo && <div className="preview-foot"><span className="seed">Seed <b>{s.seed}</b></span>
+            <button className="text-btn" onClick={()=>update("seed",s.seed % 9999 + 1 + Math.floor(Math.random()*8000))}><Icon name="dice"/>Shuffle sketch</button></div>}
         </section>
         <aside className="inspector panel"><div className="section-head"><h2><Icon name="sliders" size={19}/>Controls</h2><button className="text-btn" onClick={reset}><Icon name="reset" size={14}/>Reset</button></div>
-          <div className="controls">
+          {listDemo ? <div className="controls">
+            <label className="field-label">Marker style<span className="select-wrap">
+              {kind === "UnorderedList"
+                ? <select value={unorderedMarker} onChange={e => update("unorderedMarker", e.target.value as UnorderedMarkerVariant)}>
+                    {Object.entries(unorderedMarkers).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                : <select value={orderedMarker} onChange={e => update("orderedMarker", e.target.value as OrderedMarkerVariant)}>
+                    {Object.entries(orderedMarkers).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>}
+              <Icon name="chevron" size={14}/>
+            </span></label>
+            <label className="ink-control">{kind === "ListItem" ? "Hide second item?s number" : kind === "OrderedList" ? "Hide numbers" : "Hide bullets"}
+              <input type="checkbox" checked={hideMarker} onChange={e => update("hideMarker", e.target.checked)} />
+            </label>
+          </div> : <><div className="controls">
             {kind === "TimeInput" && <label className="field-label">Time picker<span className="select-wrap">
               <select value={timePicker} onChange={e => update("timePicker", e.target.value as Settings["timePicker"])}>
                 <option value="select">Dropdowns</option><option value="clock">Clock</option>
@@ -348,13 +388,14 @@ function App() {
           {advanced && <div className="controls more" id="advanced"><Slider title="Bowing" value={s.bowing} max={5} onChange={v=>update("bowing",v)}/>
             {kind !== "Divider" && kind !== "Image" && ((!glyphKinds.has(kind) && kind !== "SketchIcon") || glyphVariant === "filled") && !s.fillPreset && <Slider title="Hatch spacing" value={s.hachureGap} min={1} max={20} step={1} unit=" px" onChange={v=>update("hachureGap",v)}/>}
             {!glyphKinds.has(kind) && kind !== "SketchIcon" && s.strokePreset !== "none" && <label className="ink-control">Stroke color <input type="color" value={s.ink} onChange={e=>update("ink",e.target.value)}/></label>}</div>}
+          </>}
         </aside>
         <section className="code-panel panel"><div className="section-head"><h2><Icon name="code" size={18}/>Usage</h2><button className="text-btn" onClick={copy}><Icon name={copied==="Copied"?"check":"copy"} size={14}/>{copied || "Copy code"}</button></div>
           <pre><code id="example"><Highlight code={code}/></code></pre></section>
       </div>
     </main>
     <Dialog open={referenceOpen} onOpenChange={setReferenceOpen} title="API reference" fill="var(--paper)">
-      <div className="reference"><p>All components share these drawing props. Each also accepts its native element’s attributes and a ref.</p><dl>
+      <div className="reference"><p>Sketch components share these drawing props. Each also accepts its native element’s attributes and a ref.</p><dl>
         <dt>roughness · bowing · strokeWidth</dt><dd>Control irregularity, curvature, and pen width.</dd>
         <dt>size</dt><dd>Choose sm, md, or lg. Override spacing and typography with scoped CSS variables.</dd>
         <dt>ink · fill · fillStyle</dt><dd>Set stroke color, fill color, and a Rough.js pattern or outline.</dd>
@@ -363,6 +404,7 @@ function App() {
         <dt>elevation · shadow · shadowColor</dt><dd>Elevation starts at 0. Set it to 1, 2, or 3 for a shadow. Use shadow to enable a default shadow or turn it off, and use shadowColor to set its color.</dd>
         <dt>seed · roughOptions</dt><dd>Repeat a drawing with a seed, or supply additional Rough.js options.</dd>
         <dt>SketchProvider</dt><dd>Set theme.defaults for all components and theme.components for individual component types. Instance props take precedence.</dd>
+        <dt>OrderedList ? UnorderedList ? ListItem</dt><dd>Use markerVariant to choose a sketch marker. Set hideMarker on a list to hide its direct items? markers, or on one ListItem to hide just that marker.</dd>
         <dt>Checkbox</dt><dd>Supports checked, defaultChecked, mixed, and markStrokeWidth. Target its frame, mark, and label with data-part selectors.</dd>
         <dt>Container</dt><dd>Use as a wrapper or set dimensions for a standalone background. Set edges to "torn" for all sides or pass top, right, bottom, and left. Each side accepts "smooth", "torn", or an object with amplitude and spacing in pixels. The same seed, dimensions, and options reproduce the frame. On circular and elliptical shapes, each side covers a quarter of the outline.</dd>
       <dt>Dialog</dt><dd>Pass open, onOpenChange, and a title. Place content and actions inside the dialog.</dd>
