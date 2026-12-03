@@ -23,6 +23,7 @@ export type TabsProps = Omit<ComponentPropsWithoutRef<"div">, "children" | "onCh
   tabWidth?: CSSProperties["width"];
   tabHeight?: CSSProperties["height"];
   gap?: CSSProperties["gap"];
+  orientation?: "horizontal" | "vertical";
 };
 
 function cssLength(value: string | number | undefined) {
@@ -30,7 +31,8 @@ function cssLength(value: string | number | undefined) {
 }
 
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(props, ref) {
-  const { sketch, html: { items, label, value, defaultValue, onValueChange, selectedStyle, unselectedStyle, tabWidth, tabHeight, gap, className, ...html } } = splitProps(props);
+  const { sketch, html: { items, label, value, defaultValue, onValueChange, selectedStyle, unselectedStyle, tabWidth, tabHeight, gap, orientation = "horizontal", className, ...html } } = splitProps(props);
+  const vertical = orientation === "vertical";
   const { size, stateAttributes: { style } } = useSketch("Tabs", sketch);
   const selectedSketch = useSketch("Tabs", sketch, undefined, selectedStyle);
   const unselectedSketch = useSketch("Tabs", sketch, undefined, unselectedStyle);
@@ -53,9 +55,9 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(props, r
     let nextIndex: number;
     if (key === "Home") nextIndex = 0;
     else if (key === "End") nextIndex = enabled.length - 1;
-    else if (key === "ArrowLeft" || key === "ArrowRight") {
-      const rtl = getComputedStyle(currentTarget).direction === "rtl";
-      const step = (key === "ArrowRight") !== rtl ? 1 : -1;
+    else if (vertical ? key === "ArrowUp" || key === "ArrowDown" : key === "ArrowLeft" || key === "ArrowRight") {
+      const rtl = !vertical && getComputedStyle(currentTarget).direction === "rtl";
+      const step = ((vertical ? key === "ArrowDown" : key === "ArrowRight") !== rtl) ? 1 : -1;
       nextIndex = (currentIndex + step + enabled.length) % enabled.length;
     } else return;
 
@@ -65,9 +67,9 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(props, r
     select(enabled[nextIndex].value);
   }
 
-  return <div {...html} ref={ref} className={["sc-tabs", className].filter(Boolean).join(" ")} data-size={size}
+  return <div {...html} ref={ref} className={["sc-tabs", className].filter(Boolean).join(" ")} data-size={size} data-orientation={orientation}
     style={{ ...style, ...html.style }}>
-    <div role="tablist" aria-label={label} style={{ gap }}>
+    <div role="tablist" aria-label={label} aria-orientation={orientation} style={{ gap }}>
       {items.map((item, index) => {
         const active = item.value === selected;
         const appearance = active ? selectedSketch : unselectedSketch;
@@ -80,7 +82,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(props, r
           {variant === "frame" && <Drawing {...appearance.drawing} />}
           <span data-part="tab-label">{item.label}</span>
           {variant === "underline" && <span data-part="tab-underline" aria-hidden="true">
-            <Drawing {...appearance.drawing} line="horizontal" />
+            <Drawing {...appearance.drawing} line={orientation} />
           </span>}
         </button>;
       })}

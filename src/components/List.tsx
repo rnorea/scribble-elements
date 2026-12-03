@@ -3,18 +3,26 @@ import { bulletIcons, formatOrdinal, numberIcon } from "../internal/listMarkers"
 import type { ReactNode } from "react";
 
 type MarkerOptions = { hideMarker?: boolean };
+export type ListOrientation = "horizontal" | "vertical";
+type ListOptions = MarkerOptions & { listTitle?: ReactNode; orientation?: ListOrientation };
 
 export type OrderedMarkerVariant = "period" | "I" | "i" | "k";
 export type UnorderedMarkerVariant = "dot" | "ring" | "diamond" | "dash" | "start" | "plus" | "timeline";
 
-export type OrderedListProps = ComponentPropsWithoutRef<"ol"> & MarkerOptions & {
+export type OrderedListProps = ComponentPropsWithoutRef<"ol"> & ListOptions & {
   markerVariant?: OrderedMarkerVariant;
 };
-export type UnorderedListProps = ComponentPropsWithoutRef<"ul"> & MarkerOptions & {
+export type UnorderedListProps = ComponentPropsWithoutRef<"ul"> & ListOptions & {
   markerVariant?: UnorderedMarkerVariant;
-  listTitle?: ReactNode;
 };
 export type ListItemProps = ComponentPropsWithoutRef<"li"> & MarkerOptions;
+
+function withListTitle(list: ReactNode, title: ReactNode) {
+  return title == null ? list : <div className="sc-list-group">
+    <div className="sc-list-title">{title}</div>
+    {list}
+  </div>;
+}
 
 function readOrdinal(element: Element, attribute: "start" | "value") {
   const match = /^[\t\n\f\r ]*([+-]?\d+)/.exec(element.getAttribute(attribute) ?? "");
@@ -23,11 +31,12 @@ function readOrdinal(element: Element, attribute: "start" | "value") {
 }
 
 export const OrderedList = forwardRef<HTMLOListElement, OrderedListProps>(function OrderedList(
-  { hideMarker, markerVariant, role, type, ...html }, ref
+  { hideMarker, markerVariant, listTitle, orientation = "vertical", role, type, ...html }, ref
 ) {
   const listRef = useRef<HTMLOListElement>(null);
+  const hasTitle = listTitle != null;
   const drawNumbers = Boolean(markerVariant || !type || type === "1");
-  useImperativeHandle(ref, () => listRef.current!, []);
+  useImperativeHandle(ref, () => listRef.current!, [hasTitle]);
   useEffect(() => {
     if (!drawNumbers) return;
     const list = listRef.current!;
@@ -54,23 +63,20 @@ export const OrderedList = forwardRef<HTMLOListElement, OrderedListProps>(functi
     });
     observer.observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ["start", "reversed", "value"] });
     return () => observer.disconnect();
-  }, [drawNumbers, markerVariant]);
+  }, [drawNumbers, markerVariant, hasTitle]);
 
-  return <ol {...html} ref={listRef} type={type} role={role ?? (hideMarker ? "list" : undefined)}
-    data-sc-list="" data-sc-draw-numbers={drawNumbers || undefined} data-sc-marker-variant={markerVariant}
-    data-sc-hide-marker={hideMarker || undefined} />;
+  return withListTitle(<ol {...html} ref={listRef} type={type} role={role ?? (hideMarker ? "list" : undefined)}
+    data-sc-list="" data-orientation={orientation} data-sc-draw-numbers={drawNumbers || undefined} data-sc-marker-variant={markerVariant}
+    data-sc-hide-marker={hideMarker || undefined} />, listTitle);
 });
 
 export const UnorderedList = forwardRef<HTMLUListElement, UnorderedListProps>(function UnorderedList(
-  { hideMarker, markerVariant = "dot", listTitle, role, style, ...html }, ref
+  { hideMarker, markerVariant = "dot", listTitle, orientation = "vertical", role, style, ...html }, ref
 ) {
   const list = <ul {...html} ref={ref} role={role ?? "list"}
     style={{ "--sc-bullet-icon": bulletIcons[markerVariant], ...style } as CSSProperties}
-    data-sc-list="" data-sc-marker-variant={markerVariant} data-sc-hide-marker={hideMarker || undefined} />;
-  return listTitle == null ? list : <div className="sc-list-group">
-    <div className="sc-list-title">{listTitle}</div>
-    {list}
-  </div>;
+    data-sc-list="" data-orientation={orientation} data-sc-marker-variant={markerVariant} data-sc-hide-marker={hideMarker || undefined} />;
+  return withListTitle(list, listTitle);
 });
 
 export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(

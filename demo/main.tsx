@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Checkbox, Card, Container, Dialog, TextField, TextArea, Select, RadioGroup, Badge, Alert, Divider, DateInput, TimeInput, Switch, Progress, PieChart, PercentagePie, BarChart, LineChart, Image, Glyph, GlyphText, SketchIcon, sketchIconNames, type SketchIconName, type ContainerEdges, type ContainerEdgePreset,
-  OrderedList, UnorderedList, ListItem, Tabs, colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant, type TabStyleVariant, type OrderedMarkerVariant, type UnorderedMarkerVariant } from "../src";
+  OrderedList, UnorderedList, ListItem, Tabs, colors as palette, fillPresets, strokePresets, type FillPreset, type StrokePreset, type Size, type Shape, type Elevation, type SketchOptions, type LabelPosition, type PieLabelPosition, type GlyphVariant, type TabStyleVariant, type ListOrientation, type OrderedMarkerVariant, type UnorderedMarkerVariant } from "../src";
 import { HintArrow, Logomark, PencilArt } from "./Artwork";
 import { Icon } from "./Icon";
 import "./playground.css";
@@ -18,7 +18,7 @@ const listItems = ["Sketch the outline", "Add color", "Sign the drawing"];
 
 const orderedMarkers = { period: "Decimal (1, 2)", I: "I", i: "i", k: "k" } satisfies Record<OrderedMarkerVariant, string>;
 const unorderedMarkers = { dot: "Dot", ring: "Ring", diamond: "Diamond", dash: "Dash", start: "Start (*)", plus: "Plus (+)", timeline: "Timeline" } satisfies Record<UnorderedMarkerVariant, string>;
-const timelineTitle = "Drawing steps";
+const sampleListTitle = "Drawing steps";
 const tabStyles = { none: "None", underline: "Underline", frame: "Frame" } satisfies Record<TabStyleVariant, string>;
 const tabItems = [
   { value: "sketch", label: "Sketch", content: "Block out the main shapes with a light pencil." },
@@ -108,7 +108,7 @@ const colors = [
   ["Citron", palette.citron], ["Lilac", palette.lilac], ["Peach", palette.peach],
   ["Sky", palette.sky], ["Rose", palette.rose]
 ] as const;
-const initial = { selectedTabStyle: "underline" as TabStyleVariant, unselectedTabStyle: "none" as TabStyleVariant, hideMarker: false, orderedMarker: "period" as OrderedMarkerVariant, unorderedMarker: "dot" as UnorderedMarkerVariant, roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
+const initial = { listOrientation: "vertical" as ListOrientation, tabOrientation: "horizontal" as "horizontal" | "vertical", selectedTabStyle: "underline" as TabStyleVariant, unselectedTabStyle: "none" as TabStyleVariant, hideMarker: false, orderedMarker: "period" as OrderedMarkerVariant, unorderedMarker: "dot" as UnorderedMarkerVariant, roughness: 1.2, strokeWidth: 1.8, size: "md" as Size, fillStyle: "solid", fill: palette.citron as string,
   ink: palette.ink as string, bowing: 1, hachureGap: 6, seed: 42,
   strokePreset: "" as StrokePreset | "" | "none", fillPreset: "" as FillPreset | "",
   shape: "rectangle" as Shape, borderRadius: 8, elevation: 0 as Elevation, progress: 65, labelPosition: "bottom" as PieLabelPosition,
@@ -144,7 +144,7 @@ function example(kind: Kind, s: Settings) {
     return [
       `import { ${tag}, ListItem } from "scribble-elements";`,
       "",
-      `<${tag} markerVariant="${variant}"${variant === "timeline" ? ` listTitle="${timelineTitle}"` : ""}${kind === "ListItem" ? "" : marker}>`,
+      `<${tag} markerVariant="${variant}" orientation="${s.listOrientation}"${(kind === "OrderedList" || variant === "timeline") ? ` listTitle="${sampleListTitle}"` : ""}${kind === "ListItem" ? "" : marker}>`,
       ...listItems.map((item, index) => `  <ListItem${kind === "ListItem" && index === 1 ? marker : ""}>${item}</ListItem>`),
       `</${tag}>`
     ].join("\n");
@@ -187,6 +187,7 @@ function example(kind: Kind, s: Settings) {
   if (s.elevation) lines.push("  elevation={" + s.elevation + "}");
   if (kind === "Tabs") lines.push(
     '  label="Drawing steps"',
+    `  orientation="${s.tabOrientation}"`,
     `  selectedStyle={{ variant: "${s.selectedTabStyle}" }}`,
     `  unselectedStyle={{ variant: "${s.unselectedTabStyle}" }}`,
     "  items={[",
@@ -230,7 +231,7 @@ function App() {
     ...(kind === "SketchIcon" && { glyphSize: 40, glyphFillWidth: 3 }) };
   const s = settings[kind] ?? defaults;
   const update = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [kind]: { ...(prev[kind] ?? defaults), [key]: value } }));
-  const { selectedTabStyle, unselectedTabStyle, hideMarker, orderedMarker, unorderedMarker, hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
+  const { listOrientation, tabOrientation, selectedTabStyle, unselectedTabStyle, hideMarker, orderedMarker, unorderedMarker, hachureGap, strokePreset, fillPreset, progress, labelPosition, glyphText, glyphSize, glyphVariant, glyphFillWidth, iconName, iconAnimated, iconNonScalingStroke, previewInteractiveStates, containerEdges, edgeAmplitude, edgeSpacing, timePicker, ...rest } = s;
   const props = {
     states: previewInteractiveStates ? previewStates : undefined,
     ...rest,
@@ -264,7 +265,7 @@ function App() {
   }
   return <>
     <header className="topbar"><div className="top-inner">
-      <a href="#main" className="brand" aria-label="Scribble UI playground"><Logomark/><span>Scribble <i>UI</i></span></a>
+      <a href="./" className="brand" aria-label="Scribble Elements home"><Logomark/><span>Scribble <i>UI</i></span></a>
       <nav aria-label="Main"><a className="active" href="#main">Playground</a><button onClick={() => setReferenceOpen(true)}>API reference</button></nav>
       <span className="version"><i/>v0.1.0</span>
     </div></header>
@@ -282,11 +283,11 @@ function App() {
           <div className="stage">
             <i className="cross tl"/><i className="cross tr"/><i className="cross bl"/><i className="cross br"/>
             <div className="specimen" key={kind} data-component={kind} data-chart={chartKinds.has(kind)}>
-              {kind === "Tabs" ? <Tabs {...props} label="Drawing steps" items={tabItems}
+              {kind === "Tabs" ? <Tabs {...props} label="Drawing steps" items={tabItems} orientation={tabOrientation}
                 selectedStyle={{ variant: selectedTabStyle }} unselectedStyle={{ variant: unselectedTabStyle }} />
               : listDemo ? (kind === "UnorderedList"
-                ? <UnorderedList markerVariant={unorderedMarker} hideMarker={hideMarker} listTitle={unorderedMarker === "timeline" ? timelineTitle : undefined}>{sampleListItems}</UnorderedList>
-                : <OrderedList markerVariant={orderedMarker} hideMarker={kind === "OrderedList" && hideMarker}>{sampleListItems}</OrderedList>
+                ? <UnorderedList orientation={listOrientation} markerVariant={unorderedMarker} hideMarker={hideMarker} listTitle={unorderedMarker === "timeline" ? sampleListTitle : undefined}>{sampleListItems}</UnorderedList>
+                : <OrderedList orientation={listOrientation} markerVariant={orderedMarker} listTitle={kind === "OrderedList" ? sampleListTitle : undefined} hideMarker={kind === "OrderedList" && hideMarker}>{sampleListItems}</OrderedList>
               ) : <Specimen kind={kind} props={props} progress={progress} labelPosition={labelPosition} glyphText={glyphText}
                 glyphSize={glyphSize} glyphVariant={glyphVariant} glyphFillWidth={glyphFillWidth} iconName={iconName} iconAnimated={iconAnimated} iconNonScalingStroke={iconNonScalingStroke}
                 edges={kind === "Container" ? getContainerEdges(s) : undefined} timePicker={timePicker} onPress={() => setClicks(v=>v+1)} />}
@@ -311,6 +312,12 @@ function App() {
             <label className="ink-control">{kind === "ListItem" ? "Hide second item?s number" : kind === "OrderedList" ? "Hide numbers" : "Hide bullets"}
               <input type="checkbox" checked={hideMarker} onChange={e => update("hideMarker", e.target.checked)} />
             </label>
+            <label className="field-label">List orientation<span className="select-wrap">
+              <select value={listOrientation} onChange={e => update("listOrientation", e.target.value as ListOrientation)}>
+                <option value="vertical">Vertical</option>
+                <option value="horizontal">Horizontal</option>
+              </select><Icon name="chevron" size={14}/>
+            </span></label>
           </div> : <><div className="controls">
             {kind === "Tabs" && (["selectedTabStyle", "unselectedTabStyle"] as const).map(key =>
               <label className="field-label" key={key}>{key === "selectedTabStyle" ? "Selected tab style" : "Unselected tab style"}
@@ -320,6 +327,12 @@ function App() {
                   </select><Icon name="chevron" size={14}/>
                 </span>
               </label>)}
+            {kind === "Tabs" && <label className="field-label">Orientation<span className="select-wrap">
+              <select value={tabOrientation} onChange={e => update("tabOrientation", e.target.value as Settings["tabOrientation"])}>
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
+              </select><Icon name="chevron" size={14}/>
+            </span></label>}
             {kind === "TimeInput" && <label className="field-label">Time picker<span className="select-wrap">
               <select value={timePicker} onChange={e => update("timePicker", e.target.value as Settings["timePicker"])}>
                 <option value="select">Dropdowns</option><option value="clock">Clock</option>

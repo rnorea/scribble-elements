@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import rough from "roughjs";
 import type { Options } from "roughjs/bin/core";
 import type { Elevation, Shape } from "../theme/theme";
@@ -6,6 +6,7 @@ import { containerEdgePath, type ContainerEdgePreset, type ContainerEdges } from
 
 const generator = rough.generator();
 const shadows = ["", "1px 2px 1px", "2px 4px 2px", "3px 6px 4px"];
+const useDrawingLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function frame(shape: Shape, x: number, y: number, width: number, height: number, radius: number | undefined, options: Options) {
   const right = x + width;
@@ -45,10 +46,11 @@ export function Drawing({ options, mark, line, shape = "rectangle", borderRadius
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const [[width, height], setSize] = useState([0, 0]);
-  useEffect(() => {
+  useDrawingLayoutEffect(() => {
     const element = svg.current!;
     const measure = () => {
-      const { width: w, height: h } = element.getBoundingClientRect();
+      // SVG paths use layout dimensions before CSS transforms.
+      const { clientWidth: w, clientHeight: h } = element;
       setSize(old => old[0] === w && old[1] === h ? old : [w, h]);
     };
     measure();

@@ -1,6 +1,21 @@
 import { dot, part } from "./parts";
 
 export const generalIcons = {
+  home: [part("roof", "M3 10 L12 3 L21 10"), part("house", "M5 9 V21 H10 V14 H14 V21 H19 V9")],
+  cube: [
+    part("outline", "M12 2 L21 7 V17 L12 22 L3 17 V7 Z", { closed: true }),
+    part("edges", "M3 7 L12 12 L21 7 M12 12 V22")
+  ],
+  code: [part("brackets", "M8 7 L3 12 L8 17 M16 7 L21 12 L16 17"), part("slash", "M13 4 L11 20")],
+  book: [
+    part("pages", "M12 6 C9 3 5 3 2 5 V19 C6 17 9 18 12 21 C15 18 18 17 22 19 V5 C19 3 15 3 12 6 Z", { closed: true }),
+    part("spine", "M12 6 V21")
+  ],
+  palette: [
+    part("outline", "M20 3 C9 2 3 8 4 15 C5 20 11 22 15 19 C17 17 14 14 17 13 C23 13 24 6 20 3 Z", { closed: true }),
+    ...[[8, 11], [12, 7], [17, 6]].map(([x, y], index) => part("paint-" + index, dot(x, y), { closed: true }))
+  ],
+  scribble: [part("mark", "M4 18 L15 2 L10 20 L22 6 L17 20 L4 7 L21 13 L3 16 L20 3")],
   menu: [
     part("top", "M4 6 H20", { origin: "12px 6px", activeTransform: "translateY(6px) rotate(45deg)" }),
     part("middle", "M4 12 H20", { activeOpacity: 0 }),
