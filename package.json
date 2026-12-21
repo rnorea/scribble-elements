@@ -1,19 +1,15 @@
 {
-  "name": "scribble-elements",
-  "version": "0.1.0",
+  "name": "scribble-elements-workspace",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && vite build --outDir dist-demo"
+    "dev": "npm run dev -w @scribble/docs",
+    "build": "npm run build -w scribble-elements && tsc --noEmit && npm run build -w @scribble/docs"
   },
-  "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./style.css": "./dist/style.css"
-  },
-  "files": ["dist"],
-  "peerDependencies": { "react": ">=18 <20", "react-dom": ">=18 <20" },
-  "dependencies": { "roughjs": "4.6.6" },
   "devDependencies": {
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

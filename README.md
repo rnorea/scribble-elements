@@ -20,28 +20,27 @@ For development, use Node.js 20.19+ on the Node 20 line, or Node.js 22.12+. Apps
 
 ```sh
 npm ci
+npm run build -w scribble-elements
 npm run dev
 ```
 
-Open the local URL printed by Vite to see the landing page. Choose **Playground**, then use **More components** to find previews such as Tabs and the lists.
+Open the local URL printed by Vite. The docs website has Home at `/` and Playground at `/playground`. Home includes the component catalog, drawing-style demo, setup, and minimal usage. Set `VITE_GITHUB_URL` in `apps/docs/.env.local` to point the shared header to your repository.
 
-```sh
-npm run build
-```
+See the [playground layout guide](apps/docs/PLAYGROUND_LAYOUT.md) for the workbench and its source files.
 
-This command type-checks the project and produces two outputs:
+`npm run build` type-checks the workspaces and builds the library and docs site:
 
 | Output | Purpose |
 | --- | --- |
-| `dist/` | Library JavaScript, TypeScript declarations, and `style.css` |
-| `dist-demo/` | Static website with the landing page and playground |
+| `packages/scribble-elements/dist/` | Library JavaScript, declarations, and CSS |
+| `apps/docs/dist/` | Public docs website |
 
-To build a library website in this repository, extend `demo/` and import components from the existing `src/` entry point. Deploy the contents of `dist-demo/` to a static host. For a separate React project, install a tarball so its imports match the future package API.
+When hosting the docs website, serve its `index.html` for the `/playground` route and legacy `/components` links. To install the library in another project, pack the workspace:
 
 ```sh
 # In the Scribble Elements repository
 npm run build
-npm pack
+npm pack -w scribble-elements
 
 # In your React application
 npm install /path/to/scribble-elements-0.1.0.tgz
@@ -49,11 +48,10 @@ npm install /path/to/scribble-elements-0.1.0.tgz
 
 ## Quick start
 
-Import the stylesheet once near the application entry point. The following examples use the installed package.
+Import components directly. Your bundler must support CSS imports. The package entry loads the shared stylesheet automatically.
 
 ```tsx
 import { Button, Card, TextField } from "scribble-elements";
-import "scribble-elements/style.css";
 
 export function SketchForm() {
   return (
@@ -70,6 +68,25 @@ export function SketchForm() {
 ```
 
 ## Theme and drawing options
+
+Choose a drawing style by passing its name to `SketchProvider`. The default is `"none"`, which uses the standard Scribble appearance.
+
+```tsx
+import { Button, SketchProvider, drawingStyles } from "scribble-elements";
+
+export function PaintedButton() {
+  return (
+    <SketchProvider theme="watercolor">
+      <div style={{ background: drawingStyles.watercolor.background }}>
+        <Button>Save sketch</Button>
+        <Button strokeWidth={2}>Use a thicker outline</Button>
+      </div>
+    </SketchProvider>
+  );
+}
+```
+
+Available names are `none`, `pencil`, `chalk`, `marker`, `crayon`, `pen`, `vector`, `oilpaint`, and `watercolor`. The paper color is available in `drawingStyles` for use on your own surfaces. Chalk, crayon, oil paint, and watercolor apply SVG effects to the artwork. Use a nested provider with `theme="none"` to return a subtree to the standard appearance.
 
 `SketchProvider` applies shared options to components in its React subtree. Set app-wide options in `theme.defaults` and named component overrides in `theme.components`.
 
@@ -233,7 +250,9 @@ export function DrawingSteps() {
 | --- | --- |
 | `SketchIcon` | Requires a `name` from `sketchIconNames`. Numeric `size` defaults to 24. `variant` accepts `"stroke"` or `"filled"`; heart and play default to filled. `fillWidth` defaults to 3. Use `active` and `animated` for icons with active states, and `nonScalingStroke` to preserve outline thickness during scaling. |
 | `Glyph` | Draws the first character of `character`. Defaults to `size={48}`, `variant="stroke"`, and `fillWidth={9}`. |
-| `GlyphText` | Draws a string in `text`, including newline-separated lines. Shares glyph sizing and fill options and supports `letterSpacing` (default 0) and `lineHeight` (default 1.15). |
+| `GlyphText` | Draws `text` at a nominal line `height` in pixels (default 48). The SVG scales down to fit its container. Use `letterSpacing` (default 0) and `lineHeight` (default 1.15) to adjust spacing. |
+
+For glyphs, `ink` sets the stroke color. In the `filled` variant, it colors the outline and `fill` colors the interior. The `"ink"` token can be passed to either prop to use the library's ink color.
 
 General icons are `home`, `cube`, `code`, `book`, `palette`, `scribble`, `menu`, `more-horizontal`, `more-vertical`, `close`, `calendar`, `clock`, `chevron-down`, `chevron-right`, `plus`, `minus`, `check`, `arrow-right`, `search`, `heart`, and `play`. Profile icons include `profile`, `profile-cat`, `profile-bear`, `profile-bunny`, `profile-robot`, `profile-alien`, `profile-ghost`, and `profile-astronaut`.
 
@@ -243,7 +262,7 @@ The exported `glyphs` map covers Latin letters, digits, and common symbols. Pass
 
 ## CSS customization
 
-Library styles live in the `base.scribble` CSS layer. Scope custom properties on an app container or use your own stylesheet and `className` overrides. The library also exposes `data-part` selectors for styling component parts.
+Library styles live in the `base.scribble` CSS layer. Scope custom properties on an app container or use your own stylesheet and `className` overrides. The shared drawing fill defaults to transparent. Set `--scribble-fill` to give a subtree a default fill, or pass a `fill` prop to color an individual component. The library also exposes `data-part` selectors for styling component parts.
 
 ```css
 .sketch-app {
@@ -256,17 +275,14 @@ Library styles live in the `base.scribble` CSS layer. Scope custom properties on
 }
 ```
 
-Other variables cover font size and weight, card and container padding, field padding, checkbox size, divider dimensions, chart width, dialog background, and picker colors and widths. See [the stylesheet](src/styles/style.css) for the full list and defaults.
+Other variables cover font size and weight, card and container padding, field padding, checkbox size, divider dimensions, chart width, dialog background, and picker colors and widths. See [the stylesheet](packages/scribble-elements/src/styles/style.css) for the full list and defaults.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `src/index.ts` | Public components, types, presets, and palette exports |
-| `src/components/` | React components |
-| `src/icons/` | Sketch icons, glyph definitions, and SVG rendering |
-| `src/internal/` | Shared implementation helpers and drawing logic |
-| `src/theme/`, `src/presets/`, `src/styles/` | Theme resolution, presets, and styles |
-| `demo/`, `public/` | Playground source and static assets |
+| `packages/scribble-elements/src/` | Library components, styles, drawing logic, and public entry point |
+| `apps/docs/src/components/` | Website components including the shared header |
+| `apps/docs/src/pages/` | Home sections and the public Playground |
+| `apps/docs/src/pages/playground/` | Playground workbench, styles, and JSX editor |
 | `design/logos/` | Project logo artwork |
-| `dist/`, `dist-demo/` | Generated library and playground builds |

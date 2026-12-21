@@ -3,3 +3,18 @@ dist/
 dist-demo/
 .vite/
 *.log
+
+# Local agent skills and settings
+.agents/
+.codex/
+.skills/
+skills/
+SKILL.md
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
