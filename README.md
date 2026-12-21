@@ -7,12 +7,15 @@
 <p align="center"><strong>Hand-drawn React components for forms, charts, and everyday controls.</strong></p>
 
 <p align="center">
+  <a href="packages/scribble-elements/package.json"><img alt="Version v0.1.0" src="https://img.shields.io/badge/version-v0.1.0-505050?style=flat-square" /></a>
   <img alt="React 18 or 19" src="https://img.shields.io/badge/React-18%20%7C%2019-61DAFB?style=flat-square&amp;logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" />
   <img alt="Drawn with Rough.js" src="https://img.shields.io/badge/drawn%20with-Rough.js-FFDA59?style=flat-square" />
 </p>
 
 <p align="center">
+  <a href="https://scribble-elements.pages.dev/">Website</a> &middot;
+  <a href="https://scribble-elements.pages.dev/playground">Playground</a> &middot;
   <a href="#getting-started">Getting started</a> &middot;
   <a href="#installation">Installation</a> &middot;
   <a href="#usage">Usage</a> &middot;
@@ -29,10 +32,10 @@ Run the docs and playground locally with Git, npm, and Node.js 20.19+ on the 20.
 
 ### 1. Clone the repository
 
-On GitHub, choose **Code > HTTPS** and copy the repository URL. Replace `REPOSITORY_URL` with that link before running the commands.
+Run these commands to clone [Scribble Elements](https://github.com/rnorea/scribble-elements) and enter the project folder.
 
 ```sh
-git clone "REPOSITORY_URL" scribble-elements
+git clone https://github.com/rnorea/scribble-elements.git
 cd scribble-elements
 ```
 
@@ -107,6 +110,8 @@ Change `theme` to `"watercolor"` to try a different texture. Keep `seed` fixed t
 
 ## Development
 
+See the [developer guide](docs/development.md) for component development, playground integration, versioning, and deployment.
+
 The [library](packages/scribble-elements/src) and [docs app](apps/docs/src) share an npm workspace. Run `npm run build` from the root to build the library, check TypeScript, and bundle the docs site.
 
 | Workspace | Build output |
@@ -114,4 +119,6 @@ The [library](packages/scribble-elements/src) and [docs app](apps/docs/src) shar
 | [Scribble Elements](packages/scribble-elements) | `packages/scribble-elements/dist/` contains JavaScript, types, and CSS |
 | [Docs and playground](apps/docs/src/pages) | `apps/docs/dist/` contains the static site |
 
-Set `VITE_GITHUB_URL` in `apps/docs/.env.local` to use your repository URL in the navigation and setup guide. When hosting the docs, route `/playground` and legacy `/components` requests to `index.html`.
+The library version, homepage, and repository live in `packages/scribble-elements/package.json`. Run `npm run sync:metadata` after editing these fields to refresh this README and the social preview URL. The library's `npm version` hook runs the same sync automatically.
+
+For forks, set `VITE_GITHUB_URL` in `apps/docs/.env.local` to use your repository URL in the navigation and setup guide. When hosting the docs, route `/playground` and legacy `/components` requests to `index.html`.

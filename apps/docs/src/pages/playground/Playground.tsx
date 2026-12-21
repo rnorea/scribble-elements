@@ -1,3 +1,4 @@
+import { website } from "../../links";
 import { drawingPalette } from "../drawingPalette";
 import {
   useEffect,
@@ -166,8 +167,8 @@ const chartData = [
 ];
 const chartDataProp = "data={" + JSON.stringify(chartData) + "}";
 const sampleImage = {
-  src: "/image-sample.png",
-  alt: "Two floating square tiles with a purple lower layer",
+  src: "/palette.svg",
+  alt: "Scribble Elements paint palette and brush",
   width: 196,
 };
 const radioOptions = [
@@ -203,7 +204,7 @@ const exampleProps: Partial<Record<Kind, string[]>> = {
   BarChart: [chartDataProp],
   LineChart: [chartDataProp],
   Image: [
-    `src="${sampleImage.src}"`,
+    `src="${new URL(sampleImage.src, website).href}"`,
     `alt="${sampleImage.alt}"`,
     `width={${sampleImage.width}}`,
   ],

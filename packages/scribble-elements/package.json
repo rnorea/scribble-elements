@@ -2,8 +2,15 @@
   "name": "scribble-elements",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://scribble-elements.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rnorea/scribble-elements.git",
+    "directory": "packages/scribble-elements"
+  },
   "type": "module",
   "scripts": {
+    "version": "node ../../scripts/sync-metadata.mjs",
     "build": "vite build && tsc -p tsconfig.build.json"
   },
   "exports": {

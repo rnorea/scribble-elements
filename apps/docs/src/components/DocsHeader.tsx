@@ -1,6 +1,8 @@
 ﻿import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SketchIcon } from "scribble-elements";
 
+import { github, version } from "../links";
+
 function LibraryLogo() {
   return (
     <img
@@ -21,7 +23,6 @@ const navItems = [
   { label: "Get started", href: "/#get-started" },
 ];
 
-const github = import.meta.env.VITE_GITHUB_URL || "https://github.com/";
 const shortcuts = [
   { label: "Back to top", href: "#top" },
   ...navItems,
@@ -211,6 +212,7 @@ export function DocsHeader({
         <a className="notebook-brand" href="#top" target="_self">
           <LibraryLogo />
           Scribble Elements
+          <span className="library-version">v{version}</span>
         </a>
         {!actions && (
           <button

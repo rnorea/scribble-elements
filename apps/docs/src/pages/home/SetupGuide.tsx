@@ -1,3 +1,4 @@
+import { github, version } from "../../links";
 import { useEffect, useState } from "react";
 import { Button, SketchProvider } from "scribble-elements";
 import { Icon } from "../playground/Icon";
@@ -60,18 +61,9 @@ export function SketchCounter() {
     </SketchProvider>
   );
 }`;
-const repoPattern =
-  /^https:\/\/github\.com\/([a-z0-9-]+\/[a-z0-9_][a-z0-9_.-]*)\/?$/i;
-
 export function SetupGuide() {
   const [count, setCount] = useState(0);
-  const configured = import.meta.env.VITE_GITHUB_URL || "";
-  const repo = configured.trim().match(repoPattern)?.[1];
-  const clone = repo
-    ? "git clone https://github.com/" +
-      repo +
-      " scribble-elements\ncd scribble-elements"
-    : 'git clone "REPOSITORY_URL" scribble-elements\ncd scribble-elements';
+  const clone = `git clone ${github}.git\ncd scribble-elements`;
 
   return (
     <>
@@ -92,19 +84,8 @@ export function SetupGuide() {
             <div>
               <h3>Clone the repository</h3>
               <p>
-                {repo ? (
-                  <>
-                    Open <a href={configured}>Scribble Elements on GitHub</a>{" "}
-                    and run these commands in your terminal.
-                  </>
-                ) : (
-                  <>
-                    Open the Scribble Elements repository on GitHub. Choose{" "}
-                    <strong>Code &rarr; HTTPS</strong> and copy the link. In
-                    your terminal, replace <code>REPOSITORY_URL</code> with that
-                    link before running the commands.
-                  </>
-                )}
+                Open <a href={github}>Scribble Elements on GitHub</a> and run
+                these commands in your terminal.
               </p>
             </div>
             <CodeBlock title="Terminal" code={clone} />
@@ -164,7 +145,7 @@ export function SetupGuide() {
             </p>
             <CodeBlock
               title="React app"
-              code="npm install /path/to/scribble-elements-0.1.0.tgz"
+              code={`npm install /path/to/scribble-elements-${version}.tgz`}
             />
           </li>
         </ol>

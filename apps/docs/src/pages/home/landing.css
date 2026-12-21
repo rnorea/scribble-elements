@@ -7,7 +7,7 @@
   line-height: 1.5;
   scroll-behavior: smooth;
   --page-bg: #fffefa;
-  --dark-page-bg: #151427;
+  --dark-page-bg: #171717;
   --page-width: 1180px;
   --page-gutter: 1.5rem;
   --ink: #242424;
@@ -19,9 +19,9 @@
   --canvas-bg: #f5f5f5;
   --canvas-dots: #c6c6c6;
   --code-bg: #242424;
-  --code-header: #252247;
-  --code-line: #625d8c;
-  --code-ink: #f2efff;
+  --code-header: #303030;
+  --code-line: #606060;
+  --code-ink: #f5f5f5;
   --muted: #505050;
   --accent: #3455d9;
   --line: #cecece;
@@ -198,6 +198,20 @@ a {
 .notebook-brand {
   font-size: 1.18rem;
   letter-spacing: -0.04em;
+}
+.library-version {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--preview-bg);
+  color: #505050;
+  font: 500 0.75rem/1.4 var(--mono);
+  letter-spacing: normal;
+}
+@media (max-width: 430px) {
+  .notebook-brand .library-version {
+    display: none;
+  }
 }
 .notebook-nav .notebook-source {
   background: var(--ink);

@@ -1,3 +1,4 @@
+import { website, version } from "../../links";
 import { useState } from "react";
 import { Button, Card, Checkbox, Progress } from "scribble-elements";
 import { Icon } from "../playground/Icon";
@@ -270,7 +271,10 @@ export function Home() {
       <footer className="notebook-footer">
         <ComponentPile />
         <div className="notebook-footer-inner">
-          <a href="/">Scribble Elements</a>
+          <a href={website}>
+            Scribble Elements{" "}
+            <span className="library-version">v{version}</span>
+          </a>
           <a href="#top">
             Back to top <span aria-hidden="true">↑</span>
           </a>
