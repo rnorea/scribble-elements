@@ -1196,3 +1196,25 @@ a {
     transition: none;
   }
 }
+
+.usage-guide p + p {
+  margin-top: 1rem;
+}
+.usage-preview {
+  margin-top: 1.5rem;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+@media (min-width: 900px) {
+  .usage-guide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+  }
+  .usage-guide .guide-code {
+    margin: 0;
+  }
+}
