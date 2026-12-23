@@ -3,15 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f5f5" />
+    <meta name="theme-color" content="#fffdf8" />
+    <script>
+      if (localStorage.getItem("scribble-mode") === "dark") {
+        document.documentElement.dataset.mode = "dark";
+      }
+    </script>
     <meta
       name="description"
       content="Hand-drawn React components, icons, and charts powered by Rough.js."
     />
     <meta property="og:url" content="https://scribble-elements.pages.dev/" />
     <link rel="icon" href="/palette.svg" type="image/svg+xml" />
-    <base target="_blank" />
-    <title>Scribble Elements · Hand-drawn React components</title>
   </head>
   <body>
     <div id="root"></div>
