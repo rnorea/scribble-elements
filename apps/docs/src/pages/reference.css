@@ -18,7 +18,7 @@
   line-height: 1.2;
 }
 
-.api-reference table {
+.api-reference :where(article, #api-props) table {
   border: 1px solid var(--line);
   border-radius: 12px;
   border-spacing: 0;
@@ -31,29 +31,29 @@
   overflow-wrap: normal;
   word-break: normal;
 }
-.api-reference :is(th, td) {
+.api-reference :where(article, #api-props) :is(th, td) {
   padding: 14px;
   vertical-align: top;
 }
-.api-reference thead {
+.api-reference :where(article, #api-props) thead {
   background: color-mix(in srgb, var(--accent) 9%, var(--surface));
   font-size: 13px;
 }
-.api-reference tbody :is(th, td) {
+.api-reference :where(article, #api-props) tbody :is(th, td) {
   border-top: 1px solid var(--line);
   font-weight: 500;
 }
-.api-reference tbody tr:hover {
+.api-reference :where(article, #api-props) tbody tr:hover {
   background: color-mix(in srgb, var(--accent) 4%, var(--surface));
 }
-.api-reference tbody :is(th, td):first-child {
+.api-reference :where(article, #api-props) tbody :is(th, td):first-child {
   width: 27%;
 }
-.api-reference table code {
+.api-reference :where(article, #api-props) table code {
   font: 13px/1.65 var(--mono);
   background: none;
 }
-.api-reference tbody :is(th, td):first-child code {
+.api-reference :where(article, #api-props) tbody :is(th, td):first-child code {
   display: block;
   white-space: nowrap;
   background: color-mix(in srgb, var(--accent) 9%, var(--surface));
@@ -63,13 +63,13 @@
   border-radius: 5px;
   padding: 2px 7px;
 }
-.api-reference tbody :is(th, td):first-child code + code {
+.api-reference :where(article, #api-props) tbody :is(th, td):first-child code + code {
   margin-top: 5px;
 }
-.api-reference td p {
+.api-reference :where(article, #api-props) td p {
   margin: 0.4rem 0 0;
 }
-.api-reference caption {
+.api-reference :where(article, #api-props) caption {
   padding-bottom: 12px;
   font-size: 1.15rem;
 }
@@ -83,22 +83,22 @@
   container-type: inline-size;
 }
 @container (max-width:640px) {
-  .api-reference table,
-  .api-reference :is(caption, tbody, tr, td, th) {
+  .api-reference :where(article, #api-props) table,
+  .api-reference :where(article, #api-props) :is(caption, tbody, tr, td, th) {
     display: block;
   }
-  .api-reference table {
+  .api-reference :where(article, #api-props) table {
     background: transparent;
     border: 0;
   }
-  .api-reference thead {
+  .api-reference :where(article, #api-props) thead {
     position: absolute;
     clip-path: inset(50%);
     width: 1px;
     height: 1px;
     overflow: hidden;
   }
-  .api-reference tbody tr {
+  .api-reference :where(article, #api-props) tbody tr {
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 14px;
@@ -106,12 +106,12 @@
     margin-bottom: 10px;
     overflow: auto;
   }
-  .api-reference tbody tr :is(th, td) {
+  .api-reference :where(article, #api-props) tbody tr :is(th, td) {
     padding: 0;
     border: none;
     width: 100%;
   }
-  .api-reference tbody tr :is(th, td):first-child {
+  .api-reference :where(article, #api-props) tbody tr :is(th, td):first-child {
     width: 100%;
     margin-bottom: 10px;
   }
@@ -430,7 +430,7 @@
   .demo-surface {
     padding: 20px 10px;
   }
-  .guide-layout .api-reference :is(th, td) {
+  .guide-layout .api-reference :where(article, #api-props) :is(th, td) {
     font-size: 13px;
     padding: 0.4rem;
   }
