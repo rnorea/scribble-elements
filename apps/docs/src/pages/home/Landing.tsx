@@ -88,7 +88,7 @@ const technologies = [
 ] as const;
 
 export function Home() {
-  const [style, setStyle] = useState<DrawingStyle>("marker");
+  const [style, setStyle] = useState<DrawingStyle>("none");
   return (
     <>
       <title>Scribble Elements | Hand-drawn React components</title>
