@@ -1,6 +1,6 @@
 # Scribble Elements reference
 
-[Back to the README](../README.md)
+[README](../../README.md) | [Usage guides](./reference.md#usage-guides) | [Developer handbook](../../docs/development.md)
 
 ## Quick start
 
@@ -98,7 +98,13 @@ The drawing uses the options relevant to its geometry. For example, a tab underl
 
 Use palette names directly in color props or import their values from `colors`. Color props also accept CSS color strings and custom properties such as `"var(--brand-color)"`.
 
-Browse [all 26 named colors](../packages/scribble-elements/src/theme/colors.ts) or select a swatch in the docs to copy its hex value. For example, `fill="mint"` uses `#a6ecc6`.
+Browse [all 26 named colors](./src/theme/colors.ts) or select a swatch in the docs to copy its hex value. For example, `fill="mint"` uses `#a6ecc6`.
+
+## Usage guides
+
+Choose a component for an example and a link to its source. On the website, each guide also shows the component props and any shared drawing options. For offline lookup, [api.json](./api.json) lists component-specific props under `own` and names the inherited options under `shared`.
+
+[Alert](./guides/Alert.md) · [Badge](./guides/Badge.md) · [BarChart](./guides/BarChart.md) · [Button](./guides/Button.md) · [Calendar](./guides/Calendar.md) · [Card](./guides/Card.md) · [Checkbox](./guides/Checkbox.md) · [Container](./guides/Container.md) · [DateInput](./guides/DateInput.md) · [Dialog](./guides/Dialog.md) · [Divider](./guides/Divider.md) · [Glyph](./guides/Glyph.md) · [GlyphText](./guides/GlyphText.md) · [Image](./guides/Image.md) · [LineChart](./guides/LineChart.md) · [ListItem](./guides/ListItem.md) · [OrderedList](./guides/OrderedList.md) · [PercentagePie](./guides/PercentagePie.md) · [PieChart](./guides/PieChart.md) · [Progress](./guides/Progress.md) · [RadioGroup](./guides/RadioGroup.md) · [Select](./guides/Select.md) · [SketchIcon](./guides/SketchIcon.md) · [SketchProvider](./guides/SketchProvider.md) · [Switch](./guides/Switch.md) · [Tabs](./guides/Tabs.md) · [TextArea](./guides/TextArea.md) · [TextField](./guides/TextField.md) · [TimeInput](./guides/TimeInput.md) · [UnorderedList](./guides/UnorderedList.md)
 
 ## Component reference
 
@@ -205,7 +211,7 @@ export function DrawingSteps() {
 
 For glyphs, `ink` sets the stroke color. In the `filled` variant, it colors the outline and `fill` colors the interior. The `"ink"` token can be passed to either prop to use the library's ink color.
 
-General icons are `github`, `home`, `cube`, `code`, `book`, `palette`, `scribble`, `menu`, `more-horizontal`, `more-vertical`, `close`, `calendar`, `clock`, `chevron-down`, `chevron-right`, `plus`, `minus`, `check`, `arrow-right`, `search`, `heart`, and `play`. Profile icons include `profile`, `profile-cat`, `profile-bear`, `profile-bunny`, `profile-robot`, `profile-alien`, `profile-ghost`, and `profile-astronaut`.
+General icons are `star`, `emphasis-lines`, `loop-arrow`, `reset`, `github`, `home`, `cube`, `code`, `book`, `palette`, `scribble`, `menu`, `more-horizontal`, `more-vertical`, `close`, `calendar`, `clock`, `chevron-down`, `chevron-right`, `plus`, `minus`, `check`, `arrow-right`, `search`, `heart`, and `play`. Profile icons include `profile`, `profile-cat`, `profile-bear`, `profile-bunny`, `profile-robot`, `profile-alien`, `profile-ghost`, and `profile-astronaut`.
 
 `SketchIcon` is decorative by default. Give a standalone icon an accessible label when it conveys meaning, or label the containing button for an icon-only action.
 
@@ -226,4 +232,4 @@ Library styles live in the `base.scribble` CSS layer. Scope custom properties on
 }
 ```
 
-Other variables cover font size and weight, card and container padding, field padding, checkbox size, divider dimensions, chart width, dialog background, and picker colors and widths. See [the stylesheet](../packages/scribble-elements/src/styles/style.css) for the full list and defaults.
+Other variables cover font size and weight, card and container padding, field padding, checkbox size, divider dimensions, chart width, dialog background, and picker colors and widths. See [the stylesheet](./src/styles/style.css) for the full list and defaults.
