@@ -1,0 +1,2090 @@
+{
+  "shared": {
+    "maxRandomnessOffset": {
+      "type": "number",
+      "required": false,
+      "description": "Limits how far drawn points can stray from their original positions."
+    },
+    "roughness": {
+      "type": "number",
+      "required": false,
+      "description": "Controls stroke irregularity. Set to zero for smoother lines.",
+      "default": 1.2
+    },
+    "bowing": {
+      "type": "number",
+      "required": false,
+      "description": "Controls how much a straight stroke curves.",
+      "default": 1
+    },
+    "strokeWidth": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the width of the outline.",
+      "default": 1.8
+    },
+    "curveFitting": {
+      "type": "number",
+      "required": false,
+      "description": "Controls how closely a sketched ellipse follows its intended dimensions."
+    },
+    "curveTightness": {
+      "type": "number",
+      "required": false,
+      "description": "Adjusts tension in curved paths."
+    },
+    "curveStepCount": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the number of steps used to draw curves."
+    },
+    "fillStyle": {
+      "type": "string",
+      "required": false,
+      "description": "Chooses the interior pattern. Use outline to leave the interior empty.",
+      "default": "solid"
+    },
+    "fillWeight": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the thickness of patterned fill strokes."
+    },
+    "hachureAngle": {
+      "type": "number",
+      "required": false,
+      "description": "Rotates hatch lines in degrees."
+    },
+    "hachureGap": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the space between hatch lines.",
+      "default": 6
+    },
+    "simplification": {
+      "type": "number",
+      "required": false,
+      "description": "Simplifies complex paths before drawing."
+    },
+    "dashOffset": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the length of dashes in a dashed fill."
+    },
+    "dashGap": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the space between dashes in a dashed fill."
+    },
+    "zigzagOffset": {
+      "type": "number",
+      "required": false,
+      "description": "Controls the size of zigzag fill strokes."
+    },
+    "seed": {
+      "type": "number",
+      "required": false,
+      "description": "Use a fixed positive number to repeat the same drawing at the same dimensions."
+    },
+    "strokeLineDash": {
+      "type": "number[]",
+      "required": false,
+      "description": "Alternating dash and gap lengths for the outline."
+    },
+    "strokeLineDashOffset": {
+      "type": "number",
+      "required": false,
+      "description": "Shifts the starting point of the outline dash pattern."
+    },
+    "fillLineDash": {
+      "type": "number[]",
+      "required": false,
+      "description": "Alternating dash and gap lengths for fill strokes."
+    },
+    "fillLineDashOffset": {
+      "type": "number",
+      "required": false,
+      "description": "Shifts the starting point of the fill dash pattern."
+    },
+    "disableMultiStroke": {
+      "type": "boolean",
+      "required": false,
+      "description": "Draws the outline with a single pass."
+    },
+    "disableMultiStrokeFill": {
+      "type": "boolean",
+      "required": false,
+      "description": "Draws patterned fill lines with a single pass."
+    },
+    "preserveVertices": {
+      "type": "boolean",
+      "required": false,
+      "description": "Keeps line endpoints aligned with the original vertices."
+    },
+    "fixedDecimalPlaceDigits": {
+      "type": "number",
+      "required": false,
+      "description": "Limits decimal precision in generated path coordinates."
+    },
+    "fillShapeRoughnessGain": {
+      "type": "number",
+      "required": false,
+      "description": "Adds irregularity to solid fill boundaries."
+    },
+    "fill": {
+      "type": "SketchColor",
+      "required": false,
+      "description": "Sets the interior color using a palette name or CSS color."
+    },
+    "stroke": {
+      "type": "SketchColor",
+      "required": false,
+      "description": "Sets the outline color. Takes precedence over ink at the same level."
+    },
+    "size": {
+      "type": "Size",
+      "required": false,
+      "description": "Selects a component size token."
+    },
+    "shape": {
+      "type": "Shape",
+      "required": false,
+      "description": "Chooses the outline geometry."
+    },
+    "borderRadius": {
+      "type": "number",
+      "required": false,
+      "description": "Sets the corner radius in pixels on supported shapes."
+    },
+    "elevation": {
+      "type": "Elevation",
+      "required": false,
+      "description": "Controls shadow depth from 0 to 3."
+    },
+    "shadow": {
+      "type": "boolean",
+      "required": false,
+      "description": "Toggles the default shadow. Set to false to remove elevation."
+    },
+    "shadowColor": {
+      "type": "SketchColor",
+      "required": false,
+      "description": "Sets the color of the shadow."
+    },
+    "strokePreset": {
+      "type": "\"dots\" | \"line\" | \"spike\" | \"dash\" | \"dashShort\" | \"dashLong\" | \"dotsLarge\" | \"dotsSmall\" | \"dashDot\" | \"dashDotDot\" | \"unEven\"",
+      "required": false,
+      "description": "Applies a named stroke pattern."
+    },
+    "fillPreset": {
+      "type": "\"none\" | \"hachure\" | \"hachureDense\" | \"hachureBold\" | \"hachureHeavy\" | \"bamboo\" | \"bambooDense\" | \"bambooHeavy\" | \"lineDash\" | \"dashed\" | \"lineDot\" | \"crossHatch\" | \"crossHatchDense\" | \"grid\" | \"gridDense\" | \"zigzag\" | \"zigzagDense\" | \"zigzagHeavy\" | \"zigzagM\" | \"zigzagW\" | \"dots\" | \"dotsDense\" | \"dashedLong\" | \"dashedY\" | \"dashedX\" | \"solid\" | \"scale\" | \"scaleHeavy\"",
+      "required": false,
+      "description": "Applies a named fill pattern."
+    },
+    "ink": {
+      "type": "SketchColor",
+      "required": false,
+      "description": "Sets the drawing ink when stroke is omitted."
+    },
+    "focusColor": {
+      "type": "SketchColor",
+      "required": false,
+      "description": "Sets the focus indicator color."
+    },
+    "states": {
+      "type": "Partial<Record<\"hover\" | \"focus\" | \"active\" | \"checked\" | \"disabled\", SketchStateStyle>>",
+      "required": false,
+      "description": "Overrides drawing styles for supported interaction states."
+    },
+    "roughOptions": {
+      "type": "Options",
+      "required": false,
+      "description": "Passes additional drawing options to Rough.js."
+    }
+  },
+  "components": {
+    "Button": {
+      "source": "src/components/Button.tsx",
+      "guide": "guides/Button.md",
+      "own": {},
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Card": {
+      "source": "src/components/Card.tsx",
+      "guide": "guides/Card.md",
+      "own": {},
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Checkbox": {
+      "source": "src/components/Checkbox.tsx",
+      "guide": "guides/Checkbox.md",
+      "own": {
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content displayed alongside the control."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "right"
+        },
+        "mixed": {
+          "type": "boolean",
+          "required": false,
+          "description": "Shows an indeterminate state for a partial selection.",
+          "default": false
+        },
+        "markStrokeWidth": {
+          "type": "number",
+          "required": false,
+          "description": "Sets the weight of the check mark independently of the outline."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Container": {
+      "source": "src/components/Container.tsx",
+      "guide": "guides/Container.md",
+      "own": {
+        "edges": {
+          "type": "ContainerEdgePreset | Partial<Record<\"left\" | \"right\" | \"top\" | \"bottom\", ContainerEdge>>",
+          "required": false,
+          "description": "Customize all four sides at once or set each side independently. Defaults to smooth."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "TextField": {
+      "source": "src/components/TextField.tsx",
+      "guide": "guides/TextField.md",
+      "own": {
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "top"
+        },
+        "hint": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Help text for the field."
+        },
+        "error": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Validation feedback for the field."
+        },
+        "endIcon": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Icon shown at the end of the input."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "TextArea": {
+      "source": "src/components/TextArea.tsx",
+      "guide": "guides/TextArea.md",
+      "own": {
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "top"
+        },
+        "hint": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Help text for the field."
+        },
+        "error": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Validation feedback for the field."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Select": {
+      "source": "src/components/Select.tsx",
+      "guide": "guides/Select.md",
+      "own": {
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "top"
+        },
+        "hint": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Help text for the field."
+        },
+        "error": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Validation feedback for the field."
+        },
+        "nativePicker": {
+          "type": "boolean",
+          "required": false,
+          "description": "Uses the browser’s built-in option picker."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "RadioGroup": {
+      "source": "src/components/RadioGroup.tsx",
+      "guide": "guides/RadioGroup.md",
+      "own": {
+        "defaultValue": {
+          "type": "string | (readonly string[] & string)",
+          "required": false,
+          "description": "Initial selection when the component manages its own state."
+        },
+        "legend": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Caption for the group of options."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "right"
+        },
+        "options": {
+          "type": "readonly RadioOption[]",
+          "required": true,
+          "description": "Choices with a value, label and optional disabled state."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Current selection in controlled mode."
+        },
+        "required": {
+          "type": "boolean",
+          "required": false,
+          "description": "Requires a selection before form submission."
+        },
+        "onChange": {
+          "type": "((event: ChangeEvent<HTMLInputElement, Element>) => void)",
+          "required": false,
+          "description": "Called when the user changes the selection."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Badge": {
+      "source": "src/components/Badge.tsx",
+      "guide": "guides/Badge.md",
+      "own": {},
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Alert": {
+      "source": "src/components/Alert.tsx",
+      "guide": "guides/Alert.md",
+      "own": {},
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Divider": {
+      "source": "src/components/Divider.tsx",
+      "guide": "guides/Divider.md",
+      "own": {
+        "orientation": {
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Sets the horizontal or vertical direction.",
+          "default": "horizontal"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Tabs": {
+      "source": "src/components/Tabs.tsx",
+      "guide": "guides/Tabs.md",
+      "own": {
+        "defaultValue": {
+          "type": "string | (readonly string[] & string)",
+          "required": false,
+          "description": "Initial selection when the component manages its own state."
+        },
+        "items": {
+          "type": "readonly TabItem[]",
+          "required": true,
+          "description": "Tab definitions including distinct values, labels and panels."
+        },
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the tab list."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Current selection in controlled mode."
+        },
+        "onValueChange": {
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Receives the selected tab value."
+        },
+        "selectedStyle": {
+          "type": "TabStyle",
+          "required": false,
+          "description": "Appearance of the active tab."
+        },
+        "unselectedStyle": {
+          "type": "TabStyle",
+          "required": false,
+          "description": "Appearance of inactive tabs."
+        },
+        "tabWidth": {
+          "type": "Width<string | number>",
+          "required": false,
+          "description": "Width of each tab button."
+        },
+        "tabHeight": {
+          "type": "Height<string | number>",
+          "required": false,
+          "description": "Height of each tab button."
+        },
+        "gap": {
+          "type": "Gap<string | number>",
+          "required": false,
+          "description": "Spacing between tab buttons."
+        },
+        "orientation": {
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "description": "Sets the horizontal or vertical direction.",
+          "default": "horizontal"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "OrderedList": {
+      "source": "src/components/List.tsx",
+      "guide": "guides/OrderedList.md",
+      "own": {
+        "hideMarker": {
+          "type": "boolean",
+          "required": false,
+          "description": "Hides the list marker."
+        },
+        "listTitle": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Title displayed above the list."
+        },
+        "orientation": {
+          "type": "ListOrientation",
+          "required": false,
+          "description": "Sets the horizontal or vertical direction.",
+          "default": "vertical"
+        },
+        "markerVariant": {
+          "type": "OrderedMarkerVariant",
+          "required": false,
+          "description": "Selects the marker style for list items."
+        }
+      },
+      "shared": []
+    },
+    "UnorderedList": {
+      "source": "src/components/List.tsx",
+      "guide": "guides/UnorderedList.md",
+      "own": {
+        "hideMarker": {
+          "type": "boolean",
+          "required": false,
+          "description": "Hides the list marker."
+        },
+        "listTitle": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Title displayed above the list."
+        },
+        "orientation": {
+          "type": "ListOrientation",
+          "required": false,
+          "description": "Sets the horizontal or vertical direction.",
+          "default": "vertical"
+        },
+        "markerVariant": {
+          "type": "UnorderedMarkerVariant",
+          "required": false,
+          "description": "Selects the marker style for list items.",
+          "default": "dot"
+        }
+      },
+      "shared": []
+    },
+    "ListItem": {
+      "source": "src/components/List.tsx",
+      "guide": "guides/ListItem.md",
+      "own": {
+        "hideMarker": {
+          "type": "boolean",
+          "required": false,
+          "description": "Hides the list marker."
+        }
+      },
+      "shared": []
+    },
+    "SketchProvider": {
+      "source": "src/theme/theme.tsx",
+      "guide": "guides/SketchProvider.md",
+      "own": {
+        "theme": {
+          "type": "\"none\" | \"watercolor\" | \"pencil\" | \"chalk\" | \"marker\" | \"crayon\" | \"pen\" | \"vector\" | \"oilpaint\" | SketchTheme",
+          "required": false,
+          "description": "Sets drawing defaults for all descendants."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "Elements that inherit the drawing theme."
+        }
+      },
+      "shared": []
+    },
+    "Dialog": {
+      "source": "src/components/Dialog.tsx",
+      "guide": "guides/Dialog.md",
+      "own": {
+        "open": {
+          "type": "boolean",
+          "required": true,
+          "description": "Controls whether the dialog is visible."
+        },
+        "onOpenChange": {
+          "type": "(open: boolean) => void",
+          "required": true,
+          "description": "Receives the requested open state."
+        },
+        "title": {
+          "type": "ReactNode",
+          "required": true,
+          "description": "Heading for the dialog."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Calendar": {
+      "source": "src/components/Calendar.tsx",
+      "guide": "guides/Calendar.md",
+      "own": {
+        "value": {
+          "type": "Date | null",
+          "required": false,
+          "description": "Current selection in controlled mode."
+        },
+        "defaultValue": {
+          "type": "Date",
+          "required": false,
+          "description": "Initial selection when the component manages its own state."
+        },
+        "defaultMonth": {
+          "type": "Date",
+          "required": false,
+          "description": "Month displayed when the calendar first opens."
+        },
+        "locale": {
+          "type": "string",
+          "required": false,
+          "description": "Sets the language and regional formatting."
+        },
+        "minDate": {
+          "type": "Date",
+          "required": false,
+          "description": "Earliest selectable date."
+        },
+        "maxDate": {
+          "type": "Date",
+          "required": false,
+          "description": "Latest selectable date."
+        },
+        "onChange": {
+          "type": "((date: Date) => void)",
+          "required": false,
+          "description": "Called when the user changes the selection."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "DateInput": {
+      "source": "src/components/DateInput.tsx",
+      "guide": "guides/DateInput.md",
+      "own": {
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control."
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Field name used for form submission."
+        },
+        "id": {
+          "type": "string",
+          "required": false,
+          "description": "HTML identifier for the field."
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false,
+          "description": "Prevents interaction with the field."
+        },
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Text shown before a value is selected."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "description": "CSS classes for custom styling."
+        },
+        "aria-label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when the field has no visible label."
+        },
+        "value": {
+          "type": "Date | null",
+          "required": false,
+          "description": "Current selection in controlled mode."
+        },
+        "onChange": {
+          "type": "((date: Date) => void)",
+          "required": false,
+          "description": "Called when the user changes the selection."
+        },
+        "defaultValue": {
+          "type": "Date",
+          "required": false,
+          "description": "Initial selection when the component manages its own state."
+        },
+        "defaultMonth": {
+          "type": "Date",
+          "required": false,
+          "description": "Month displayed when the calendar first opens."
+        },
+        "locale": {
+          "type": "string",
+          "required": false,
+          "description": "Sets the language and regional formatting."
+        },
+        "minDate": {
+          "type": "Date",
+          "required": false,
+          "description": "Earliest selectable date."
+        },
+        "maxDate": {
+          "type": "Date",
+          "required": false,
+          "description": "Latest selectable date."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "TimeInput": {
+      "source": "src/components/TimeInput.tsx",
+      "guide": "guides/TimeInput.md",
+      "own": {
+        "label": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible field label."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control."
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Field name used for form submission."
+        },
+        "id": {
+          "type": "string",
+          "required": false,
+          "description": "HTML identifier for the field."
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false,
+          "description": "Prevents interaction with the field."
+        },
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Text shown before a value is selected."
+        },
+        "className": {
+          "type": "string",
+          "required": false,
+          "description": "CSS classes for custom styling."
+        },
+        "aria-label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible name when the field has no visible label."
+        },
+        "value": {
+          "type": "string | null",
+          "required": false,
+          "description": "Time in 24-hour HH:mm format."
+        },
+        "defaultValue": {
+          "type": "string",
+          "required": false,
+          "description": "Initial selection when the component manages its own state."
+        },
+        "locale": {
+          "type": "string",
+          "required": false,
+          "description": "Sets the language and regional formatting."
+        },
+        "onChange": {
+          "type": "((time: string) => void)",
+          "required": false,
+          "description": "Called when the user changes the selection."
+        },
+        "picker": {
+          "type": "\"select\" | \"clock\"",
+          "required": false,
+          "description": "Chooses a list of times or a clock face.",
+          "default": "select"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Switch": {
+      "source": "src/components/Switch.tsx",
+      "guide": "guides/Switch.md",
+      "own": {
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content displayed alongside the control."
+        },
+        "labelPosition": {
+          "type": "LabelPosition",
+          "required": false,
+          "description": "Positions the label relative to the control.",
+          "default": "right"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Progress": {
+      "source": "src/components/Progress.tsx",
+      "guide": "guides/Progress.md",
+      "own": {
+        "value": {
+          "type": "number",
+          "required": false,
+          "description": "Current progress relative to max."
+        },
+        "max": {
+          "type": "number",
+          "required": false,
+          "description": "Value that represents full completion.",
+          "default": 100
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "PieChart": {
+      "source": "src/components/PieChart.tsx",
+      "guide": "guides/PieChart.md",
+      "own": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Title of the chart."
+        },
+        "data": {
+          "type": "readonly ChartDatum[]",
+          "required": true,
+          "description": "Values and labels to plot."
+        },
+        "labelPosition": {
+          "type": "PieLabelPosition",
+          "required": false,
+          "description": "Positions the labels for the slices.",
+          "default": "bottom"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "PercentagePie": {
+      "source": "src/components/PercentagePie.tsx",
+      "guide": "guides/PercentagePie.md",
+      "own": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Title of the chart."
+        },
+        "value": {
+          "type": "number",
+          "required": true,
+          "description": "Completion percentage from 0 to 100."
+        },
+        "trackColor": {
+          "type": "SketchColor",
+          "required": false,
+          "description": "Color of the unfilled portion of the circle."
+        },
+        "labelPosition": {
+          "type": "PieLabelPosition",
+          "required": false,
+          "description": "Positions the percentage label.",
+          "default": "bottom"
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "BarChart": {
+      "source": "src/components/BarChart.tsx",
+      "guide": "guides/BarChart.md",
+      "own": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Title of the chart."
+        },
+        "data": {
+          "type": "readonly ChartDatum[]",
+          "required": true,
+          "description": "Values and labels to plot."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "LineChart": {
+      "source": "src/components/LineChart.tsx",
+      "guide": "guides/LineChart.md",
+      "own": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Title of the chart."
+        },
+        "data": {
+          "type": "readonly ChartDatum[]",
+          "required": true,
+          "description": "Values and labels to plot."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Image": {
+      "source": "src/components/Image.tsx",
+      "guide": "guides/Image.md",
+      "own": {
+        "alt": {
+          "type": "string",
+          "required": true,
+          "description": "Text alternative for the image."
+        },
+        "fit": {
+          "type": "ObjectFit",
+          "required": false,
+          "description": "Controls how the image fits inside its frame.",
+          "default": "cover"
+        },
+        "frameClassName": {
+          "type": "string",
+          "required": false,
+          "description": "CSS classes for the sketch frame."
+        }
+      },
+      "shared": [
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "fill",
+        "stroke",
+        "size",
+        "shape",
+        "borderRadius",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "ink",
+        "focusColor",
+        "states",
+        "roughOptions"
+      ]
+    },
+    "Glyph": {
+      "source": "src/icons/Glyph.tsx",
+      "guide": "guides/Glyph.md",
+      "own": {
+        "glyphs": {
+          "type": "Readonly<Partial<Record<string, GlyphDefinition>>>",
+          "required": false,
+          "description": "Adds or replaces character drawings."
+        },
+        "size": {
+          "type": "number",
+          "required": false,
+          "description": "Glyph size in pixels.",
+          "default": 48
+        },
+        "variant": {
+          "type": "GlyphVariant",
+          "required": false,
+          "description": "Chooses a stroked or filled drawing.",
+          "default": "stroke"
+        },
+        "fillWidth": {
+          "type": "number",
+          "required": false,
+          "description": "Sets stroke thickness for the filled variant.",
+          "default": 9
+        },
+        "character": {
+          "type": "string",
+          "required": false,
+          "description": "First character to draw."
+        }
+      },
+      "shared": [
+        "fill",
+        "stroke",
+        "strokeWidth",
+        "seed",
+        "elevation",
+        "ink",
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "roughOptions",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "focusColor",
+        "states"
+      ]
+    },
+    "GlyphText": {
+      "source": "src/icons/GlyphText.tsx",
+      "guide": "guides/GlyphText.md",
+      "own": {
+        "fillWidth": {
+          "type": "number",
+          "required": false,
+          "description": "Sets stroke thickness for the filled variant.",
+          "default": 9
+        },
+        "glyphs": {
+          "type": "Readonly<Partial<Record<string, GlyphDefinition>>>",
+          "required": false,
+          "description": "Adds or replaces character drawings."
+        },
+        "variant": {
+          "type": "GlyphVariant",
+          "required": false,
+          "description": "Chooses a stroked or filled drawing.",
+          "default": "stroke"
+        },
+        "text": {
+          "type": "string",
+          "required": false,
+          "description": "Text to render as hand-drawn glyphs."
+        },
+        "height": {
+          "type": "number",
+          "required": false,
+          "description": "Nominal line height in pixels.",
+          "default": 48
+        },
+        "letterSpacing": {
+          "type": "number",
+          "required": false,
+          "description": "Extra space between characters.",
+          "default": 0
+        },
+        "lineHeight": {
+          "type": "number",
+          "required": false,
+          "description": "Line spacing multiplier.",
+          "default": 1.15
+        }
+      },
+      "shared": [
+        "ink",
+        "fill",
+        "stroke",
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "strokeWidth",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "seed",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "roughOptions",
+        "elevation",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "focusColor",
+        "states"
+      ]
+    },
+    "SketchIcon": {
+      "source": "src/icons/SketchIcon.tsx",
+      "guide": "guides/SketchIcon.md",
+      "own": {
+        "name": {
+          "type": "\"search\" | \"code\" | \"menu\" | \"check\" | \"reset\" | \"home\" | \"star\" | \"heart\" | \"github\" | \"cube\" | \"book\" | \"palette\" | \"scribble\" | \"more-horizontal\" | \"more-vertical\" | \"close\" | \"calendar\" | \"clock\" | \"chevron-down\" | \"chevron-right\" | \"plus\" | \"minus\" | \"emphasis-lines\" | \"loop-arrow\" | \"arrow-right\" | \"play\" | \"profile\" | \"profile-glasses\" | \"profile-cap\" | \"profile-beanie\" | \"profile-headphones\" | \"profile-aviator-sunglasses\" | \"profile-cowboy-hat\" | \"profile-bow-tie-top-hat\" | \"profile-flower-headband\" | \"profile-graduation-cap\" | \"profile-scarf-earmuffs\" | \"profile-cat\" | \"profile-bear\" | \"profile-bunny\" | \"profile-crown\" | \"profile-robot\" | \"profile-alien\" | \"profile-ghost\" | \"profile-astronaut\"",
+          "required": true,
+          "description": "Icon identifier from sketchIconNames."
+        },
+        "size": {
+          "type": "number",
+          "required": false,
+          "description": "Icon size in pixels.",
+          "default": 24
+        },
+        "active": {
+          "type": "boolean",
+          "required": false,
+          "description": "Shows the active state on supported icons."
+        },
+        "animated": {
+          "type": "boolean",
+          "required": false,
+          "description": "Enables animation on supported icons."
+        },
+        "nonScalingStroke": {
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the stroke width constant as the icon scales."
+        },
+        "variant": {
+          "type": "GlyphVariant",
+          "required": false,
+          "description": "Chooses the icon style. Heart and play default to filled, other icons to stroke."
+        },
+        "fillWidth": {
+          "type": "number",
+          "required": false,
+          "description": "Sets stroke thickness for the filled variant.",
+          "default": 3
+        }
+      },
+      "shared": [
+        "fill",
+        "stroke",
+        "strokeWidth",
+        "seed",
+        "elevation",
+        "ink",
+        "maxRandomnessOffset",
+        "roughness",
+        "bowing",
+        "curveFitting",
+        "curveTightness",
+        "curveStepCount",
+        "fillStyle",
+        "fillWeight",
+        "hachureAngle",
+        "hachureGap",
+        "simplification",
+        "dashOffset",
+        "dashGap",
+        "zigzagOffset",
+        "strokeLineDash",
+        "strokeLineDashOffset",
+        "fillLineDash",
+        "fillLineDashOffset",
+        "disableMultiStroke",
+        "disableMultiStrokeFill",
+        "preserveVertices",
+        "fixedDecimalPlaceDigits",
+        "fillShapeRoughnessGain",
+        "roughOptions",
+        "shadow",
+        "shadowColor",
+        "strokePreset",
+        "fillPreset",
+        "focusColor",
+        "states"
+      ]
+    }
+  }
+}

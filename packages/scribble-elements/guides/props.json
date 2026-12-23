@@ -1,0 +1,397 @@
+{
+  "maxRandomnessOffset": {
+    "description": "Limits how far drawn points can stray from their original positions."
+  },
+  "roughness": {
+    "description": "Controls stroke irregularity. Set to zero for smoother lines.",
+    "default": 1.2
+  },
+  "bowing": {
+    "description": "Controls how much a straight stroke curves.",
+    "default": 1
+  },
+  "strokeWidth": {
+    "description": "Sets the width of the outline.",
+    "default": 1.8
+  },
+  "curveFitting": {
+    "description": "Controls how closely a sketched ellipse follows its intended dimensions."
+  },
+  "curveTightness": {
+    "description": "Adjusts tension in curved paths."
+  },
+  "curveStepCount": {
+    "description": "Sets the number of steps used to draw curves."
+  },
+  "fillStyle": {
+    "description": "Chooses the interior pattern. Use outline to leave the interior empty.",
+    "default": "solid"
+  },
+  "fillWeight": {
+    "description": "Sets the thickness of patterned fill strokes."
+  },
+  "hachureAngle": {
+    "description": "Rotates hatch lines in degrees."
+  },
+  "hachureGap": {
+    "description": "Sets the space between hatch lines.",
+    "default": 6
+  },
+  "simplification": {
+    "description": "Simplifies complex paths before drawing."
+  },
+  "dashOffset": {
+    "description": "Sets the length of dashes in a dashed fill."
+  },
+  "dashGap": {
+    "description": "Sets the space between dashes in a dashed fill."
+  },
+  "zigzagOffset": {
+    "description": "Controls the size of zigzag fill strokes."
+  },
+  "seed": {
+    "description": "Use a fixed positive number to repeat the same drawing at the same dimensions."
+  },
+  "strokeLineDash": {
+    "description": "Alternating dash and gap lengths for the outline."
+  },
+  "strokeLineDashOffset": {
+    "description": "Shifts the starting point of the outline dash pattern."
+  },
+  "fillLineDash": {
+    "description": "Alternating dash and gap lengths for fill strokes."
+  },
+  "fillLineDashOffset": {
+    "description": "Shifts the starting point of the fill dash pattern."
+  },
+  "disableMultiStroke": {
+    "description": "Draws the outline with a single pass."
+  },
+  "disableMultiStrokeFill": {
+    "description": "Draws patterned fill lines with a single pass."
+  },
+  "preserveVertices": {
+    "description": "Keeps line endpoints aligned with the original vertices."
+  },
+  "fixedDecimalPlaceDigits": {
+    "description": "Limits decimal precision in generated path coordinates."
+  },
+  "fillShapeRoughnessGain": {
+    "description": "Adds irregularity to solid fill boundaries."
+  },
+  "fill": {
+    "description": "Sets the interior color using a palette name or CSS color."
+  },
+  "stroke": {
+    "description": "Sets the outline color. Takes precedence over ink at the same level."
+  },
+  "size": {
+    "description": "Selects a component size token."
+  },
+  "shape": {
+    "description": "Chooses the outline geometry."
+  },
+  "borderRadius": {
+    "description": "Sets the corner radius in pixels on supported shapes."
+  },
+  "elevation": {
+    "description": "Controls shadow depth from 0 to 3."
+  },
+  "shadow": {
+    "description": "Toggles the default shadow. Set to false to remove elevation."
+  },
+  "shadowColor": {
+    "description": "Sets the color of the shadow."
+  },
+  "strokePreset": {
+    "description": "Applies a named stroke pattern."
+  },
+  "fillPreset": {
+    "description": "Applies a named fill pattern."
+  },
+  "ink": {
+    "description": "Sets the drawing ink when stroke is omitted."
+  },
+  "focusColor": {
+    "description": "Sets the focus indicator color."
+  },
+  "states": {
+    "description": "Overrides drawing styles for supported interaction states."
+  },
+  "roughOptions": {
+    "description": "Passes additional drawing options to Rough.js."
+  },
+  "children": {
+    "description": "Content displayed alongside the control."
+  },
+  "Checkbox.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "right"
+  },
+  "mixed": {
+    "description": "Shows an indeterminate state for a partial selection.",
+    "default": false
+  },
+  "markStrokeWidth": {
+    "description": "Sets the weight of the check mark independently of the outline."
+  },
+  "label": {
+    "description": "Visible field label."
+  },
+  "TextField.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "top"
+  },
+  "hint": {
+    "description": "Help text for the field."
+  },
+  "error": {
+    "description": "Validation feedback for the field."
+  },
+  "endIcon": {
+    "description": "Icon shown at the end of the input."
+  },
+  "TextArea.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "top"
+  },
+  "Select.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "top"
+  },
+  "nativePicker": {
+    "description": "Uses the browser’s built-in option picker."
+  },
+  "defaultValue": {
+    "description": "Initial selection when the component manages its own state."
+  },
+  "legend": {
+    "description": "Caption for the group of options."
+  },
+  "RadioGroup.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "right"
+  },
+  "options": {
+    "description": "Choices with a value, label and optional disabled state."
+  },
+  "value": {
+    "description": "Current selection in controlled mode."
+  },
+  "required": {
+    "description": "Requires a selection before form submission."
+  },
+  "onChange": {
+    "description": "Called when the user changes the selection."
+  },
+  "Divider.orientation": {
+    "description": "Sets the horizontal or vertical direction.",
+    "default": "horizontal"
+  },
+  "items": {
+    "description": "Tab definitions including distinct values, labels and panels."
+  },
+  "Tabs.label": {
+    "description": "Accessible name of the tab list."
+  },
+  "onValueChange": {
+    "description": "Receives the selected tab value."
+  },
+  "selectedStyle": {
+    "description": "Appearance of the active tab."
+  },
+  "unselectedStyle": {
+    "description": "Appearance of inactive tabs."
+  },
+  "tabWidth": {
+    "description": "Width of each tab button."
+  },
+  "tabHeight": {
+    "description": "Height of each tab button."
+  },
+  "gap": {
+    "description": "Spacing between tab buttons."
+  },
+  "Tabs.orientation": {
+    "description": "Sets the horizontal or vertical direction.",
+    "default": "horizontal"
+  },
+  "hideMarker": {
+    "description": "Hides the list marker."
+  },
+  "listTitle": {
+    "description": "Title displayed above the list."
+  },
+  "OrderedList.orientation": {
+    "description": "Sets the horizontal or vertical direction.",
+    "default": "vertical"
+  },
+  "markerVariant": {
+    "description": "Selects the marker style for list items."
+  },
+  "UnorderedList.orientation": {
+    "description": "Sets the horizontal or vertical direction.",
+    "default": "vertical"
+  },
+  "UnorderedList.markerVariant": {
+    "description": "Selects the marker style for list items.",
+    "default": "dot"
+  },
+  "theme": {
+    "description": "Sets drawing defaults for all descendants."
+  },
+  "SketchProvider.children": {
+    "description": "Elements that inherit the drawing theme."
+  },
+  "open": {
+    "description": "Controls whether the dialog is visible."
+  },
+  "onOpenChange": {
+    "description": "Receives the requested open state."
+  },
+  "Dialog.title": {
+    "description": "Heading for the dialog."
+  },
+  "defaultMonth": {
+    "description": "Month displayed when the calendar first opens."
+  },
+  "locale": {
+    "description": "Sets the language and regional formatting."
+  },
+  "minDate": {
+    "description": "Earliest selectable date."
+  },
+  "maxDate": {
+    "description": "Latest selectable date."
+  },
+  "labelPosition": {
+    "description": "Positions the label relative to the control."
+  },
+  "name": {
+    "description": "Field name used for form submission."
+  },
+  "id": {
+    "description": "HTML identifier for the field."
+  },
+  "disabled": {
+    "description": "Prevents interaction with the field."
+  },
+  "placeholder": {
+    "description": "Text shown before a value is selected."
+  },
+  "className": {
+    "description": "CSS classes for custom styling."
+  },
+  "aria-label": {
+    "description": "Accessible name when the field has no visible label."
+  },
+  "picker": {
+    "description": "Chooses a list of times or a clock face.",
+    "default": "select"
+  },
+  "Switch.labelPosition": {
+    "description": "Positions the label relative to the control.",
+    "default": "right"
+  },
+  "Progress.value": {
+    "description": "Current progress relative to max."
+  },
+  "max": {
+    "description": "Value that represents full completion.",
+    "default": 100
+  },
+  "title": {
+    "description": "Title of the chart."
+  },
+  "data": {
+    "description": "Values and labels to plot."
+  },
+  "PieChart.labelPosition": {
+    "description": "Positions the labels for the slices.",
+    "default": "bottom"
+  },
+  "PercentagePie.value": {
+    "description": "Completion percentage from 0 to 100."
+  },
+  "trackColor": {
+    "description": "Color of the unfilled portion of the circle."
+  },
+  "PercentagePie.labelPosition": {
+    "description": "Positions the percentage label.",
+    "default": "bottom"
+  },
+  "alt": {
+    "description": "Text alternative for the image."
+  },
+  "fit": {
+    "description": "Controls how the image fits inside its frame.",
+    "default": "cover"
+  },
+  "frameClassName": {
+    "description": "CSS classes for the sketch frame."
+  },
+  "glyphs": {
+    "description": "Adds or replaces character drawings."
+  },
+  "Glyph.size": {
+    "description": "Glyph size in pixels.",
+    "default": 48
+  },
+  "Glyph.variant": {
+    "description": "Chooses a stroked or filled drawing.",
+    "default": "stroke"
+  },
+  "Glyph.fillWidth": {
+    "description": "Sets stroke thickness for the filled variant.",
+    "default": 9
+  },
+  "character": {
+    "description": "First character to draw."
+  },
+  "GlyphText.fillWidth": {
+    "description": "Sets stroke thickness for the filled variant.",
+    "default": 9
+  },
+  "GlyphText.variant": {
+    "description": "Chooses a stroked or filled drawing.",
+    "default": "stroke"
+  },
+  "text": {
+    "description": "Text to render as hand-drawn glyphs."
+  },
+  "height": {
+    "description": "Nominal line height in pixels.",
+    "default": 48
+  },
+  "letterSpacing": {
+    "description": "Extra space between characters.",
+    "default": 0
+  },
+  "lineHeight": {
+    "description": "Line spacing multiplier.",
+    "default": 1.15
+  },
+  "SketchIcon.name": {
+    "description": "Icon identifier from sketchIconNames."
+  },
+  "SketchIcon.size": {
+    "description": "Icon size in pixels.",
+    "default": 24
+  },
+  "active": {
+    "description": "Shows the active state on supported icons."
+  },
+  "animated": {
+    "description": "Enables animation on supported icons."
+  },
+  "nonScalingStroke": {
+    "description": "Keeps the stroke width constant as the icon scales."
+  },
+  "SketchIcon.variant": {
+    "description": "Chooses the icon style. Heart and play default to filled, other icons to stroke."
+  },
+  "SketchIcon.fillWidth": {
+    "description": "Sets stroke thickness for the filled variant.",
+    "default": 3
+  }
+}
