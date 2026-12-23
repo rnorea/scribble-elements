@@ -1,6 +1,6 @@
 # Dialog
 
-Native modal controlled by `open` and `onOpenChange`. Supply a `title` and children. Escape and the close button request dismissal.
+Native modal controlled by `open` and `onOpenChange`. Supply a `title` and children. Escape requests dismissal. Include a close or cancel action in the dialog content so users can also dismiss it with a pointer or touch.
 
 ## Usage
 

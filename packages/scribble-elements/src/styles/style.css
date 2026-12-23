@@ -1299,23 +1299,10 @@
   }
   .sc-dialog > [data-part="header"] {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1em;
   }
   .sc-dialog > [data-part="header"] > h2 {
     margin: 0;
     font-size: 1.25em;
-  }
-  .sc-dialog > [data-part="header"] > button {
-    padding: 0.2em 0.45em;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 1.4em;
-    cursor: pointer;
   }
   .sc-dialog > [data-part="content"] {
     position: relative;

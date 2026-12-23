@@ -66,13 +66,6 @@ export function Dialog(props: DialogProps) {
       <Drawing {...drawing} />
       <header data-part="header">
         <h2 id={titleId}>{title}</h2>
-        <button
-          type="button"
-          aria-label="Close dialog"
-          onClick={() => onOpenChange(false)}
-        >
-          ×
-        </button>
       </header>
       <div data-part="content">{children}</div>
     </dialog>
