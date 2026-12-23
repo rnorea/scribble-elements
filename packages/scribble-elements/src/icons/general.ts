@@ -92,6 +92,22 @@ export const generalIcons = {
     }),
   ],
   minus: [part("horizontal", "M5 12 H19")],
+  star: [
+    part(
+      "star",
+      "M12 2 L14.6 9 L22 9 L16 13.6 L18.3 21 L12 16.6 L5.7 21 L8 13.6 L2 9 L9.4 9 Z",
+      { closed: true },
+    ),
+  ],
+  "emphasis-lines": [part("rays", "M2 12 Q5 8 7 2 M8 16 L18 9 M11 22 L22 21")],
+  "loop-arrow": [
+    part("loop", "M2 5 C12 7 17 20 10 20 C4 20 8 6 21 11"),
+    part("tip", "M18 6 L22 11 L16 13"),
+  ],
+  reset: [
+    part("loop", "M4 10 A8.5 8.5 0 1 1 5 17"),
+    part("tip", "M4 5 V10 H9"),
+  ],
   check: [part("check", "M4 12 L9 17 L20 6")],
   "arrow-right": [
     part("arrow", "M4 12 H20 M14 6 L20 12 L14 18", {
