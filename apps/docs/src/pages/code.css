@@ -1,0 +1,112 @@
+.guide-code {
+  margin-top: 1rem;
+  border: 1px solid #161616;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #0002;
+  color: #fff;
+  background: var(--code-bg);
+}
+.guide-toolbar,
+.guide-toolbar button {
+  display: flex;
+  align-items: center;
+}
+.guide-toolbar {
+  justify-content: space-between;
+  background: var(--code-header);
+  padding: 0.2rem 0.6rem 0.2rem 1rem;
+  border-bottom: 1px solid #ffffff20;
+  font: 0.85rem var(--mono);
+}
+.guide-toolbar button {
+  gap: 0.45rem;
+  padding-inline: 0.75rem;
+  border: none;
+  border-radius: 0.45rem;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  font: 600 0.875rem system-ui;
+}
+.guide-toolbar button:hover {
+  background: #484848;
+}
+.guide-toolbar button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.guide-toolbar button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+.guide-toolbar strong {
+  font-weight: 600;
+  color: #dfceff;
+}
+.guide-toolbar strong:before {
+  content: "</>";
+  color: #ffacbd;
+  margin-right: 10px;
+}
+.guide-code pre,
+.api-reference .guide-code pre {
+  display: flex;
+  overflow: auto;
+  margin: 0;
+  padding: 18px 0;
+  background: var(--code-bg);
+  color: #f4efff;
+  white-space: pre;
+  overflow-wrap: normal;
+  font: 14px/1.75 var(--mono);
+  border-radius: 0;
+}
+.guide-code pre code {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0 20px 0 0;
+}
+.line-numbers {
+  flex: none;
+  text-align: right;
+  border-right: 1px solid #ffffff1c;
+  padding-inline: 16px;
+  margin-right: 18px;
+  user-select: none;
+  color: #a49ab9;
+}
+.syntax .token.comment {
+  color: #afa7c3;
+  font-style: italic;
+}
+.syntax :is(.keyword, .boolean, .operator) {
+  color: #f8a6c5;
+}
+.syntax :is(.function-name, .function, .class-name, .tag, .builtin) {
+  color: #cab2ff;
+}
+.syntax :is(.number, .attr-name, .property, .constant) {
+  color: #ffda88;
+}
+.syntax :is(.string, .attr-value, .template-string) {
+  color: #9ce5c5;
+}
+.syntax .punctuation {
+  color: #c0bfd5;
+}
+.syntax .parameter {
+  color: #a7dbff;
+}
+@media (max-width: 520px) {
+  .line-numbers {
+    padding-inline: 9px;
+    margin-right: 10px;
+  }
+  .guide-code pre,
+  .api-reference .guide-code pre {
+    font-size: 13px;
+  }
+}
