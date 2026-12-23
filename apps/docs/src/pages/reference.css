@@ -320,6 +320,7 @@
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+  --scribble-fill: color-mix(in srgb, var(--paper) 30%, white);
 }
 .demo-content:is(
   [data-kind*="Chart"],
