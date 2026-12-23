@@ -1,3 +1,5 @@
+import { SketchIcon } from "scribble-elements";
+
 const shapes = {
   button: (
     <>
@@ -24,11 +26,6 @@ const shapes = {
       <circle cx="15" cy="17" r="2" />
     </>
   ),
-  reset: (
-    <>
-      <path d="M4 10a8 8 0 1 1 1 7M4 5v5h5" />
-    </>
-  ),
   dice: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="3" />
@@ -42,16 +39,6 @@ const shapes = {
     <>
       <rect x="8" y="8" width="12" height="13" rx="2" />
       <path d="M16 8V4H4v12h4" />
-    </>
-  ),
-  code: (
-    <>
-      <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />
-    </>
-  ),
-  arrow: (
-    <>
-      <path d="M4 12h15m-6-6 6 6-6 6" />
     </>
   ),
   chevron: <path d="m6 9 6 6 6-6" />,
@@ -74,7 +61,6 @@ const shapes = {
   field: <path d="M4 6h16v12H4zM8 10v4" />,
   list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
   chart: <path d="M4 4v16h16M9 15v-4m5 4V7m5 8v-6" />,
-  check: <path d="m4 12 5 5L20 6" />,
   close: <path d="m6 6 12 12M6 18 18 6" />,
   book: (
     <>
@@ -86,9 +72,25 @@ export function Icon({
   name,
   size = 16,
 }: {
-  name: keyof typeof shapes;
+  name: keyof typeof shapes | "arrow" | "code" | "check" | "reset";
   size?: number;
 }) {
+  if (
+    name === "arrow" ||
+    name === "code" ||
+    name === "check" ||
+    name === "reset"
+  ) {
+    return (
+      <SketchIcon
+        name={name === "arrow" ? "arrow-right" : name}
+        size={size}
+        stroke="currentColor"
+        roughness={0.45}
+        seed={7}
+      />
+    );
+  }
   return (
     <svg
       width={size}
