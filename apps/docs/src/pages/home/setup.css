@@ -1,0 +1,44 @@
+.setup-guide ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.setup-guide ol > li {
+  counter-increment: step;
+}
+.setup-guide ol > li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line);
+}
+
+.setup-guide h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.5rem;
+}
+.setup-guide h3::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1.5px solid;
+  border-radius: 45% 53% 48% 51%;
+  font: 500 0.9rem var(--mono);
+  rotate: -5deg;
+}
+.usage-guide p + p {
+  margin-top: 1rem;
+}
+.usage-preview {
+  margin-top: 1.5rem;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}

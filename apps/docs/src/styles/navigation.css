@@ -1,0 +1,245 @@
+.notebook-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--page-bg);
+  border-bottom: 1px solid var(--line);
+}
+.notebook-nav,
+.notebook-footer-inner,
+.notebook > main {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width));
+  margin-inline: auto;
+}
+.notebook-nav,
+.notebook-nav a,
+.site-menu,
+.notebook-links,
+.search-launch,
+.mode-toggle,
+.menu-toggle,
+.command button {
+  display: flex;
+  align-items: center;
+}
+.notebook-nav {
+  min-height: 60px;
+  gap: 12px;
+}
+.notebook-nav a {
+  text-decoration: none;
+  min-height: 44px;
+}
+.notebook-brand {
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+.site-menu {
+  gap: 25px;
+  margin-right: auto;
+  margin-left: clamp(10px, 3vw, 56px);
+}
+.notebook-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+.site-menu a {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 650;
+  position: relative;
+}
+.site-menu a[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.site-menu a:hover {
+  color: var(--accent);
+}
+.site-menu .nav-stroke {
+  position: absolute;
+  inset: auto -0.25em 2px;
+  width: calc(100% + 0.5em);
+  height: 0.45em;
+  pointer-events: none;
+  color: var(--lavender);
+}
+.notebook-monogram {
+  width: 32px;
+  height: 32px;
+}
+.search-launch,
+.mode-toggle,
+.command button,
+.menu-toggle {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  justify-content: center;
+  min-height: 44px;
+  min-width: 40px;
+}
+.search-launch {
+  gap: 9px;
+  padding: 0 11px;
+  font: 500 13px var(--sans);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--surface);
+  min-height: 39px;
+}
+.search-launch kbd {
+  margin-left: 22px;
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--tint);
+}
+.mode-toggle:hover,
+.menu-toggle:hover,
+.search-launch:hover {
+  background: var(--tint);
+  border-radius: 10px;
+}
+.menu-toggle {
+  display: none;
+}
+.nav-github {
+  justify-content: center;
+  width: 40px;
+}
+.command {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: min(94%, 570px);
+  box-shadow: 0 24px 90px #0003;
+}
+.command::backdrop {
+  background: #0008;
+  backdrop-filter: blur(4px);
+}
+.command > div > div {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+.command input {
+  background: none;
+  flex: 1;
+  color: inherit;
+  border: 0;
+  min-width: 0;
+  font: inherit;
+}
+.command section {
+  max-height: 52dvh;
+  overflow: auto;
+  padding: 12px;
+}
+.command section a {
+  padding: 12px;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.command section a:is(:hover, :focus) {
+  background: var(--tint);
+  border-radius: 8px;
+}
+.notebook-skip {
+  position: fixed;
+  top: 0;
+  z-index: 40;
+  padding: 12px;
+  background: var(--surface);
+  transform: translateY(-150%);
+}
+.notebook-skip:focus {
+  transform: none;
+}
+.notebook[data-playground="true"] {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 951px) {
+  .notebook[data-playground="true"] {
+    height: 100dvh;
+  }
+}
+@media (max-width: 1060px) {
+  .search-launch :is(span, kbd) {
+    display: none;
+  }
+  .search-launch {
+    border: 0;
+    background: none;
+  }
+}
+@media (max-width: 950px) {
+  .notebook-nav {
+    min-height: 56px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .notebook-brand {
+    margin-right: auto;
+    font-size: 17px;
+  }
+  .menu-toggle {
+    display: flex;
+    order: 2;
+  }
+  .menu-toggle span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .site-menu {
+    order: 3;
+    display: none;
+    width: 100%;
+    margin: 0;
+    padding: 8px 0 15px;
+  }
+  .site-menu[data-open="true"] {
+    display: block;
+  }
+  .notebook-links {
+    display: block;
+  }
+  .site-menu a {
+    width: fit-content;
+  }
+  .notebook-monogram {
+    width: 31px;
+  }
+}
+@media (max-width: 490px) {
+  .notebook-nav .nav-github {
+    display: none;
+  }
+  .notebook-nav {
+    gap: 0;
+  }
+  .notebook-brand {
+    font-size: clamp(14px, 4vw, 17px);
+    gap: 5px;
+  }
+  .notebook-nav .search-launch {
+    padding: 0;
+  }
+}
+@media (min-width: 491px) {
+  .mobile-git {
+    display: none;
+  }
+}

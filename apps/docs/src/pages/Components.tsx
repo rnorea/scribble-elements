@@ -1,7 +1,10 @@
+import { Sidebar } from "./Sidebar";
+
+import { Link } from "react-router";
 import { drawingPalette } from "./drawingPalette";
 import { useState, type CSSProperties } from "react";
 import { Icon } from "./playground/Icon";
-import { componentGroups, componentNames } from "./catalog";
+import { guideNames, guideGroups, componentPath } from "./catalog";
 import {
   Button,
   Badge,
@@ -74,37 +77,61 @@ const examples = {
 };
 const drawingStyleNames = Object.keys(drawingStyles) as DrawingStyle[];
 
+function Examples({ query = "" }: { query?: string }) {
+  return (
+    <div className="examples">
+      {Object.entries(examples)
+        .filter(([name]) => name.toLowerCase().includes(query))
+        .map(([name, example]) => (
+          <div key={name} className="example-card" data-component={name}>
+            <div className="example-preview">{example}</div>
+            <Link to={componentPath(name)} aria-label={name + " guide"}>
+              {name}
+              <span aria-hidden="true">&#8594;</span>
+            </Link>
+          </div>
+        ))}
+    </div>
+  );
+}
+
+export function Featured() {
+  return (
+    <section className="landing-detail">
+      <div className="catalog-heading">
+        <h2>Featured components</h2>
+        <Link className="guide-next" to="/components">
+          Browse all components &rarr;
+        </Link>
+      </div>
+      <Examples />
+    </section>
+  );
+}
+
 export function Components() {
-  const [theme, setTheme] = useState<DrawingStyle>("none");
-  const { background, sample } = drawingPalette(theme);
-  const [colorStatus, setColorStatus] = useState("");
-  async function copyColor(name: string, value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setColorStatus(`Copied ${name} · ${value}`);
-    } catch {
-      setColorStatus(`Copy unavailable. ${name} is ${value}.`);
-    }
-  }
   const [search, setSearch] = useState("");
-  const query = search.toLowerCase().replace(/\s/g, "");
-  const groups = componentGroups
+  const query = search.toLowerCase().replace(/[\s-]/g, "");
+  const groups = guideGroups
     .map((group) => ({
       ...group,
       items: group.items.filter((item) => item.toLowerCase().includes(query)),
     }))
     .filter((group) => group.items.length);
+
   return (
-    <>
+    <main className="docs-page guide-layout" id="main" tabIndex={-1}>
+      <Sidebar />
+      <title>Components | Scribble Elements</title>
       <section
         className="landing-detail landing-catalog"
         id="components"
         aria-labelledby="components-title"
       >
         <div className="catalog-heading">
-          <h2 id="components-title">
-            Components <sup>{componentNames.length}</sup>
-          </h2>
+          <h1 id="components-title">
+            Overview <sup>{guideNames.length}</sup>
+          </h1>
           <label className="catalog-search">
             <Icon name="search" size={20} />
             <input
@@ -116,31 +143,21 @@ export function Components() {
             />
           </label>
         </div>
-        <div className="examples">
-          {Object.entries(examples)
-            .filter(([name]) => name.toLowerCase().includes(query))
-            .map(([name, example]) => (
-              <div key={name} className="example-card" data-component={name}>
-                <div className="example-preview">{example}</div>
-                <a
-                  href={"/playground?component=" + name}
-                  aria-label={"Open " + name + " in playground"}
-                >
-                  {name}
-                  <span aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
-            ))}
-        </div>
+
+        <p>
+          Choose a guide for usage examples, props and source code.{" "}
+          <Link to="/components/reference">Full API reference</Link>
+        </p>
+        <Examples query={query} />
         <div className="directory">
           {groups.map((group) => (
             <div key={group.name}>
-              <h3>{group.name}</h3>
+              <h2>{group.name}</h2>
               <div>
                 {group.items.map((name) => (
-                  <a key={name} href={"/playground?component=" + name}>
+                  <Link key={name} to={componentPath(name)}>
                     {name}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -153,86 +170,111 @@ export function Components() {
           )}
         </div>
       </section>
-      <section
-        className="landing-detail"
-        id="themes"
-        aria-labelledby="themes-title"
-      >
-        <div>
+    </main>
+  );
+}
+
+export function ThemeSample() {
+  const [theme, setTheme] = useState<DrawingStyle>("none");
+  const { background, sample } = drawingPalette(theme);
+
+  return (
+    <section
+      className="landing-detail"
+      id="themes"
+      aria-labelledby="themes-title"
+    >
+      <div>
+        <div className="catalog-heading">
           <h2 id="themes-title">Try a drawing style</h2>
-          <div className="landing-inks" aria-label="Drawing style" role="group">
-            {drawingStyleNames.map((name) => {
-              const preset = drawingPalette(name);
-              return (
-                <button
-                  type="button"
-                  key={name}
-                  aria-pressed={theme === name}
-                  style={
-                    {
-                      "--sample-ink": preset.sample.fill,
-                      "--sample-stroke": preset.sample.stroke,
-                    } as CSSProperties
-                  }
-                  onClick={() => setTheme(name)}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
-        <div className="landing-theme-paper" data-theme={theme}>
-          <Card
-            className="theme-sample"
-            shape="rounded"
-            seed={73}
-            fill={background}
-          >
-            <SketchProvider theme={theme}>
-              <Checkbox defaultChecked {...sample} seed={14}>
-                Show guidelines
-              </Checkbox>
-              <Switch defaultChecked {...sample} seed={16}>
-                Snap to grid
-              </Switch>
-              <Card {...sample}>Simple Card</Card>
-            </SketchProvider>
-          </Card>
-        </div>
-      </section>
-      <section
-        className="landing-detail"
-        id="colors"
-        aria-labelledby="colors-title"
-      >
-        <div>
-          <h2 id="colors-title">Colors</h2>
-          <p>
-            Use a color name in a prop like <code>fill="sky"</code> or select a
-            swatch to copy its hex value.
-          </p>
-          <p className="color-status" role="status">
-            {colorStatus}
-          </p>
-        </div>
-        <ul className="docs-colors">
-          {Object.entries(colors).map(([name, value]) => (
-            <li key={name}>
+        <div className="landing-inks" aria-label="Drawing style" role="group">
+          {drawingStyleNames.map((name) => {
+            const preset = drawingPalette(name);
+            return (
               <button
                 type="button"
-                onClick={() => copyColor(name, value)}
-                aria-label={`Copy ${name} ${value}`}
+                key={name}
+                aria-pressed={theme === name}
+                style={
+                  {
+                    "--sample-ink": preset.sample.fill,
+                    "--sample-stroke": preset.sample.stroke,
+                  } as CSSProperties
+                }
+                onClick={() => setTheme(name)}
               >
-                <i style={{ background: value }} aria-hidden="true" />
-                <strong>{name}</strong>
-                <code>{value}</code>
-                <Icon name="copy" />
+                {preset.label}
               </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+            );
+          })}
+        </div>
+      </div>
+      <div className="landing-theme-paper" data-theme={theme}>
+        <Card
+          className="theme-sample"
+          shape="rounded"
+          seed={73}
+          fill={background}
+        >
+          <SketchProvider theme={theme}>
+            <Checkbox defaultChecked {...sample} seed={14}>
+              Show guidelines
+            </Checkbox>
+            <Switch defaultChecked {...sample} seed={16}>
+              Snap to grid
+            </Switch>
+            <Card {...sample}>Simple Card</Card>
+          </SketchProvider>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+export function Colors() {
+  const [colorStatus, setColorStatus] = useState("");
+  async function copyColor(name: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setColorStatus(`Copied ${name} · ${value}`);
+    } catch {
+      setColorStatus(`Copy unavailable. ${name} is ${value}.`);
+    }
+  }
+
+  return (
+    <section
+      className="landing-detail"
+      id="colors"
+      aria-labelledby="colors-title"
+    >
+      <div>
+        <h2 id="colors-title">Colors</h2>
+        <p>
+          Use a color name in a prop like <code>fill="sky"</code> or select a
+          swatch to copy its hex value.
+        </p>
+        <p className="color-status" role="status">
+          {colorStatus}
+        </p>
+      </div>
+      <ul className="docs-colors">
+        {Object.entries(colors).map(([name, value]) => (
+          <li key={name}>
+            <button
+              type="button"
+              onClick={() => copyColor(name, value)}
+              aria-label={`Copy ${name} ${value}`}
+            >
+              <i style={{ background: value }} aria-hidden="true" />
+              <strong>{name}</strong>
+              <code>{value}</code>
+              <Icon name="copy" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
