@@ -1,0 +1,75 @@
+.code-panel {
+  min-width: 0;
+  overflow: auto;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  color-scheme: dark;
+  --line: var(--code-line);
+  --focus: #dedede;
+}
+.code-panel .section-head {
+  background: var(--code-header);
+}
+.code-panel .section-head h2 span {
+  font: 12px var(--mono);
+  color: #cdcdcd;
+}
+.code-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.copy-button {
+  border-color: var(--line);
+  font-size: 13px;
+}
+.copy-button:hover {
+  background: var(--code-line);
+}
+.copy-button:last-child {
+  background: #dedede;
+  color: #202020;
+}
+.copy-button:last-child:hover {
+  background: #f5f5f5;
+}
+.copy-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.code-panel pre,
+.code-editor {
+  margin: 0;
+  padding: 16px;
+  font: 13px/1.65 var(--mono);
+}
+.code-panel pre {
+  min-height: 270px;
+  max-height: 65vh;
+  overflow: auto;
+}
+.code-panel code {
+  font: inherit;
+}
+.code-editor {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  resize: vertical;
+  border: 0;
+  background: inherit;
+  color: inherit;
+}
+.code-editor:focus-visible {
+  outline-offset: -4px;
+}
+.code-error {
+  margin: 0;
+  padding: 8px 16px;
+  color: #ffb9ab;
+  font-size: 13px;
+}
+.code-mode {
+  padding: 12px 16px;
+  font-size: 13px;
+}
