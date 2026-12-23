@@ -22,11 +22,17 @@
     "./style.css": {
       "development": "./src/styles/style.css",
       "default": "./dist/style.css"
-    }
+    },
+    "./reference.md": "./reference.md",
+    "./guides/*.md": "./guides/*.md",
+    "./api.json": "./api.json"
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "reference.md",
+    "guides",
+    "api.json"
   ],
   "peerDependencies": {
     "react": ">=18 <20",
