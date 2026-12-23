@@ -111,6 +111,7 @@ const initial = {
   edgeAmplitude: 8,
   edgeSpacing: 9,
   timePicker: "select" as "select" | "clock",
+  hour12: undefined as boolean | undefined,
 };
 export type Settings = typeof initial;
 export const defaultShapes: Partial<Record<Kind, Shape>> = {

@@ -76,6 +76,7 @@ function Specimen({ kind, settings: s, onPress }: SpecimenProps) {
     iconAnimated,
     iconNonScalingStroke,
     timePicker,
+    hour12,
   } = s;
   const [activeIcon, setActiveIcon] = useState<SketchIconName | null>(null);
   const iconActive = activeIcon === iconName;
@@ -204,6 +205,7 @@ function Specimen({ kind, settings: s, onPress }: SpecimenProps) {
           label="Time"
           labelPosition={label}
           picker={timePicker}
+          hour12={hour12}
         />
       );
     case "Switch":

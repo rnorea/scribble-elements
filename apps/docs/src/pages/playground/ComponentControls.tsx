@@ -72,6 +72,7 @@ export function ComponentControls({
     edgeAmplitude,
     edgeSpacing,
     timePicker,
+    hour12,
   } = s;
   const listDemo = isListKind(kind);
   const glyphControls = glyphKinds.has(kind) || kind === "SketchIcon";
@@ -210,6 +211,25 @@ export function ComponentControls({
             >
               <option value="select">Dropdowns</option>
               <option value="clock">Clock</option>
+            </select>
+            <Icon name="chevron" size={14} />
+          </span>
+        </label>
+      )}
+      {kind === "TimeInput" && (
+        <label className="field-label">
+          Time format
+          <span className="select-wrap">
+            <select
+              value={hour12 === undefined ? "default" : hour12 ? "12" : "24"}
+              onChange={(event) => {
+                const format = event.target.value;
+                update("hour12", format === "default" ? undefined : format === "12");
+              }}
+            >
+              <option value="default">Picker default</option>
+              <option value="24">24-hour</option>
+              <option value="12">AM/PM</option>
             </select>
             <Icon name="chevron" size={14} />
           </span>

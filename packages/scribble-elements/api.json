@@ -1381,6 +1381,11 @@
           "required": false,
           "description": "Chooses a list of times or a clock face.",
           "default": "select"
+        },
+        "hour12": {
+          "type": "boolean",
+          "required": false,
+          "description": "Display AM/PM instead of 24-hour time. Defaults to true for the clock picker."
         }
       },
       "shared": [

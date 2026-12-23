@@ -21,6 +21,8 @@ export type TimeInputProps = PickerFieldProps & {
   locale?: string;
   onChange?: (time: string) => void;
   picker?: "select" | "clock";
+  /** Display AM/PM instead of 24-hour time. Defaults to true for the clock picker. */
+  hour12?: boolean;
 };
 
 export function TimeInput(props: TimeInputProps) {
@@ -32,6 +34,7 @@ export function TimeInput(props: TimeInputProps) {
       locale,
       onChange,
       picker = "select",
+      hour12 = picker === "clock",
       placeholder = "Select a time",
       ...field
     },
@@ -41,7 +44,8 @@ export function TimeInput(props: TimeInputProps) {
   const valid = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(time);
   const formatted = valid
     ? new Intl.DateTimeFormat(locale, {
-        hour: "numeric",
+        hour: hour12 ? "numeric" : "2-digit",
+        hourCycle: hour12 ? "h12" : "h23",
         minute: "2-digit",
         timeZone: "UTC",
       }).format(new Date("2000-01-01T" + time + ":00Z"))
@@ -72,7 +76,12 @@ export function TimeInput(props: TimeInputProps) {
             onChange={change}
           />
         ) : (
-          <TimePicker sketch={sketch} time={pickerTime} onChange={change} />
+          <TimePicker
+            sketch={sketch}
+            time={pickerTime}
+            hour12={hour12}
+            onChange={change}
+          />
         )
       }
     </PickerField>
@@ -85,19 +94,32 @@ function TimePicker({
   onChange,
 }: {
   sketch: SketchOptions;
+  hour12,
   time: string;
   onChange: (time: string) => void;
 }) {
   const [hour, minute] = time.split(":");
+  hour12: boolean;
   return (
     <div className="sc-time-picker">
       <Select
+  const hours = Number(hour);
+  const period = hours < 12 ? "AM" : "PM";
+  const periodOffset = hours - (hours % 12);
         {...sketch}
         label="Hour"
-        value={hour}
-        onChange={(event) => onChange(event.target.value + ":" + minute)}
+        value={hour12 ? String(hours % 12 || 12) : hour}
+        onChange={(event) => {
+          const next = event.target.value;
+          const nextHour = hour12 ? pad((Number(next) % 12) + periodOffset) : next;
+          onChange(nextHour + ":" + minute);
+        }}
       >
-        {timeOptions(24)}
+        {hour12
+          ? Array.from({ length: 12 }, (_, index) => (
+              <option key={index + 1}>{index + 1}</option>
+            ))
+          : timeOptions(24)}
       </Select>
       <Select
         {...sketch}
@@ -110,6 +132,20 @@ function TimePicker({
     </div>
   );
 }
+      {hour12 && (
+        <Select
+          {...sketch}
+          label="AM or PM"
+          value={period}
+          onChange={(event) => {
+            const offset = event.target.value === "PM" ? 12 : 0;
+            onChange(pad((hours % 12) + offset) + ":" + minute);
+          }}
+        >
+          <option>AM</option>
+          <option>PM</option>
+        </Select>
+      )}
 
 function timeOptions(count: number) {
   return Array.from({ length: count }, (_, index) => {

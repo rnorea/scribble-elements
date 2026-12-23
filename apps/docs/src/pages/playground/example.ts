@@ -167,8 +167,10 @@ function example(kind: Kind, s: Settings) {
         JSON.stringify(getContainerEdges(s), null, 2).replaceAll("\n", "\n  ") +
         "}",
     );
-  if (kind === "TimeInput")
+  if (kind === "TimeInput") {
     lines.push("  picker=" + JSON.stringify(s.timePicker));
+    if (s.hour12 !== undefined) lines.push("  hour12={" + s.hour12 + "}");
+  }
   if (kind === "Progress" || kind === "PercentagePie")
     lines.push("  value={" + s.progress + "}");
   if (glyphKinds.has(kind)) {

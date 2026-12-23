@@ -138,7 +138,7 @@ Import components and their public prop types from `scribble-elements`. The tabl
 | `RadioGroup` | `options` contains `{ value, label, disabled? }` objects. Supports `legend`, `name`, `form`, `required`, `value` or `defaultValue`, and `onChange(event)`. |
 | `Calendar` | Inline date picker. Accepts `value` (`Date \| null`), `defaultValue`, `defaultMonth`, `minDate`, `maxDate`, `locale`, and `onChange(date)`. |
 | `DateInput` | Read-only display field with a calendar popup. Accepts the calendar value, range, and locale props plus `label`, `labelPosition`, `name`, `id`, `disabled`, `placeholder`, `className`, and `aria-label`. A named field submits a local calendar date as `YYYY-MM-DD`. |
-| `TimeInput` | Time field with `picker="select"` (default) or `picker="clock"`. Accepts `value` (`string \| null`), `defaultValue`, `locale`, and `onChange(time)`, plus the same display-field props as `DateInput`. Values and form submissions use 24-hour `HH:mm`; the displayed time follows the locale. |
+| `TimeInput` | Time field with `picker="select"` (default) or `picker="clock"`. Use `hour12` to choose AM/PM or 24-hour display. The select picker defaults to 24-hour time. Values and form submissions always use `HH:mm`. |
 
 For controlled fields, update the value in the change handler. For an uncontrolled field, pass a `defaultValue` or `defaultChecked` as appropriate.
 
