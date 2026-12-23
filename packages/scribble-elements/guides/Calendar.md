@@ -1,6 +1,8 @@
 # Calendar
 
-Inline date picker. Accepts `value` (`Date | null`), `defaultValue`, `defaultMonth`, `minDate`, `maxDate`, `locale`, and `onChange(date)`.
+Calendar displays a month grid inline so users can browse dates and select one directly. Use [DateInput](./DateInput.md) for a compact form field that opens the same calendar on demand.
+
+Accepts `value` (`Date | null`), `defaultValue`, `defaultMonth`, `minDate`, `maxDate`, `locale`, and `onChange(date)`.
 
 ## Usage
 

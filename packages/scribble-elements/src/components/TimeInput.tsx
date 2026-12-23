@@ -62,6 +62,9 @@ export function TimeInput(props: TimeInputProps) {
       placeholder={placeholder}
       formatted={formatted}
       serialized={valid ? time : ""}
+      formatHint="Enter a time as 14:30 or 2:30 PM."
+      parse={parseTime}
+      onChange={change}
       popupLabel="Choose a time"
       icon="clock"
       focusSelector={
@@ -91,21 +94,21 @@ export function TimeInput(props: TimeInputProps) {
 function TimePicker({
   sketch,
   time,
+  hour12,
   onChange,
 }: {
   sketch: SketchOptions;
-  hour12,
   time: string;
+  hour12: boolean;
   onChange: (time: string) => void;
 }) {
   const [hour, minute] = time.split(":");
-  hour12: boolean;
-  return (
-    <div className="sc-time-picker">
-      <Select
   const hours = Number(hour);
   const period = hours < 12 ? "AM" : "PM";
   const periodOffset = hours - (hours % 12);
+  return (
+    <div className="sc-time-picker">
+      <Select
         {...sketch}
         label="Hour"
         value={hour12 ? String(hours % 12 || 12) : hour}
@@ -129,9 +132,6 @@ function TimePicker({
       >
         {timeOptions(60)}
       </Select>
-    </div>
-  );
-}
       {hour12 && (
         <Select
           {...sketch}
@@ -146,6 +146,9 @@ function TimePicker({
           <option>PM</option>
         </Select>
       )}
+    </div>
+  );
+}
 
 function timeOptions(count: number) {
   return Array.from({ length: count }, (_, index) => {
@@ -166,6 +169,16 @@ const hands = ["hour", "minute"] as const;
 const ticks = Array.from({ length: 60 }, (_, index) => index);
 const center = 100;
 const pad = (value: number) => String(value).padStart(2, "0");
+
+function parseTime(text: string) {
+  const match = /^(\d{1,2}):([0-5]\d)(?:\s*(AM|PM))?$/i.exec(text);
+  if (!match) return;
+  const [, digits, minutes, period] = match;
+  const hours = Number(digits);
+  if (!period) return hours < 24 ? pad(hours) + ":" + minutes : undefined;
+  if (hours < 1 || hours > 12) return;
+  return pad((hours % 12) + (period.toUpperCase() === "PM" ? 12 : 0)) + ":" + minutes;
+}
 
 function point(step: number, count: number, radius: number) {
   const angle = (step * Math.PI * 2) / count;

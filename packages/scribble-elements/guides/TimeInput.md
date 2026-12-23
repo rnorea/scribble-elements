@@ -4,6 +4,8 @@ Time field with `picker="select"` (default) or `picker="clock"`. The dropdown pi
 
 Set `defaultValue` for the initial selection or pair `value` with `onChange(time)` to control it. Values and form submissions always use 24-hour `HH:mm`. Set `locale` to localize the displayed time.
 
+Type a time such as `14:30` or `2:30 PM`, then press Enter or leave the field to apply it. Use the clock button or Alt+Down to open the picker.
+
 Use `label` and `labelPosition` for a visible `name` or supply `aria-label`. Set `name` for form submission, `id` for identification and `className` for styling. Use `placeholder` for an empty field and `disabled` to prevent interaction.
 
 ## Usage

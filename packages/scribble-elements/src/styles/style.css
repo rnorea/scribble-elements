@@ -724,8 +724,24 @@
     width: var(--scribble-date-field-width, 19ch);
     max-width: 100%;
   }
-  .sc-date-input input[readonly]:not(:disabled) {
+  .sc-date-input [data-part="frame"] > button[data-part="field-end"] {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    inset-inline-end: 0.25em;
+    padding: 0;
+    border: 0;
+    border-radius: 0.3em;
+    background: transparent;
+    color: inherit;
+    pointer-events: auto;
+  }
+  .sc-date-input [data-part="frame"] > button[data-part="field-end"]:not(:disabled) {
     cursor: pointer;
+  }
+  .sc-date-input .sc-field [data-part="frame"] > input {
+    border-inline-end-width: 32px;
   }
   .sc-date-picker {
     position: fixed;

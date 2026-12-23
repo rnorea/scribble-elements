@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Drawing } from "./Drawing";
 import { SketchIcon } from "../icons/SketchIcon";
-import { TextField } from "../components/TextField";
+import { FieldFrame, useField } from "./FieldFrame";
 import {
-  useSketch,
+  type useSketch,
   type LabelPosition,
   type SketchOptions,
 } from "../theme/theme";
@@ -19,7 +19,7 @@ export type PickerFieldProps = SketchOptions & {
   "aria-label"?: string;
 };
 
-export function PickerField({
+export function PickerField<Value>({
   sketch,
   label,
   labelPosition,
@@ -31,6 +31,9 @@ export function PickerField({
   "aria-label": accessibleName,
   formatted,
   serialized,
+  formatHint,
+  parse,
+  onChange,
   popupLabel,
   focusSelector,
   icon,
@@ -39,6 +42,9 @@ export function PickerField({
   sketch: SketchOptions;
   formatted: string;
   serialized: string;
+  formatHint: string;
+  parse: (text: string) => Value | undefined;
+  onChange: (value: Value) => void;
   popupLabel: string;
   focusSelector: string;
   icon: "calendar" | "clock";
@@ -47,8 +53,20 @@ export function PickerField({
   ) => ReactNode;
 }) {
   const fieldSketch = { ...sketch, shape: undefined, borderRadius: undefined };
-  const { drawing } = useSketch("TextField", fieldSketch);
   const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState(false);
+  const { wrapper, input: field } = useField<"input">("TextField", {
+    ...fieldSketch,
+    id,
+    label,
+    labelPosition,
+    disabled,
+    placeholder,
+    error: invalid ? formatHint : undefined,
+    "aria-label": accessibleName ?? (label == null ? placeholder : undefined),
+  });
+  const { drawing } = wrapper;
   const input = useRef<HTMLInputElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const popupId = useId();
@@ -72,6 +90,7 @@ export function PickerField({
     }
     panel.showPopover();
     position();
+    panel.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true });
     panel.addEventListener("toggle", sync);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
@@ -84,7 +103,28 @@ export function PickerField({
       window.removeEventListener("scroll", position, true);
       if (panel.matches(":popover-open")) panel.hidePopover();
     };
-  }, [open, disabled]);
+  }, [open, disabled, focusSelector]);
+  function resetDraft() {
+    setDraft(null);
+    setInvalid(false);
+    input.current?.setCustomValidity("");
+  }
+  function commit() {
+    if (draft === null) return;
+    const text = draft.trim();
+    if (!text || text === serialized) {
+      resetDraft();
+      return;
+    }
+    const next = parse(text);
+    if (next === undefined) {
+      setInvalid(true);
+      input.current?.setCustomValidity(formatHint);
+      return;
+    }
+    onChange(next);
+    resetDraft();
+  }
   function close() {
     setOpen(false);
     input.current?.focus();
@@ -96,38 +136,61 @@ export function PickerField({
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
+        if (event.key === "Escape" && (open || draft !== null)) {
           event.preventDefault();
-          close();
+          if (open) close();
+          resetDraft();
         }
       }}
     >
-      <TextField
-        {...fieldSketch}
-        seed={drawing.options.seed}
-        ref={input}
-        id={id}
-        endIcon={<SketchIcon {...drawing.options} name={icon} size={16} />}
-        label={label}
-        labelPosition={labelPosition}
-        aria-label={accessibleName ?? (label == null ? placeholder : undefined)}
-        readOnly
-        disabled={disabled}
-        value={formatted}
-        placeholder={placeholder}
-        aria-haspopup="dialog"
-        aria-expanded={open && !disabled}
-        aria-controls={open && !disabled ? popupId : undefined}
-        onClick={() => setOpen(true)}
-        onKeyDown={(event) => {
-          if (["Enter", " ", "ArrowDown"].includes(event.key)) {
-            event.preventDefault();
-            if (open)
-              popup.current?.querySelector<HTMLElement>(focusSelector)?.focus();
-            else setOpen(true);
-          }
-        }}
-      />
+      <FieldFrame {...wrapper}>
+        <input
+          {...field}
+          ref={input}
+          value={draft ?? formatted}
+          title={formatHint}
+          onFocus={() => setDraft((current) => current ?? serialized)}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setInvalid(false);
+            event.currentTarget.setCustomValidity("");
+          }}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return;
+            if (
+              event.key === "Enter" &&
+              draft !== null &&
+              draft.trim() !== serialized
+            ) {
+              event.preventDefault();
+              commit();
+              event.currentTarget.reportValidity();
+            }
+            if (event.altKey && event.key === "ArrowDown") {
+              event.preventDefault();
+              commit();
+              resetDraft();
+              setOpen(true);
+            }
+          }}
+        />
+        <button
+          type="button"
+          data-part="field-end"
+          disabled={disabled}
+          aria-label={popupLabel}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls={open ? popupId : undefined}
+          onClick={() => {
+            resetDraft();
+            setOpen(!open);
+          }}
+        >
+          <SketchIcon {...drawing.options} name={icon} size={16} />
+        </button>
+      </FieldFrame>
       {name && (
         <input
           type="hidden"
