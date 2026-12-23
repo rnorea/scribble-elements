@@ -1,6 +1,6 @@
 # Divider
 
-Separator with `orientation="horizontal"` by default. `"vertical"` draws a vertical line.
+Hand-drawn separator with overlapping strokes. Set `orientation="vertical"` for a vertical divider, or `disableMultiStroke` for a single stroke.
 
 ## Usage
 

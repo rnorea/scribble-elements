@@ -202,6 +202,7 @@ export function useSketch(
     fill: "var(--scribble-fill, none)",
     fillStyle: "solid",
     hachureGap: 6,
+    ...(component === "Divider" && { disableMultiStroke: false }),
     ...drawingOptions(defaults),
     ...drawingOptions(specific),
     ...drawingOptions(props),

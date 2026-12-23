@@ -119,7 +119,7 @@ Import components and their public prop types from `scribble-elements`. The tabl
 | `Container` | Wrapper or standalone sketch background. `edges` accepts `"smooth"`, `"torn"`, or an object with `top`, `right`, `bottom`, and `left`. Each side also accepts `{ amplitude, spacing }` in pixels. |
 | `Badge` | Inline label rendered as a span. |
 | `Alert` | Feedback region with `role="status"` by default. Override the role for the announcement behavior you need. |
-| `Divider` | Separator with `orientation="horizontal"` by default. `"vertical"` draws a vertical line. |
+| `Divider` | Separator with overlapping strokes by default. Set `orientation="vertical"` for a vertical divider. |
 | `Dialog` | Native modal controlled by `open` and `onOpenChange`. Escape requests dismissal. Supply a `title` and add a close action to the dialog content. |
 | `Image` | Sketch-framed native image. Pass `src`, required `alt`, and optional dimensions. `fit` defaults to `"cover"`. Use `frameClassName` to style the wrapper. |
 | `Progress` | Native progress semantics with a sketch track. `max` defaults to `100`; `value` is clamped to the range. Omit `value` for indeterminate progress and provide an accessible name. |

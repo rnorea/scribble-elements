@@ -21,11 +21,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(
         data-size={size}
         data-orientation={orientation}
       >
-        <Drawing
-          {...drawing}
-          line={orientation}
-          options={{ disableMultiStroke: true, ...drawing.options }}
-        />
+        <Drawing {...drawing} line={orientation} />
       </div>
     );
   },
