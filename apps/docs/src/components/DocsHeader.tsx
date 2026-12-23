@@ -6,7 +6,7 @@ import { Search } from "./Search";
 import { ThemeToggle } from "./ThemeToggle";
 import { github } from "../links";
 
-function LibraryLogo() {
+export function LibraryLogo() {
   return (
     <img
       className="notebook-monogram"

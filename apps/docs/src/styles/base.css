@@ -140,8 +140,7 @@ textarea {
     .reading p,
     .landing-catalog p,
     .api-reference,
-    .tech-list,
-    .notebook-footer-inner
+    .tech-list
   )
   a,
 .notebook a.guide-next {
@@ -155,8 +154,7 @@ textarea {
     .reading p,
     .landing-catalog p,
     .api-reference,
-    .tech-list,
-    .notebook-footer-inner
+    .tech-list
   )
   a:hover,
 .notebook a.guide-next:hover {

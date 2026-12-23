@@ -5,7 +5,8 @@ import {
   type DrawingStyle,
 } from "scribble-elements";
 import { Link } from "react-router";
-import { version } from "../../links";
+import { LibraryLogo } from "../../components/DocsHeader";
+import { github, version } from "../../links";
 import { Icon } from "../playground/Icon";
 import { ComponentPile } from "./ComponentPile";
 import { Featured } from "../Components";
@@ -163,12 +164,28 @@ export function Home() {
       <footer className="notebook-footer">
         <ComponentPile />
         <div className="notebook-footer-inner">
-          <Link to="/">
-            Scribble Elements{" "}
-            <span className="library-version">v{version}</span>
-          </Link>
-          <Link to="#tech">Built with</Link>
-          <Link to="#top">
+          <div className="footer-about">
+            <Link className="notebook-brand" to="/">
+              <LibraryLogo />
+              Scribble Elements
+            </Link>
+            <p>Hand-drawn React components with customizable strokes, fills, and textures.</p>
+            <small>v{version} &middot; React 18 &amp; 19</small>
+          </div>
+          <nav aria-label="Footer documentation">
+            <strong>Documentation</strong>
+            <Link to="/getting-started">Get started</Link>
+            <Link to="/components">Components</Link>
+            <Link to="/styling">Styling</Link>
+            <Link to="/components/reference">API reference</Link>
+          </nav>
+          <nav aria-label="Footer project links">
+            <strong>Project</strong>
+            <Link to="/playground">Playground</Link>
+            <Link to="#tech">Built with</Link>
+            <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+          </nav>
+          <Link className="footer-top" to="#top">
             Back to top <span aria-hidden="true">↑</span>
           </Link>
         </div>
