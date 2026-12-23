@@ -19,7 +19,9 @@
   <a href="#getting-started">Getting started</a> &middot;
   <a href="#installation">Installation</a> &middot;
   <a href="#usage">Usage</a> &middot;
-  <a href="docs/reference.md">API reference</a>
+  <a href="#documentation">Component guides</a> &middot;
+  <a href="packages/scribble-elements/reference.md">API reference</a> &middot;
+  <a href="docs/development.md">Developer handbook</a>
 </p>
 
 ![A yellow hatched button, mint checkbox, blue switch, and two hand-drawn badges](docs/components.png)
@@ -52,7 +54,7 @@ npm run build -w scribble-elements
 npm run dev
 ```
 
-Open the local URL printed by Vite. Select **Playground** to edit a component and copy its JSX. For a first experiment, choose **Button**, change the fill to `mint`, and compare the pencil and marker styles.
+Open the local URL printed by Vite. Choose **Components** and open a guide. For a first experiment, open **Button** in the playground, change the fill to `mint`, and compare the pencil and marker styles.
 
 ## Installation
 
@@ -99,20 +101,30 @@ Change `theme` to `"watercolor"` to try a different texture. Keep `seed` fixed t
 
 ## Documentation
 
+Browse the [component guides](packages/scribble-elements/reference.md#usage-guides) for TSX examples and links to the implementation. For example, the [Checkbox guide](packages/scribble-elements/guides/Checkbox.md) explains the mixed state. Open `/components/checkbox` on the docs site to see its prop types and expand the shared drawing options.
+
+The package includes the [Markdown guides](packages/scribble-elements/guides), [reference](packages/scribble-elements/reference.md) and [generated API metadata](packages/scribble-elements/api.json), so you can also read them offline.
+
 | What you want to build | Where to start |
 | --- | --- |
-| A form with validation, dates, or times | [Forms and pickers](docs/reference.md#forms-and-pickers) |
-| Cards, alerts, and progress indicators | [Layout and feedback](docs/reference.md#layout-and-feedback) |
-| Switchable panels or structured content | [Tabs](docs/reference.md#tabs) and [lists](docs/reference.md#lists) |
-| A hand-drawn data visualization | [Charts](docs/reference.md#charts) |
-| Icons or hand-lettered text | [Icons and glyphs](docs/reference.md#icons-and-glyphs) |
-| A shared visual style | [Presets and palette](docs/reference.md#presets-and-palette) and [CSS customization](docs/reference.md#css-customization) |
+| A form with validation, dates, or times | [Forms and pickers](packages/scribble-elements/reference.md#forms-and-pickers) |
+| Cards, alerts, and progress indicators | [Layout and feedback](packages/scribble-elements/reference.md#layout-and-feedback) |
+| Switchable panels or structured content | [Tabs](packages/scribble-elements/reference.md#tabs) and [lists](packages/scribble-elements/reference.md#lists) |
+| A hand-drawn data visualization | [Charts](packages/scribble-elements/reference.md#charts) |
+| Icons or hand-lettered text | [Icons and glyphs](packages/scribble-elements/reference.md#icons-and-glyphs) |
+| A shared visual style | [Presets and palette](packages/scribble-elements/reference.md#presets-and-palette) and [CSS customization](packages/scribble-elements/reference.md#css-customization) |
 
 ## Development
 
-See the [developer guide](docs/development.md) for component development, playground integration, versioning, and deployment.
+Start with the [developer handbook](docs/development.md) for local setup and step-by-step workflows. Use the [contribution checklist](CONTRIBUTING.md) before opening a pull request.
 
-The [library](packages/scribble-elements/src) and [docs app](apps/docs/src) share an npm workspace. Run `npm run build` from the root to build the library, check TypeScript, and bundle the docs site.
+When [adding a component](docs/workflows/create-component.md) or [changing a prop](docs/workflows/add-prop.md), update the [package guide](docs/workflows/update-docs.md) alongside the source. The website reads the same Markdown.
+
+| Root command | When to run it |
+| --- | --- |
+| `npm run docs:check` | Check guides, compile their examples and detect stale API metadata. |
+| `npm run docs:generate` | Refresh `api.json` after a public API or guide mapping change. Review the diff before committing. |
+| `npm run build` | Run the guide checks, build the library, check TypeScript and bundle the docs site. |
 
 | Workspace | Build output |
 | --- | --- |
@@ -121,4 +133,4 @@ The [library](packages/scribble-elements/src) and [docs app](apps/docs/src) shar
 
 The library version, homepage, and repository live in `packages/scribble-elements/package.json`. Run `npm run sync:metadata` after editing these fields to refresh this README and the social preview URL. The library's `npm version` hook runs the same sync automatically.
 
-For forks, set `VITE_GITHUB_URL` in `apps/docs/.env.local` to use your repository URL in the navigation and setup guide. When hosting the docs, route `/playground` and legacy `/components` requests to `index.html`.
+For forks, set `VITE_GITHUB_URL` in `apps/docs/.env.local` to use your repository URL in the navigation and setup guide. When hosting the docs, serve `index.html` for client routes including `/getting-started`, `/components/*`, `/styling`, `/playground` and legacy `/reference` links.
