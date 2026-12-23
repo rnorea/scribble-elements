@@ -10,17 +10,58 @@ export function Contents({
   sections: { id: string; text: string }[];
 }) {
   const { hash } = useLocation();
+  const [activeId, setActiveId] = useState(() => hash.slice(1) || sections[0]?.id);
+
+  useEffect(() => {
+    const headings = sections
+      .map(({ id }) => document.getElementById(id))
+      .filter((heading) => heading !== null);
+    const firstId = headings[0]?.id;
+    if (!firstId) return;
+
+    headings.reverse();
+    const viewport = document.documentElement;
+    let frame: number;
+
+    function updateActiveSection() {
+      const scrollPadding =
+        parseFloat(getComputedStyle(viewport).scrollPaddingTop) || 0;
+      const atBottom =
+        window.scrollY > 0 &&
+        window.scrollY + viewport.clientHeight >= viewport.scrollHeight - 1;
+      const active = atBottom
+        ? headings[0]
+        : headings.find(
+            (heading) => heading.getBoundingClientRect().top <= scrollPadding + 1,
+          );
+      setActiveId(active?.id ?? firstId);
+    }
+
+    function scheduleUpdate() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActiveSection);
+    }
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [hash, sections]);
+
   return (
     <aside className="guide-sidebar local-contents">
       <nav aria-label={title + " sections"}>
         <strong>{title}</strong>
-        {sections.map(({ id, text }, i) => (
+        {sections.map(({ id, text }) => (
           <Link
             key={id}
             to={"#" + id}
-            aria-current={
-              (hash ? hash === "#" + id : i === 0) ? "location" : undefined
-            }
+            aria-current={activeId === id ? "location" : undefined}
           >
             {text}
           </Link>
