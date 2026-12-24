@@ -8,7 +8,7 @@
   color: var(--ink);
   background: var(--page-bg);
   line-height: 1.5;
-  --page-bg: #fffdf8;
+  --page-bg: #fff;
   --dark-page-bg: #171717;
   --page-width: 1180px;
   --page-gutter: 1.5rem;
@@ -29,7 +29,7 @@
   --muted: #54596b;
   --accent: #6941af;
   --line: #dcdde3;
-  --surface: #fff;
+  --surface: #f5f5f5;
   --preview-bg: #f1f1f1;
   --tint: #e8e8e8;
   --mono: "JetBrains Mono", ui-monospace, monospace;
