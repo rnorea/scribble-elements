@@ -5,7 +5,11 @@ const palettes = {
   none: { background: "#fffdf6", stroke: "#22283c", fill: "#ffda64" },
   pencil: { background: "#faf8f2", stroke: "#42454b", fill: "#91969d" },
   chalk: { background: "#162832", stroke: "#fffdf1", fill: "#307474" },
-  marker: { background: "#f3fff9", stroke: "#075c53", fill: "#67efb6" },
+  marker: {
+    background: "#f2f7ff",
+    stroke: drawingStyles.marker.roughOptions.stroke,
+    fill: drawingStyles.marker.roughOptions.fill,
+  },
   crayon: { background: "#fff7e9", stroke: "#252044", fill: "#ffa642" },
   pen: { background: "#f5f9ff", stroke: "#173880", fill: "#5488dc" },
   vector: { background: "#f6f5ff", stroke: "#42229c", fill: "#c7baff" },

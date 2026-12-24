@@ -50,11 +50,11 @@ const presets = {
     filterId: "none",
     blendMode: "normal",
     roughOptions: {
-      stroke: "#4285f4",
+      stroke: "#1F75FE",
       strokeWidth: 3,
       roughness: 1.3,
       fillStyle: "solid",
-      fill: "#84faf4",
+      fill: "#9ecbff",
     },
   },
   crayon: {
