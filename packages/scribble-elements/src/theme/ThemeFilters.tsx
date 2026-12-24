@@ -94,9 +94,9 @@ export const themeFilters: Partial<
       />
       <feDiffuseLighting
         in="bristleStreaks"
-        surfaceScale="0.55"
-        diffuseConstant="0.92"
-        lightingColor="#f3e8d2"
+        surfaceScale="0.4"
+        diffuseConstant="1.23"
+        lightingColor="#ffffff"
         result="rawDiffuse"
       >
         <feDistantLight azimuth="220" elevation="54" />
@@ -123,7 +123,7 @@ export const themeFilters: Partial<
       <feColorMatrix
         in="canvasTooth"
         type="matrix"
-        values="0.08 0 0 0 0.80  0 0.08 0 0 0.79  0 0 0.08 0 0.81  0 0 0 0 1"
+        values="0.06 0 0 0 0.94  0 0.06 0 0 0.94  0 0 0.06 0 0.94  0 0 0 0 1"
         result="rawCanvasWeave"
       />
       <feComposite
