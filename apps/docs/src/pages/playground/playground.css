@@ -21,6 +21,7 @@
 }
 
 .playground {
+  --canvas-bg: var(--surface);
   --gutter: 16px;
   --page-width: 1560px;
   --library-width: clamp(11.5rem, 15vw, 13rem);
@@ -97,7 +98,7 @@
   padding: 6px 8px 6px 32px;
   border: 1px solid var(--line);
   border-radius: var(--control-radius);
-  background: var(--page-bg);
+  background: var(--surface);
   color: var(--ink);
 }
 .search-box input::placeholder {
@@ -215,7 +216,7 @@
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
   overflow: hidden;
-  background: var(--surface);
+  background: var(--page-bg);
 }
 .preview-tools,
 .inspector > .section-head {
@@ -285,8 +286,11 @@
   padding: clamp(12px, 2.8vw, 42px);
   color-scheme: light;
   color: #282923;
-  --list-paper: #f5f5f5;
+  --list-paper: #fff;
   background-color: var(--paper);
+}
+.stage[data-theme="none"] {
+  background-color: var(--surface);
 }
 .stage[data-grid="true"] {
   background-image: radial-gradient(var(--dots) 1px, transparent 1px);
@@ -512,7 +516,7 @@
 .playground .sidebar,
 .playground .inspector,
 .playground .canvas-column {
-  background: var(--surface);
+  background: var(--page-bg);
   border-radius: 0;
   border: 0;
 }
@@ -546,7 +550,7 @@
   border-radius: 9px;
 }
 .playground .inspector > .section-head {
-  background: var(--surface);
+  background: var(--page-bg);
   padding: 12px 15px;
   border: 0;
 }
@@ -555,7 +559,7 @@
   min-height: 40px;
   padding-inline: 10px;
   min-width: 0;
-  background: var(--page-bg);
+  background: var(--surface);
   border: 1px solid var(--line);
   color: inherit;
 }
