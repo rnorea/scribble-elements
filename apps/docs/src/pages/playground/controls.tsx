@@ -5,7 +5,7 @@ import {
   type DrawingStyle,
   type SketchOptions,
 } from "scribble-elements";
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 
 export function NumberControl({
   title,
@@ -91,7 +91,7 @@ export function StylePicker({
         popoverTarget={popupId}
       >
         {selected?.label ?? value}
-        <Icon name="chevron" size={14} />
+        <Icon name="chevron-down" size={14} />
       </button>
       <div
         id={popupId}

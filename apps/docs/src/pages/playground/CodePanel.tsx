@@ -1,4 +1,4 @@
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 import type { useExampleEditor } from "./useExampleEditor";
 
 import { Highlight } from "../CodeBlock";

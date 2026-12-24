@@ -8,7 +8,7 @@ import {
   Card,
   SketchIcon,
 } from "scribble-elements";
-import { Icon } from "../playground/Icon";
+import { Icon } from "../../components/Icon";
 
 const inks = ["#b79df2", "#ff9789", "#75d9ba", "#ffe364"];
 const weeks = [
@@ -93,7 +93,7 @@ export function SketchBoard({
             <h3>Activity</h3>
             <button onClick={() => setWeek(1 - week)}>
               {week ? "Last week" : "This week"}{" "}
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </button>
           </div>
           <div className="bars">

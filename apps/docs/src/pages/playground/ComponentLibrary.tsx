@@ -6,7 +6,7 @@ import {
   type RefObject,
 } from "react";
 import { Dialog } from "scribble-elements";
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 import { componentGroups, type Kind } from "../catalog";
 
 export function ComponentLibrary({
@@ -77,7 +77,7 @@ export function ComponentLibrary({
                   aria-current={kind === item ? "true" : undefined}
                   onClick={() => selectComponent(item)}
                 >
-                  <Icon name={group.icon} />
+                  <CategoryIcon name={group.icon} />
                   {item}
                 </button>
               ))}
@@ -188,5 +188,42 @@ export function ComponentLibrary({
         </div>
       </Dialog>
     </>
+  );
+}
+
+const shapes = {
+  button: (
+    <>
+      <rect x="3" y="6" width="18" height="12" rx="2" />
+      <path d="M8 12h8" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="1.5" />
+      <path d="M3 10h18" />
+    </>
+  ),
+  field: <path d="M4 6h16v12H4zM8 10v4" />,
+};
+
+function CategoryIcon({ name }: { name: (typeof componentGroups)[number]["icon"] }) {
+  if (name !== "button" && name !== "card" && name !== "field") {
+    return <Icon name={name} />;
+  }
+  return (
+    <svg
+      width={16}
+      height={16}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {shapes[name]}
+    </svg>
   );
 }

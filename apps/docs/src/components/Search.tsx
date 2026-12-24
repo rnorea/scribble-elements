@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Icon } from "../pages/playground/Icon";
+import { Icon } from "./Icon";
 import { guideNames, componentPath } from "../pages/catalog";
 const entries = [
   ["Getting started", "/getting-started"],
@@ -101,7 +101,7 @@ export function Search() {
             {matches.map(([title, url]) => (
               <Link to={url} key={url} onClick={() => dialog.current?.close()}>
                 {title}
-                <Icon name="arrow" />
+                <Icon name="arrow-right" />
               </Link>
             ))}
             {!matches.length && <p>No matches. Try another name.</p>}

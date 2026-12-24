@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Icon } from "../pages/playground/Icon";
+import { Icon } from "./Icon";
 export function ThemeToggle() {
   const [dark, setDark] = useState(
     () => localStorage.getItem("scribble-mode") === "dark",

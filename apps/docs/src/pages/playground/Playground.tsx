@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { DrawingStyle } from "scribble-elements";
 import { drawingPalette } from "../drawingPalette";
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 import { componentPath, componentNames, type Kind } from "../catalog";
 import { CodePanel } from "./CodePanel";
 import { ComponentLibrary } from "./ComponentLibrary";

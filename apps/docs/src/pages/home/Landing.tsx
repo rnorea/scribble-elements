@@ -7,7 +7,7 @@ import {
 import { Link } from "react-router";
 import { LibraryLogo } from "../../components/DocsHeader";
 import { github, version } from "../../links";
-import { Icon } from "../playground/Icon";
+import { Icon } from "../../components/Icon";
 import { ComponentPile } from "./ComponentPile";
 import { Featured } from "../Components";
 import { SketchBoard } from "./SketchBoard";
@@ -120,7 +120,7 @@ export function Home() {
           </p>
           <div className="intro-actions">
             <Link to="/getting-started">
-              Get started <Icon name="arrow" />
+              Get started <Icon name="arrow-right" />
             </Link>
             <Link to="/playground">
               <Icon name="code" /> Playground

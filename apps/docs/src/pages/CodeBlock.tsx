@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Icon } from "./playground/Icon";
+import { Icon } from "../components/Icon";
 import Prism from "prismjs";
 import "prismjs/components/prism-typescript";
 import "prismjs/components/prism-jsx";

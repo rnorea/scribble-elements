@@ -3,7 +3,7 @@ import { Sidebar } from "./Sidebar";
 import { Link } from "react-router";
 import { drawingPalette } from "./drawingPalette";
 import { useState, type CSSProperties } from "react";
-import { Icon } from "./playground/Icon";
+import { Icon } from "../components/Icon";
 import { guideNames, guideGroups, componentPath } from "./catalog";
 import {
   Button,

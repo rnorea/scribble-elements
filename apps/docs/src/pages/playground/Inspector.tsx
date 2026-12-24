@@ -10,7 +10,7 @@ import {
   type StrokePreset,
 } from "scribble-elements";
 import { drawingPalette } from "../drawingPalette";
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 import type { Kind } from "../catalog";
 import {
   ColorControl,
@@ -261,7 +261,7 @@ export function Inspector({
                                 </option>
                               ))}
                           </select>
-                          <Icon name="chevron" size={14} />
+                          <Icon name="chevron-down" size={14} />
                         </span>
                       </label>
                       {(s.shape === "rounded" || s.shape === "chamfered") && (

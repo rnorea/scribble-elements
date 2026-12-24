@@ -10,7 +10,7 @@ import {
   SketchIcon,
   Switch,
 } from "scribble-elements";
-import { Icon } from "../playground/Icon";
+import { Icon } from "../../components/Icon";
 
 const pieces = [
   {
@@ -55,7 +55,7 @@ const pieces = [
     name: "Next",
     art: (
       <Button shape="pill" fill="#a6ecc6" fillStyle="solid" seed={9}>
-        Next <Icon name="arrow" />
+        Next <Icon name="arrow-right" />
       </Button>
     ),
   },

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { SketchProvider, type DrawingStyle } from "scribble-elements";
-import { Icon } from "./playground/Icon";
+import { Icon } from "../components/Icon";
 import { drawingPalette } from "./drawingPalette";
 
 const demos = import.meta.glob<React.ComponentType>(

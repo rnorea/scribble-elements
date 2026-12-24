@@ -9,7 +9,7 @@ import {
   type TabStyleVariant,
   type UnorderedMarkerVariant,
 } from "scribble-elements";
-import { Icon } from "./Icon";
+import { Icon } from "../../components/Icon";
 import type { Kind } from "../catalog";
 import { NumberControl } from "./controls";
 import {
@@ -126,7 +126,7 @@ export function ComponentControls({
                   ))}
                 </select>
               )}
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </span>
           </label>
           <label className="ink-control">
@@ -153,7 +153,7 @@ export function ComponentControls({
                 <option value="vertical">Vertical</option>
                 <option value="horizontal">Horizontal</option>
               </select>
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </span>
           </label>
         </>
@@ -175,7 +175,7 @@ export function ComponentControls({
                   </option>
                 ))}
               </select>
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </span>
           </label>
         ))}
@@ -195,7 +195,7 @@ export function ComponentControls({
               <option value="horizontal">Horizontal</option>
               <option value="vertical">Vertical</option>
             </select>
-            <Icon name="chevron" size={14} />
+            <Icon name="chevron-down" size={14} />
           </span>
         </label>
       )}
@@ -212,7 +212,7 @@ export function ComponentControls({
               <option value="select">Dropdowns</option>
               <option value="clock">Clock</option>
             </select>
-            <Icon name="chevron" size={14} />
+            <Icon name="chevron-down" size={14} />
           </span>
         </label>
       )}
@@ -231,7 +231,7 @@ export function ComponentControls({
               <option value="24">24-hour</option>
               <option value="12">AM/PM</option>
             </select>
-            <Icon name="chevron" size={14} />
+            <Icon name="chevron-down" size={14} />
           </span>
         </label>
       )}
@@ -254,7 +254,7 @@ export function ComponentControls({
                 <option value="inside">Inside slices</option>
               )}
             </select>
-            <Icon name="chevron" size={14} />
+            <Icon name="chevron-down" size={14} />
           </span>
         </label>
       )}
@@ -277,7 +277,7 @@ export function ComponentControls({
                   <option key={name}>{name}</option>
                 ))}
               </select>
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </span>
           </label>
           <label className="ink-control">
@@ -329,7 +329,7 @@ export function ComponentControls({
                 <option value="stroke">Stroke only</option>
                 <option value="filled">Stroke and fill</option>
               </select>
-              <Icon name="chevron" size={14} />
+              <Icon name="chevron-down" size={14} />
             </span>
           </label>
           <NumberControl
@@ -392,7 +392,7 @@ export function ComponentControls({
                     <option value="smooth">Smooth</option>
                     <option value="torn">Torn</option>
                   </select>
-                  <Icon name="chevron" size={14} />
+                  <Icon name="chevron-down" size={14} />
                 </span>
               </label>
             ))}
