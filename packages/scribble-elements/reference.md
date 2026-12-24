@@ -211,7 +211,7 @@ export function DrawingSteps() {
 
 For glyphs, `ink` sets the stroke color. In the `filled` variant, it colors the outline and `fill` colors the interior. The `"ink"` token can be passed to either prop to use the library's ink color.
 
-General icons are `star`, `emphasis-lines`, `loop-arrow`, `reset`, `github`, `home`, `cube`, `code`, `book`, `palette`, `scribble`, `menu`, `more-horizontal`, `more-vertical`, `close`, `calendar`, `clock`, `chevron-down`, `chevron-right`, `plus`, `minus`, `check`, `arrow-right`, `search`, `heart`, and `play`. Profile icons include `profile`, `profile-cat`, `profile-bear`, `profile-bunny`, `profile-robot`, `profile-alien`, `profile-ghost`, and `profile-astronaut`.
+General icons are `star`, `emphasis-lines`, `loop-arrow`, `reset`, `github`, `moon`, `sun`, `home`, `cube`, `code`, `book`, `sliders`, `dice`, `copy`, `grid`, `list`, `chart`, `palette`, `scribble`, `menu`, `more-horizontal`, `more-vertical`, `close`, `calendar`, `clock`, `chevron-down`, `chevron-right`, `plus`, `minus`, `check`, `arrow-right`, `search`, `heart`, and `play`. Profile icons include `profile`, `profile-cat`, `profile-bear`, `profile-bunny`, `profile-robot`, `profile-alien`, `profile-ghost`, and `profile-astronaut`.
 
 `SketchIcon` is decorative by default. Give a standalone icon an accessible label when it conveys meaning, or label the containing button for an icon-only action.
 

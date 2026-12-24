@@ -8,6 +8,20 @@ export const generalIcons = {
       { closed: true },
     ),
   ],
+  moon: [
+    part("crescent", "M21 14 C15 17 7 10 10 3 C1 5 1 18 9 21 C14 23 20 19 21 14 Z", {
+      closed: true,
+    }),
+  ],
+  sun: [
+    part("disc", "M12 8 C17.4 8 17.4 16 12 16 C6.6 16 6.6 8 12 8 Z", {
+      closed: true,
+    }),
+    part(
+      "rays",
+      "M12 2 V4 M12 20 V22 M2 12 H4 M20 12 H22 M5 5 L6.5 6.5 M17.5 17.5 L19 19 M5 19 L6.5 17.5 M17.5 6.5 L19 5",
+    ),
+  ],
   home: [
     part("roof", "M3 10 L12 3 L21 10"),
     part("house", "M5 9 V21 H10 V14 H14 V21 H19 V9"),
@@ -27,6 +41,35 @@ export const generalIcons = {
       { closed: true },
     ),
     part("spine", "M12 6 V21"),
+  ],
+  sliders: [
+    part("tracks", "M3 7 H9 M13 7 H21 M3 17 H13 M17 17 H21"),
+    part("upper", "M9 7 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z", { closed: true }),
+    part("lower", "M13 17 a2 2 0 1 0 4 0 a2 2 0 1 0 -4 0 Z", { closed: true }),
+  ],
+  dice: [
+    part("outline", "M6 3 H18 Q21 3 21 6 V18 Q21 21 18 21 H6 Q3 21 3 18 V6 Q3 3 6 3 Z"),
+    ...[[7, 7], [17, 7], [12, 12], [7, 17], [17, 17]].map(([x, y]) =>
+      part("pip-" + x + "-" + y, dot(x, y), { closed: true }),
+    ),
+  ],
+  copy: [
+    part("back", "M16 8 V4 H4 V16 H8"),
+    part("front", "M10 8 H18 Q20 8 20 10 V19 Q20 21 18 21 H10 Q8 21 8 19 V10 Q8 8 10 8 Z", { closed: true }),
+  ],
+  grid: [
+    part("top-left", "M4 4 H10 V10 H4 Z", { closed: true }),
+    part("top-right", "M14 4 H20 V10 H14 Z", { closed: true }),
+    part("bottom-left", "M4 14 H10 V20 H4 Z", { closed: true }),
+    part("bottom-right", "M14 14 H20 V20 H14 Z", { closed: true }),
+  ],
+  list: [
+    part("lines", "M8 6 H20 M8 12 H20 M8 18 H20"),
+    ...[6, 12, 18].map((y) => part("bullet-" + y, dot(4, y), { closed: true })),
+  ],
+  chart: [
+    part("axes", "M4 4 V20 H20"),
+    part("bars", "M9 15 V11 M14 15 V7 M19 15 V9"),
   ],
   palette: [
     part(
