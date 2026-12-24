@@ -28,7 +28,13 @@ const pieces = [
   {
     name: "Save changes",
     art: (
-      <Button shape="rounded" fill="#ffda59" fillPreset="hachureDense" seed={5}>
+      <Button
+        className="pile-hatched"
+        shape="rounded"
+        fill="#ffda59"
+        fillPreset="hachureDense"
+        seed={5}
+      >
         Save changes
       </Button>
     ),

@@ -439,6 +439,9 @@
   border-bottom: 2px solid var(--ink);
 }
 .component-pile {
+  --scribble-ink: #202338;
+  --scribble-text: #202338;
+  color: #202338;
   position: relative;
   width: 620px;
   left: 50%;
@@ -525,8 +528,12 @@
 .component-pile .sc-progress {
   width: 120px;
   height: 21px;
-  background: var(--surface);
+  background: #f5f5f5;
   border-radius: 1rem;
+}
+[data-mode="dark"] .component-pile .pile-hatched {
+  background: #f5f5f5;
+  border-radius: 0.65rem;
 }
 .component-pile > :nth-child(12) {
   left: 457px;
