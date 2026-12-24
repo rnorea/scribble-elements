@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import {
   createBrowserRouter,
   RouterProvider,
@@ -26,6 +26,30 @@ function Website() {
   const path = pathname.replace(/\/$/, "") || "/";
   const playground = path === "/playground";
   const previousPath = useRef(path);
+
+  useLayoutEffect(() => {
+    if (previousPath.current === path || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const main = document.getElementById("main");
+    const content = main?.querySelector<HTMLElement>(
+      ":scope > :is(.reading, .api-reference, .landing-catalog)",
+    ) ?? main;
+    if (!content) return;
+
+    const fromHome = previousPath.current === "/";
+    const animation = content.animate(
+      [
+        {
+          opacity: 0,
+          transform: playground ? "scale(0.99)" : fromHome ? "translateY(8px)" : "none",
+        },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: playground ? 200 : fromHome ? 220 : 150, easing: "ease-out" },
+    );
+    return () => animation.cancel();
+  }, [path, playground]);
+
   useEffect(() => {
     const withinPlayground = playground && previousPath.current === path;
     previousPath.current = path;
