@@ -41,6 +41,9 @@
 *::after {
   box-sizing: border-box;
 }
+html {
+  scroll-behavior: smooth;
+}
 body {
   margin: 0;
 }
@@ -71,7 +74,9 @@ a {
 }
 
 /* Search controls use their existing border, including the outer search rows. */
-.notebook :is(.guide-sidebar, .search-box, .catalog-search, .command) input:focus,
+.notebook
+  :is(.guide-sidebar, .search-box, .catalog-search, .command)
+  input:focus,
 .notebook .prop-filter:focus {
   outline: none;
 }
@@ -135,14 +140,7 @@ textarea {
   }
 }
 
-.notebook
-  :is(
-    .reading p,
-    .landing-catalog p,
-    .api-reference,
-    .tech-list
-  )
-  a,
+.notebook :is(.reading p, .landing-catalog p, .api-reference, .tech-list) a,
 .notebook a.guide-next {
   color: var(--ink);
   text-decoration: underline;
@@ -150,12 +148,7 @@ textarea {
   text-underline-offset: 0.22em;
 }
 .notebook
-  :is(
-    .reading p,
-    .landing-catalog p,
-    .api-reference,
-    .tech-list
-  )
+  :is(.reading p, .landing-catalog p, .api-reference, .tech-list)
   a:hover,
 .notebook a.guide-next:hover {
   color: var(--accent);
@@ -175,7 +168,8 @@ textarea {
 }
 
 @media (forced-colors: active) {
-  :root, :root[data-mode="dark"] {
+  :root,
+  :root[data-mode="dark"] {
     --field-focus: Highlight;
   }
 }
