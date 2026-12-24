@@ -401,7 +401,8 @@
   padding: 6px 10px;
   margin: 2px;
   font: 600 14px var(--sans);
-  background: var(--preview-bg);
+  background: var(--page-bg);
+  border: 1px solid var(--line);
 }
 .landing-catalog .directory a:hover {
   text-decoration: none;
