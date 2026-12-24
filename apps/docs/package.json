@@ -15,7 +15,7 @@
     "react-dom": "19.2.0",
     "react-router": "^7.18.8",
     "roughjs": "4.6.6",
-    "scribble-elements": "0.1.1",
+    "scribble-elements": "0.1.2",
     "typescript": "5.9.3"
   },
   "devDependencies": {

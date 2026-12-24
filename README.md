@@ -7,7 +7,7 @@
 <p align="center"><strong>Hand-drawn React components for forms, charts, and everyday controls.</strong></p>
 
 <p align="center">
-  <a href="packages/scribble-elements/package.json"><img alt="Version v0.1.1" src="https://img.shields.io/badge/version-v0.1.1-505050?style=flat-square" /></a>
+  <a href="packages/scribble-elements/package.json"><img alt="Version v0.1.2" src="https://img.shields.io/badge/version-v0.1.2-505050?style=flat-square" /></a>
   <img alt="React 18 or 19" src="https://img.shields.io/badge/React-18%20%7C%2019-61DAFB?style=flat-square&amp;logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" />
   <img alt="Drawn with Rough.js" src="https://img.shields.io/badge/drawn%20with-Rough.js-FFDA59?style=flat-square" />
@@ -73,7 +73,7 @@ npm pack -w scribble-elements
 In your React app directory, install the resulting archive. Replace the example path with the location of your `.tgz` file.
 
 ```sh
-npm install /path/to/scribble-elements-0.1.1.tgz
+npm install /path/to/scribble-elements-0.1.2.tgz
 ```
 
 ## Usage
