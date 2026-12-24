@@ -68,11 +68,15 @@
     0 0 3px #000,
     0 0 3px #000;
 }
-.color-popover {
+.picker-popover.color-popover {
   width: min(16rem, calc(100vw - 16px));
+  max-height: min(24rem, 50dvh - 24px);
 }
 .color-popover .color-options {
-  gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
+  justify-items: center;
+  gap: 8px;
 }
 .color-plane {
   position: relative;

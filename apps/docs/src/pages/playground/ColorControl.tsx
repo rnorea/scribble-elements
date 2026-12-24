@@ -2,19 +2,20 @@ import { useId, useState, type PointerEvent } from "react";
 import { colors as palette } from "scribble-elements";
 import type { Settings } from "./settings";
 
-const colors = [
+// The shared palette runs from warm to cool hues, then light to dark neutrals.
+const presets = Object.entries(palette).map(
+  ([name, hex]) => [name[0].toUpperCase() + name.slice(1), hex] as const,
+);
+const quickColors = [
   ["Citron", palette.citron],
   ["Lilac", palette.lilac],
   ["Peach", palette.peach],
-  ["Sky", palette.sky],
-  ["Rose", palette.rose],
-  ["Butter yellow", "#f4df91"],
-  ["Sage green", "#b8ce9f"],
-  ["Sand brown", "#cdb097"],
-  ["Clay brown", "#b98b75"],
 ] as const;
-export const strokeColors = [["Ink", palette.ink], ...colors] as const;
-export const fillColors = [["None", "none"], ...colors] as const;
+const noFill = ["None", "none"] as const;
+export const strokeColors = [["Ink", palette.ink], ...quickColors] as const;
+export const fillColors = [noFill, ...quickColors] as const;
+const fillPresets = [...presets, noFill];
+
 function hexToHsv(hex: string, fallbackHue: number) {
   const color = Number.parseInt(hex.slice(1), 16);
   const red = ((color >> 16) & 255) / 255;
@@ -61,6 +62,7 @@ export function ColorControl({
   onChange: (value: string) => void;
 }) {
   const popupId = useId();
+  const allowNone = choices.some(([, color]) => color === "none");
   const [lastHue, setLastHue] = useState(0);
   const [hexDraft, setHexDraft] = useState<string | null>(null);
   const pickerColor = value === "none" ? palette.citron : value;
@@ -97,7 +99,7 @@ export function ColorControl({
     <div className="field-label" role="group" aria-label={label}>
       <span>{label}</span>
       <div className="color-options">
-        {swatches(choices.slice(0, 4))}
+        {swatches(choices)}
         <button
           type="button"
           className="swatch custom-swatch"
@@ -175,7 +177,7 @@ export function ColorControl({
             role="group"
             aria-label="Preset colors"
           >
-            {swatches(choices)}
+            {swatches(allowNone ? fillPresets : presets)}
           </div>
         </div>
       </div>
