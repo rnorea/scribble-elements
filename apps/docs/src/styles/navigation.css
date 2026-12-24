@@ -1,3 +1,6 @@
+.notebook {
+  --nav-height: 60px;
+}
 .notebook-header {
   position: sticky;
   top: 0;
@@ -23,7 +26,7 @@
   align-items: center;
 }
 .notebook-nav {
-  min-height: 60px;
+  min-height: var(--nav-height);
   gap: 12px;
 }
 .notebook-nav a {
@@ -186,8 +189,10 @@
   }
 }
 @media (max-width: 950px) {
+  .notebook {
+    --nav-height: 56px;
+  }
   .notebook-nav {
-    min-height: 56px;
     gap: 4px;
     flex-wrap: wrap;
   }
